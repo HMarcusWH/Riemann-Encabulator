@@ -38,3 +38,24 @@ fro_sq = sum(
 require(fro_sq == 0 and fro_sq < tau**2, "positive-factor fixture")
 require((0 - 1)**2 == 1**2, "strict inequality boundary")
 print(f"PASS: {count} shared Gram fixtures and exact certificate examples")
+
+# Independent exact fractional arithmetic fixtures for the 0.2 extension.
+rational_count = 0
+for line in (root / "tests" / "fixtures" / "rational.tsv").read_text(encoding="utf-8").splitlines():
+    if not line.strip() or line.startswith("#"):
+        continue
+    v = [int(field) for field in line.split()]
+    require(len(v) == 12, "rational fixture shape")
+    a, b = Fraction(*v[:2]), Fraction(*v[2:4])
+    got = [a+b, a-b, a*b, a/b]
+    expected = [part for value in got for part in (value.numerator, value.denominator)]
+    require(expected == v[4:], "rational fixture mismatch or noncanonical form")
+    rational_count += 1
+require(rational_count == 6, "rational fixture count changed")
+a = (Fraction(-1, 2), Fraction(2, 3))
+b = (Fraction(1, 4), Fraction(3, 2))
+products = [x*y for x in a for y in b]
+quotients = [x/y for x in a for y in b]
+require((min(products), max(products)) == (Fraction(-3, 4), Fraction(1)), "interval multiplication")
+require((min(quotients), max(quotients)) == (Fraction(-2), Fraction(8, 3)), "interval division")
+print(f"PASS: {rational_count} shared rational fixtures and interval endpoints")

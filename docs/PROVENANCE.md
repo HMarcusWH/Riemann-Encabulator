@@ -7,3 +7,5 @@ The [reuse catalogue](https://github.com/HMarcusWH/zeta-23-lean/blob/d649f57310b
 The Rust implementation is a fresh finite-integer implementation of the stated mathematical operations. No upstream Lean source, arithmetic proof tree, binary, or research runtime is vendored. The worked examples and formulas are credited to their source. The original project license and attribution should be consulted before copying any additional code.
 
 The existing repository's Apache-2.0 license is retained. No dual-licensing decision or third-party endorsement is implied.
+
+The 0.2 rational and closed-interval types are independently specified elementary arithmetic, not extracted Lean declarations. Their specification is in [SPEC](SPEC.md), with independent Python Fraction fixtures. The theorem map for the original finite core remains unchanged.

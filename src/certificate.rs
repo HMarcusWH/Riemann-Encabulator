@@ -26,11 +26,7 @@ fn validate(a: Matrix<'_>) -> Result<(), Error> {
 /// A passing check proves strict positivity of the exact input matrix.
 /// A failed inequality is inconclusive; invalid data and overflow are errors.
 /// The factor may have zero columns, representing the zero Gram matrix.
-pub fn verify_positive_factor(
-    a: Matrix<'_>,
-    r: Matrix<'_>,
-    tau: i64,
-) -> Result<Verdict, Error> {
+pub fn verify_positive_factor(a: Matrix<'_>, r: Matrix<'_>, tau: i64) -> Result<Verdict, Error> {
     validate(a)?;
     if a.rows() != r.rows() {
         return Err(Error::DimensionMismatch);

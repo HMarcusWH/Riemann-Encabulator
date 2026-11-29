@@ -86,10 +86,7 @@ fn invalid_domains_and_dimensions() {
     let a = Matrix::new(1, 1, &[1]).unwrap();
     assert_eq!(a.get(1, 0), None);
     assert_eq!(a.row(1), None);
-    assert_eq!(
-        verify_positive_factor(a, a, 0),
-        Err(Error::InvalidDomain)
-    );
+    assert_eq!(verify_positive_factor(a, a, 0), Err(Error::InvalidDomain));
     assert_eq!(
         verify_nonpositive_witness(a, &[0]),
         Err(Error::InvalidDomain)

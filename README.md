@@ -289,7 +289,7 @@ The present repository implements selected reusable finite-mathematical componen
 | Constrained polynomial approximation | Planned |
 | Block-matrix mathematics | Planned |
 | Finite stopping-tree algebra | Planned |
-| REKG-Lite traceability | Specified |
+| REKG-Lite traceability | Implemented — foundation qualification required |
 
 The core is designed around zero external crate dependencies, `no_std`, forbidden unsafe code, caller-controlled storage, checked arithmetic, and explicit mathematical domains. The Rust library is independent of Lean at runtime and does not require any particular conclusion about the Riemann Hypothesis.
 
@@ -320,6 +320,8 @@ Supporting documentation:
 - [Mathematical provenance](docs/PROVENANCE.md)
 - [Implementation limitations](docs/LIMITATIONS.md)
 - [Development roadmap](docs/ROADMAP.md)
+- [REKG-Lite architecture](docs/ARCHITECTURE.md)
+- [Foundation qualification procedure](docs/FOUNDATION_QUALIFICATION.md)
 
 ## Verification and Attribution
 

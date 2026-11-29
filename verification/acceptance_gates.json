@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "id": "DOMAIN-SPEC",
+      "kind": "review",
+      "state": "implemented",
+      "procedure_path": "docs/FOUNDATION_QUALIFICATION.md",
+      "procedure_locator": "Review procedure / E0",
+      "description": "Review independently stated domain and proposition. Procedure only; no execution asserted."
+    },
+    {
+      "id": "SOURCE-AND-SPECIALIZATION",
+      "kind": "review",
+      "state": "implemented",
+      "procedure_path": "docs/FOUNDATION_QUALIFICATION.md",
+      "procedure_locator": "Review procedure / E1",
+      "description": "Review source identity and mathematical specialization or new justification. Procedure only; no execution asserted."
+    },
+    {
+      "id": "REPRESENTATION-AND-RESOURCE",
+      "kind": "review",
+      "state": "implemented",
+      "procedure_path": "docs/FOUNDATION_QUALIFICATION.md",
+      "procedure_locator": "Review procedure / E2",
+      "description": "Review actual representation, implementation, resource and mutation argument. Procedure only; no execution asserted."
+    },
+    {
+      "id": "REFERENCE-NORMAL",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Reference normal",
+      "description": "Every check covers each listed exact reference case. Procedure only; no execution asserted."
+    },
+    {
+      "id": "REFERENCE-OPTIMIZED",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Reference optimized",
+      "description": "Every check covers each listed exact reference case. Procedure only; no execution asserted."
+    },
+    {
+      "id": "RUST-FIXTURES",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "test (all three OSes) / Debug and release tests; regression::shared_foundation_cases",
+      "description": "Every check covers each listed exact reference case. Procedure only; no execution asserted."
+    },
+    {
+      "id": "RUST-NEGATIVE-CONTROLS",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "test (all three OSes) / Debug and release tests; tests/regression.rs and existing controls",
+      "description": "Execute every required numerical countercontrol. Procedure only; no execution asserted."
+    },
+    {
+      "id": "LINUX-TEST",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "test (ubuntu-latest) / Debug and release tests",
+      "description": "All hosted debug/release targets; bare-metal compile only; Rust 1.85.0 MSRV. Procedure only; no execution asserted."
+    },
+    {
+      "id": "WINDOWS-TEST",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "test (windows-latest) / Debug and release tests",
+      "description": "All hosted debug/release targets; bare-metal compile only; Rust 1.85.0 MSRV. Procedure only; no execution asserted."
+    },
+    {
+      "id": "MACOS-TEST",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "test (macos-latest) / Debug and release tests",
+      "description": "All hosted debug/release targets; bare-metal compile only; Rust 1.85.0 MSRV. Procedure only; no execution asserted."
+    },
+    {
+      "id": "BARE-METAL-CHECK",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Bare-metal compile only",
+      "description": "All hosted debug/release targets; bare-metal compile only; Rust 1.85.0 MSRV. Procedure only; no execution asserted."
+    },
+    {
+      "id": "MSRV-CHECK",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Minimum Rust version",
+      "description": "All hosted debug/release targets; bare-metal compile only; Rust 1.85.0 MSRV. Procedure only; no execution asserted."
+    },
+    {
+      "id": "INDEPENDENT-REPRODUCTION",
+      "kind": "review",
+      "state": "implemented",
+      "procedure_path": "docs/FOUNDATION_QUALIFICATION.md",
+      "procedure_locator": "Review procedure / E6",
+      "description": "Independent human implementation review and replay. Procedure only; no execution asserted."
+    },
+    {
+      "id": "DEPENDENCY-POLICY",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Dependency policy",
+      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted."
+    },
+    {
+      "id": "FORMAT",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Format",
+      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted."
+    },
+    {
+      "id": "CLIPPY",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Clippy",
+      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted."
+    },
+    {
+      "id": "DOCS",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "test matrix / Docs and doctests; reference-and-portability / Local links",
+      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted."
+    },
+    {
+      "id": "GRAPH-VALIDATION",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "traceability / Validate and test",
+      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted."
+    },
+    {
+      "id": "GRAPH-REPRODUCIBILITY",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "traceability / Materialize and compare",
+      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted."
+    },
+    {
+      "id": "PACKAGE-CHECK",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Package staging",
+      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted."
+    },
+    {
+      "id": "API-COVERAGE",
+      "kind": "review",
+      "state": "implemented",
+      "procedure_path": "docs/FOUNDATION_QUALIFICATION.md",
+      "procedure_locator": "Release review / API",
+      "description": "Global final admission and authorization, not bootstrap permission. Procedure only; no execution asserted."
+    },
+    {
+      "id": "LICENSE-PROVENANCE",
+      "kind": "review",
+      "state": "implemented",
+      "procedure_path": "docs/FOUNDATION_QUALIFICATION.md",
+      "procedure_locator": "Release review / provenance",
+      "description": "Global final admission and authorization, not bootstrap permission. Procedure only; no execution asserted."
+    },
+    {
+      "id": "RELEASE-AUTHORIZATION",
+      "kind": "review",
+      "state": "implemented",
+      "procedure_path": "docs/FOUNDATION_QUALIFICATION.md",
+      "procedure_locator": "Release review / authorization",
+      "description": "Global final admission and authorization, not bootstrap permission. Procedure only; no execution asserted."
+    }
+  ],
+  "gates": [
+    {
+      "id": "gate:SPEC-REVIEW",
+      "label": "SPEC-REVIEW",
+      "level": "E0",
+      "kind": "review",
+      "check_ids": [
+        "DOMAIN-SPEC"
+      ],
+      "description": "Review independently stated domain and proposition."
+    },
+    {
+      "id": "gate:MATH-REVIEW",
+      "label": "MATH-REVIEW",
+      "level": "E1",
+      "kind": "review",
+      "check_ids": [
+        "SOURCE-AND-SPECIALIZATION"
+      ],
+      "description": "Review source identity and mathematical specialization or new justification."
+    },
+    {
+      "id": "gate:IMPLEMENTATION-REVIEW",
+      "label": "IMPLEMENTATION-REVIEW",
+      "level": "E2",
+      "kind": "review",
+      "check_ids": [
+        "REPRESENTATION-AND-RESOURCE"
+      ],
+      "description": "Review actual representation, implementation, resource and mutation argument."
+    },
+    {
+      "id": "gate:EXACT-REFERENCE",
+      "label": "EXACT-REFERENCE",
+      "level": "E3",
+      "kind": "automated",
+      "check_ids": [
+        "REFERENCE-NORMAL",
+        "REFERENCE-OPTIMIZED",
+        "RUST-FIXTURES"
+      ],
+      "description": "Every check covers each listed exact reference case."
+    },
+    {
+      "id": "gate:NEGATIVE-CONTROLS",
+      "label": "NEGATIVE-CONTROLS",
+      "level": "E4",
+      "kind": "automated",
+      "check_ids": [
+        "RUST-NEGATIVE-CONTROLS"
+      ],
+      "description": "Execute every required numerical countercontrol."
+    },
+    {
+      "id": "gate:CURRENT-CI",
+      "label": "CURRENT-CI",
+      "level": "E5",
+      "kind": "automated",
+      "check_ids": [
+        "LINUX-TEST",
+        "WINDOWS-TEST",
+        "MACOS-TEST",
+        "BARE-METAL-CHECK",
+        "MSRV-CHECK"
+      ],
+      "description": "All hosted debug/release targets; bare-metal compile only; Rust 1.85.0 MSRV."
+    },
+    {
+      "id": "gate:INDEPENDENT-REVIEW",
+      "label": "INDEPENDENT-REVIEW",
+      "level": "E6",
+      "kind": "review",
+      "check_ids": [
+        "INDEPENDENT-REPRODUCTION"
+      ],
+      "description": "Independent human implementation review and replay."
+    },
+    {
+      "id": "gate:REPOSITORY-POLICY",
+      "label": "REPOSITORY-POLICY",
+      "level": "E5",
+      "kind": "automated",
+      "check_ids": [
+        "DEPENDENCY-POLICY",
+        "FORMAT",
+        "CLIPPY",
+        "DOCS",
+        "GRAPH-VALIDATION",
+        "GRAPH-REPRODUCIBILITY",
+        "PACKAGE-CHECK"
+      ],
+      "description": "Global policy and qualification checks; no publication."
+    },
+    {
+      "id": "gate:RELEASE-REVIEW",
+      "label": "RELEASE-REVIEW",
+      "level": "E6",
+      "kind": "review",
+      "check_ids": [
+        "API-COVERAGE",
+        "LICENSE-PROVENANCE",
+        "RELEASE-AUTHORIZATION"
+      ],
+      "description": "Global final admission and authorization, not bootstrap permission."
+    }
+  ],
+  "release_gates": [
+    "gate:CURRENT-CI",
+    "gate:REPOSITORY-POLICY",
+    "gate:RELEASE-REVIEW"
+  ]
+}

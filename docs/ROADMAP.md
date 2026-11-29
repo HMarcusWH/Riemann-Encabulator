@@ -9,3 +9,7 @@
 1.0: only after API review, licensing review, dependency and allocation checks, error-path tests, independent reproduction, documented supported targets, and reproducible mathematical benchmarks.
 
 No military-specific integration, operational signal-processing demonstrations, or institutional deployment requirements are part of this bootstrap.
+
+## Foundation hardening sequence
+
+PR #1 and #2 are merged; the official technical demonstration occupied PR #3. The next implementation increment is foundation hardening (actual PR #4), implementing H01–H11 and G01–G07 from the immutable audited [BUILD_PLAN v1.3](BUILD_PLAN.md). See [FOUNDATION_QUALIFICATION](FOUNDATION_QUALIFICATION.md) for the exact candidate gates and [ARCHITECTURE](ARCHITECTURE.md) for REKG-Lite. Historical CI observations and indicative PR numbers in the plan remain historical, not current execution receipts. Extended finite algebra follows only after the foundation is reviewed and qualified on its actual integrated identity. Publication remains disabled.

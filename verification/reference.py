@@ -59,3 +59,8 @@ quotients = [x/y for x in a for y in b]
 require((min(products), max(products)) == (Fraction(-3, 4), Fraction(1)), "interval multiplication")
 require((min(quotients), max(quotients)) == (Fraction(-2), Fraction(8, 3)), "interval division")
 print(f"PASS: {rational_count} shared rational fixtures and interval endpoints")
+
+# Operation-level shared exact cases; independent bounded representation model.
+from foundation_reference import run as run_foundation_reference
+
+run_foundation_reference(root)

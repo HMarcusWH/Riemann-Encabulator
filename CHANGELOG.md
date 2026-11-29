@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 0.3.0 extended finite algebra candidate
+
+- Add bounded rational dot products, immutable row-major and logical transpose views, caller-buffer matrix products, and exact quadratic forms.
+- Add rational Gram entries and determinant, ordered-minors sum for signed weights, nonnegative-weight determinant, and signed/positive-part finite energy algebra.
+- Preserve all integer, rational scalar, interval, and integer certificate APIs; no new Rust dependencies or hidden allocation.
+- Extend REKG-Lite with 14 contracts, 53 exact reference cases, 14 control records and two pinned declaration records. Preserve all 29 implemented foundation contracts and 43 foundation cases.
+- Use the same exact-source qualification workflow; v0.3 remains a candidate until new CI and review are complete. Publication disabled.
+
 ## Unreleased — 0.2 foundation hardening candidate
 
 - Add REKG-Lite registries, deterministic structural graph, trace/impact queries, and separate fail-closed receipt report.

@@ -46,7 +46,7 @@
       "kind": "automated",
       "state": "implemented",
       "procedure_path": ".github/workflows/ci.yml",
-      "procedure_locator": "test (all three OSes) / Debug and release tests; regression::shared_foundation_cases",
+      "procedure_locator": "test (all three OSes) / Debug and release tests; regression::shared_foundation_cases and extended_algebra::shared_extended_algebra_cases",
       "description": "Every check covers each listed exact reference case. Procedure only; no execution asserted."
     },
     {
@@ -54,7 +54,7 @@
       "kind": "automated",
       "state": "implemented",
       "procedure_path": ".github/workflows/ci.yml",
-      "procedure_locator": "test (all three OSes) / Debug and release tests; tests/regression.rs and existing controls",
+      "procedure_locator": "test (all three OSes) / Debug and release tests; tests/regression.rs, tests/extended_algebra.rs and existing controls",
       "description": "Execute every required numerical countercontrol. Procedure only; no execution asserted."
     },
     {

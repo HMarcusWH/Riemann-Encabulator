@@ -319,6 +319,160 @@
       "test_path": "tests/regression.rs",
       "test_name": "interval_boundary_controls",
       "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-DOT-CONTROL",
+      "contract_id": "ctr:RAT-DOT",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Mismatched lengths, product overflow, intermediate-sum overflow despite representable final result and valid cancellation.",
+      "expected": "Exact result or explicit error; no wrapping.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_dot_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-MATRIX-VIEW-CONTROL",
+      "contract_id": "ctr:RAT-MATRIX-VIEW",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Overflowing shape, wrong slice length, huge empty shapes, out-of-range indices and transpose round trip.",
+      "expected": "Reject invalid shape, preserve exact borrowed access, None out of range.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_view_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-MATRIX-SYM-CONTROL",
+      "contract_id": "ctr:RAT-MATRIX-SYM",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Huge empty rectangular shape, nonsymmetric matrix and transposed nonsymmetric matrix.",
+      "expected": "False on rectangular or nonsymmetric; true on empty square.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_view_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-MATRIX-QUAD-CONTROL",
+      "contract_id": "ctr:RAT-MATRIX-QUAD",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Rectangular/mismatched vector, huge entry overflow, empty square and exact valid value.",
+      "expected": "Reject invalid dimensions or intermediate overflow; exact value otherwise.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_quadratic_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-MATRIX-MUL-CONTROL",
+      "contract_id": "ctr:RAT-MATRIX-MUL",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Incompatible shapes, short and long output, overflowing output size with huge empty operands, zero outputs and partial arithmetic failure.",
+      "expected": "Validation failure leaves output unchanged; success exact; discard output on arithmetic error.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_product_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-GRAM-TYPE-CONTROL",
+      "contract_id": "ctr:RAT-GRAM-TYPE",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Construct and compare arbitrary signed Gram fields; determinant may be negative.",
+      "expected": "Fieldwise equality without a positivity assumption.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_gram_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-GRAM-DET-CONTROL",
+      "contract_id": "ctr:RAT-GRAM-DET",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Negative determinant and intermediate product overflow.",
+      "expected": "Return exact signed result or Overflow, never infer positivity.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_gram_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-GRAM-CROSS-CONTROL",
+      "contract_id": "ctr:RAT-GRAM-CROSS",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Signed weights, mismatched lengths and unrepresentable coordinate product.",
+      "expected": "Exact signed result or explicit shape/overflow error.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_gram_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-GRAM-WEIGHTED-CONTROL",
+      "contract_id": "ctr:RAT-GRAM-WEIGHTED",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Indefinite signed Gram, mismatched arrays and overflowing self-sum.",
+      "expected": "Exact entries or explicit error; no positivity inference.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_gram_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-GRAM-MINORS-CONTROL",
+      "contract_id": "ctr:RAT-GRAM-MINORS",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Negative signed ordered sum, mismatched arrays, minor-square overflow, single diagonal at extreme values.",
+      "expected": "Exact signed ordered sum or error; zero for singleton without evaluating a diagonal product.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_gram_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-GRAM-NONNEG-CONTROL",
+      "contract_id": "ctr:RAT-GRAM-NONNEG",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Reject negative weights including zero data, mismatched lengths; allow zero determinant; overflow.",
+      "expected": "Reject violated premises before arithmetic; exact nonnegative result or explicit overflow.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_gram_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-ENERGY-SQUARE-CONTROL",
+      "contract_id": "ctr:RAT-ENERGY-SQUARE",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Signed negative energy, length mismatch, square overflow.",
+      "expected": "Exact signed sum or explicit error.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_energy_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-ENERGY-POSITIVE-CONTROL",
+      "contract_id": "ctr:RAT-ENERGY-POSITIVE",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Negative weight, minimum signed numerator below zero, mismatched lengths, positive-square overflow.",
+      "expected": "Exact signed sum or error; negative minimum is selected to zero without negation.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_energy_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:RAT-ENERGY-SIGNED-CONTROL",
+      "contract_id": "ctr:RAT-ENERGY-SIGNED",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Mismatch, coefficient overflow, empty input at minimum numerator, unrepresentable Gram entry at zero coefficient and exact cancellation.",
+      "expected": "Return exact expanded value or explicit error; no silent omission of cross term.",
+      "test_path": "tests/extended_algebra.rs",
+      "test_name": "rational_energy_controls",
+      "fixture_paths": []
     }
   ]
 }

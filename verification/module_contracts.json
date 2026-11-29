@@ -29,9 +29,10 @@
       "path": "src/numeric.rs",
       "state": "implemented",
       "depends_on": [
-        "mod:ERROR"
+        "mod:ERROR",
+        "mod:RATIONAL"
       ],
-      "description": "Checked i128 primitives and i64 dot product."
+      "description": "Checked i128 primitives and i64 dot product. Includes exact bounded rational operations."
     },
     {
       "id": "mod:MATRIX",
@@ -39,9 +40,10 @@
       "state": "implemented",
       "depends_on": [
         "mod:NUMERIC",
-        "mod:ERROR"
+        "mod:ERROR",
+        "mod:RATIONAL"
       ],
-      "description": "Validated borrowed row-major i64 view."
+      "description": "Validated borrowed row-major i64 view. Includes exact bounded rational operations."
     },
     {
       "id": "mod:GRAM",
@@ -49,9 +51,10 @@
       "state": "implemented",
       "depends_on": [
         "mod:NUMERIC",
-        "mod:ERROR"
+        "mod:ERROR",
+        "mod:RATIONAL"
       ],
-      "description": "Weighted finite Gram sums and determinant."
+      "description": "Weighted finite Gram sums and determinant. Includes exact bounded rational operations."
     },
     {
       "id": "mod:ENERGY",
@@ -60,9 +63,10 @@
       "depends_on": [
         "mod:NUMERIC",
         "mod:GRAM",
-        "mod:ERROR"
+        "mod:ERROR",
+        "mod:RATIONAL"
       ],
-      "description": "Exact weighted finite square sums."
+      "description": "Exact weighted finite square sums. Includes exact bounded rational operations."
     },
     {
       "id": "mod:CERTIFICATE",
@@ -1536,6 +1540,1020 @@
       "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
       "required_gates": [],
       "reference_cases": []
+    },
+    {
+      "id": "ctr:RAT-DOT",
+      "module_id": "mod:NUMERIC",
+      "rust_symbol": "riemann_encabulator::numeric::rational_dot",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-DOT",
+      "domain": "Two equal-length rational slices, including empty.",
+      "claim": "Exact finite dot product on success; empty sum is zero.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow.",
+      "resources": "O(n) checked operations, O(1) auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-DOT-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-DOT-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-1/3"
+        },
+        {
+          "id": "REF-RAT-DOT-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-DOT-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-DOT-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-DOT-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "2/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-MATRIX-VIEW",
+      "module_id": "mod:MATRIX",
+      "rust_symbol": "riemann_encabulator::matrix::RationalMatrix",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-MATRIX-VIEW",
+      "domain": "Checked row-major shape equals input slice length; zero dimensions valid.",
+      "claim": "new, rows, cols, get, transpose, Copy, Clone and Debug: preserve exact logical shape and entries; get returns None out of range; transpose swaps logical dimensions and indices without copying; double transpose recovers original view.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow for constructor; out-of-bounds get returns None.",
+      "resources": "O(1) fixed-width operations and auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-MATRIX-VIEW-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-VIEW-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "2,3:1/2,2/1,3/1,4/1,5/1,-6/7"
+        },
+        {
+          "id": "REF-RAT-MATRIX-VIEW-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-VIEW-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "3,2:1/2,4/1,2/1,5/1,3/1,-6/7"
+        },
+        {
+          "id": "REF-RAT-MATRIX-VIEW-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-VIEW-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "4,0:-"
+        },
+        {
+          "id": "REF-RAT-MATRIX-VIEW-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-VIEW-4",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "3,0:-"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-MATRIX-SYM",
+      "module_id": "mod:MATRIX",
+      "rust_symbol": "riemann_encabulator::matrix::RationalMatrix::is_symmetric",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-MATRIX-SYM",
+      "domain": "Validated rational matrix view.",
+      "claim": "Exact transpose symmetry; rectangular false, empty square true.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "Infallible boolean on validated view.",
+      "resources": "O(n^2) comparisons for square, O(1) otherwise; O(1) auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-MATRIX-SYM-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-SYM-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-RAT-MATRIX-SYM-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-SYM-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-RAT-MATRIX-SYM-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-SYM-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-RAT-MATRIX-SYM-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-SYM-4",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-MATRIX-QUAD",
+      "module_id": "mod:MATRIX",
+      "rust_symbol": "riemann_encabulator::matrix::RationalMatrix::quadratic",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-MATRIX-QUAD",
+      "domain": "Square logical matrix and matching rational vector, including empty; no symmetry requirement.",
+      "claim": "Exact x^T A x on success using checked row sums.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow.",
+      "resources": "O(n^2) checked operations and O(1) auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-MATRIX-QUAD-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-QUAD-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "121/48"
+        },
+        {
+          "id": "REF-RAT-MATRIX-QUAD-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-QUAD-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "121/48"
+        },
+        {
+          "id": "REF-RAT-MATRIX-QUAD-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-QUAD-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-MATRIX-QUAD-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-QUAD-4",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-3/2"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-MATRIX-MUL",
+      "module_id": "mod:MATRIX",
+      "rust_symbol": "riemann_encabulator::matrix::RationalMatrix::mul_into",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-MATRIX-MUL",
+      "domain": "Logical m-by-k and k-by-n matrices; checked m*n equals caller output slice length.",
+      "claim": "Exact row-major product on success. Return immediately for zero output size; fill zeros when k=0.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow; validation before writes.",
+      "resources": "O(m*n*k + m*n) checked operations, O(1) auxiliary storage; empty output O(1). No heap allocation.",
+      "mutation": "Caller-owned output: unchanged on shape/size validation failure; on arithmetic error discard the entire output.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-MATRIX-MUL-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-MUL-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-3/2,1/6,49/8,2/1"
+        },
+        {
+          "id": "REF-RAT-MATRIX-MUL-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-MUL-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "1/1,4/1,7/1,13/1"
+        },
+        {
+          "id": "REF-RAT-MATRIX-MUL-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-MUL-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1,0/1,0/1,0/1,0/1,0/1"
+        },
+        {
+          "id": "REF-RAT-MATRIX-MUL-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-MUL-4",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-RAT-MATRIX-MUL-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-MUL-5",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-RAT-MATRIX-MUL-6",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-MATRIX-MUL-6",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-2/3"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-GRAM-TYPE",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::RationalGram2",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-GRAM-TYPE",
+      "domain": "Any three represented rational fields.",
+      "claim": "Public aa, ab, bb; fieldwise Eq/PartialEq, Copy, Clone, Debug. Fields alone assert no Gram provenance or positivity.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "No arithmetic errors for storing represented fields.",
+      "resources": "O(1) storage and access. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-GRAM-TYPE-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-TYPE-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "1/2,-2/3,3/4"
+        },
+        {
+          "id": "REF-RAT-GRAM-TYPE-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-TYPE-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1,1/1,-1/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-GRAM-DET",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::RationalGram2::determinant",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-GRAM-DET",
+      "domain": "Any stored RationalGram2 fields.",
+      "claim": "Exact aa*bb-ab^2 on success; no sign assumption.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "Overflow.",
+      "resources": "O(1) checked operations and auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-GRAM-DET-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-DET-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-5/72"
+        },
+        {
+          "id": "REF-RAT-GRAM-DET-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-DET-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-1/1"
+        },
+        {
+          "id": "REF-RAT-GRAM-DET-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-DET-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-GRAM-CROSS",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::rational_weighted_inner_product",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-GRAM-CROSS",
+      "domain": "Three equal-length rational slices including empty; signed weights allowed.",
+      "claim": "Exact sum of w_i*a_i*b_i, increasing index order.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow.",
+      "resources": "O(n) checked operations, O(1) auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-GRAM-CROSS-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-CROSS-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "73/12"
+        },
+        {
+          "id": "REF-RAT-GRAM-CROSS-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-CROSS-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-GRAM-CROSS-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-CROSS-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "1/2"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-GRAM-WEIGHTED",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::rational_weighted_gram",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-GRAM-WEIGHTED",
+      "domain": "Three equal-length rational slices including empty; signed weights allowed.",
+      "claim": "Exact aa, ab, bb from two weighted self-sums and one cross sum.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow.",
+      "resources": "O(n) checked operations, three passes, O(1) auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-GRAM-WEIGHTED-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-WEIGHTED-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "1/1,0/1,-1/1"
+        },
+        {
+          "id": "REF-RAT-GRAM-WEIGHTED-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-WEIGHTED-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "35/36,-5/12,35/96"
+        },
+        {
+          "id": "REF-RAT-GRAM-WEIGHTED-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-WEIGHTED-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1,0/1,0/1"
+        },
+        {
+          "id": "REF-RAT-GRAM-WEIGHTED-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-WEIGHTED-4",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "9/1,18/1,36/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-GRAM-MINORS",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::rational_ordered_minors",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-GRAM-MINORS",
+      "domain": "Three equal-length rational slices; signed weights allowed.",
+      "claim": "Exact ordered double sum of w_i*w_j*(a_i*b_j-a_j*b_i)^2; equals twice the mathematical Gram determinant, diagonals zero and omitted. Both distinct orientations retained.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow.",
+      "resources": "O(n^2) checked operations, O(1) auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-GRAM-MINORS-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-MINORS-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-2/1"
+        },
+        {
+          "id": "REF-RAT-GRAM-MINORS-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-MINORS-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "65/216"
+        },
+        {
+          "id": "REF-RAT-GRAM-MINORS-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-MINORS-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-GRAM-MINORS-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-MINORS-4",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-GRAM-NONNEG",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::rational_nonnegative_gram_determinant",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-GRAM-NONNEG",
+      "domain": "Three equal-length rational slices, all weights >=0; premise explicitly validated.",
+      "claim": "Exact determinant of the input Gram entries, nonnegative on success; strict positivity is not asserted.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch before InvalidDomain for a negative weight; Overflow after validation.",
+      "resources": "O(n) checked operations and O(1) auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-GRAM-NONNEG-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-NONNEG-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "625/3456"
+        },
+        {
+          "id": "REF-RAT-GRAM-NONNEG-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-NONNEG-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-GRAM-NONNEG-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-NONNEG-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-GRAM-NONNEG-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-GRAM-NONNEG-4",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-ENERGY-SQUARE",
+      "module_id": "mod:ENERGY",
+      "rust_symbol": "riemann_encabulator::energy::rational_weighted_square_sum",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-ENERGY-SQUARE",
+      "domain": "Equal-length rational slices including empty; signed weights allowed.",
+      "claim": "Exact weighted square sum.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow.",
+      "resources": "O(n) checked operations and O(1) auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-ENERGY-SQUARE-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-SQUARE-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "5/8"
+        },
+        {
+          "id": "REF-RAT-ENERGY-SQUARE-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-SQUARE-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-ENERGY-SQUARE-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-SQUARE-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-4/9"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-ENERGY-POSITIVE",
+      "module_id": "mod:ENERGY",
+      "rust_symbol": "riemann_encabulator::energy::rational_weighted_positive_square_sum",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-ENERGY-POSITIVE",
+      "domain": "Equal-length rational slices including empty; signed weights allowed.",
+      "claim": "Exact weighted max(x,0)^2 sum; select positive part before square. Not the full two-source selector estimate.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow.",
+      "resources": "O(n) checked operations and O(1) auxiliary storage. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-ENERGY-POSITIVE-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-POSITIVE-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-1/2"
+        },
+        {
+          "id": "REF-RAT-ENERGY-POSITIVE-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-POSITIVE-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-ENERGY-POSITIVE-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-POSITIVE-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-ENERGY-POSITIVE-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-POSITIVE-4",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "3/4"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RAT-ENERGY-SIGNED",
+      "module_id": "mod:ENERGY",
+      "rust_symbol": "riemann_encabulator::energy::rational_signed_energy",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/extended_algebra.md",
+      "spec_locator": "RAT-ENERGY-SIGNED",
+      "domain": "Three equal-length rational slices, arbitrary represented rational coefficient c; signed weights allowed.",
+      "claim": "Exact expansion E(a)+c^2 E(b)+(2c)G(a,b), equal to E(a+c*b) in exact arithmetic. Empty sum zero without evaluating c. Nonempty evaluates all three Gram entries even at c=0.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, Overflow.",
+      "resources": "O(n) checked operations, O(1) auxiliary storage; no materialized vector. No heap allocation.",
+      "mutation": "Pure calculation or immutable borrowed view; no caller output mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RAT-ENERGY-SIGNED-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-SIGNED-1",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "625/1152"
+        },
+        {
+          "id": "REF-RAT-ENERGY-SIGNED-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-SIGNED-2",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-1343/72"
+        },
+        {
+          "id": "REF-RAT-ENERGY-SIGNED-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-SIGNED-3",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "-79/9"
+        },
+        {
+          "id": "REF-RAT-ENERGY-SIGNED-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-SIGNED-4",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RAT-ENERGY-SIGNED-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/extended_algebra.tsv"
+          ],
+          "reference_path": "verification/algebra_reference.py",
+          "reference_case": "REF-RAT-ENERGY-SIGNED-5",
+          "rust_test_path": "tests/extended_algebra.rs",
+          "rust_test_name": "shared_extended_algebra_cases",
+          "expected": "0/1"
+        }
+      ]
     }
   ]
 }

@@ -272,7 +272,7 @@ These results apply to their exact historical revisions. They do not automatical
 
 ## The Rust Unit
 
-**Status: v0.2.0, pre-release development.**
+**Status: v0.3.0 candidate, pre-release development.**
 
 The present repository implements selected reusable finite-mathematical components of the original research. It does not yet implement the complete mathematical apparatus described in the technical demonstration.
 
@@ -285,11 +285,13 @@ The present repository implements selected reusable finite-mathematical componen
 | Exact-data positivity verification | Implemented (integer inputs only) |
 | Reduced rational arithmetic | Implemented — [PR #2](https://github.com/HMarcusWH/Riemann-Encabulator/pull/2) |
 | Closed rational intervals | Implemented — [PR #2](https://github.com/HMarcusWH/Riemann-Encabulator/pull/2) |
-| Extended finite algebra | Planned |
+| Extended finite algebra | Implemented in the v0.3 candidate — qualification required |
 | Constrained polynomial approximation | Planned |
 | Block-matrix mathematics | Planned |
 | Finite stopping-tree algebra | Planned |
-| REKG-Lite traceability | Implemented — foundation qualification required |
+| REKG-Lite traceability | Implemented — [foundation PR #4](https://github.com/HMarcusWH/Riemann-Encabulator/pull/4) |
+
+The v0.3 candidate adds rational dot products, borrowed matrix/transpose views, caller-buffer matrix multiplication and quadratic forms, exact weighted Gram entries and ordered minors, and signed finite energy expansions. Arithmetic success gives the exact represented result; intermediate overflow may prevent a result. Matrix product output must be discarded on arithmetic failure. Nonnegative Gram determinants require explicitly nonnegative weights.
 
 The core is designed around zero external crate dependencies, `no_std`, forbidden unsafe code, caller-controlled storage, checked arithmetic, and explicit mathematical domains. The Rust library is independent of Lean at runtime and does not require any particular conclusion about the Riemann Hypothesis.
 
@@ -322,6 +324,7 @@ Supporting documentation:
 - [Development roadmap](docs/ROADMAP.md)
 - [REKG-Lite architecture](docs/ARCHITECTURE.md)
 - [Foundation qualification procedure](docs/FOUNDATION_QUALIFICATION.md)
+- [Extended algebra mathematical contracts](verification/soundness/extended_algebra.md)
 
 ## Verification and Attribution
 

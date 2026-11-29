@@ -91,7 +91,7 @@ class GraphControls(unittest.TestCase):
     def test_actual_seed_migration_and_inventory(self):
         r = self.reg()
         self.assertEqual(len([m for m in r.modules.values() if m["state"]=="implemented"]), 9)
-        self.assertEqual(len([c for c in r.contracts.values() if c["state"]=="implemented"]), 29)
+        self.assertEqual(len([c for c in r.contracts.values() if c["state"]=="implemented"]), 43)
         for cid in ("ctr:GRAM-WEIGHTED", "ctr:ENERGY-POSITIVE", "ctr:CERT-INT-PD-001", "ctr:CERT-INT-WITNESS"):
             self.assertIn(cid, r.bindings)
         self.assertEqual(r.bindings["ctr:ENERGY-POSITIVE"]["relation"], "ADAPTED")
@@ -100,6 +100,41 @@ class GraphControls(unittest.TestCase):
         self.assertEqual({n["kind"] for n in r.graph["nodes"]}, set(["source","module","contract","gate","evidence"]))
         self.assertFalse(any(e["type"]=="RECEIPT_FOR" for e in r.graph["edges"]))
         self.assertEqual(g.overlay(r,[],[])["release_state"],"BLOCKED")
+
+    def test_extended_algebra_inventory_and_anchors(self):
+        r = self.reg()
+        ids = {
+            "ctr:RAT-DOT", "ctr:RAT-MATRIX-VIEW", "ctr:RAT-MATRIX-SYM",
+            "ctr:RAT-MATRIX-QUAD", "ctr:RAT-MATRIX-MUL", "ctr:RAT-GRAM-TYPE",
+            "ctr:RAT-GRAM-DET", "ctr:RAT-GRAM-CROSS", "ctr:RAT-GRAM-WEIGHTED",
+            "ctr:RAT-GRAM-MINORS", "ctr:RAT-GRAM-NONNEG", "ctr:RAT-ENERGY-SQUARE",
+            "ctr:RAT-ENERGY-POSITIVE", "ctr:RAT-ENERGY-SIGNED",
+        }
+        self.assertEqual(
+            {c["id"] for c in r.contracts.values()
+             if c["spec_path"] == "verification/soundness/extended_algebra.md"},
+            ids,
+        )
+        for cid in ids:
+            self.assertEqual(r.contracts[cid]["state"], "implemented")
+            self.assertTrue(r.contracts[cid]["release_scope"])
+            self.assertTrue(r.controls_by["gate:NEGATIVE-CONTROLS", cid])
+        ref_ids = {v["id"] for cid in ids for v in r.contracts[cid]["reference_cases"]}
+        self.assertEqual(len(ref_ids), 53)
+        self.assertEqual(
+            sum(len(c["reference_cases"]) for c in r.contracts.values()
+                if c["state"] == "implemented"), 96,
+        )
+        for cid, source in [
+            ("ctr:RAT-GRAM-MINORS", "src:WEIGHTED-MINORS"),
+            ("ctr:RAT-GRAM-NONNEG", "src:WEIGHTED-DET-NONNEG"),
+            ("ctr:RAT-ENERGY-SIGNED", "src:WEIGHTED-SIGNED-ENERGY"),
+        ]:
+            self.assertEqual(r.bindings[cid]["relation"], "DIRECT")
+            self.assertIn({"role": "primary", "source_id": source}, r.bindings[cid]["anchors"])
+        self.assertEqual(r.bindings["ctr:RAT-ENERGY-POSITIVE"]["relation"], "ADAPTED")
+        self.assertEqual(r.bindings["ctr:RAT-MATRIX-MUL"]["relation"], "SUPPORT")
+        self.assertIn("ctr:RAT-MATRIX-MUL", r.impact("src/rational.rs")["contracts"])
 
     def test_duplicate_json_key_nonfinite_surrogate_bom(self):
         for data in [b'{"x":1,"x":2}', b'{"x":NaN}', b'{"x":1e999}', b'{"x":"\\ud800"}', b'\xef\xbb\xbf{}', b'\xff']:

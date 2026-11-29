@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 0.5.0 ordinary polynomial mathematics candidate
+
+- Add finite ascending-degree rational polynomial evaluation, degree, formal derivative coefficients and derivative evaluation, addition and convolution multiplication.
+- Add exact interpolation at distinct rational nodes using caller-owned output and scratch, derivative-value constraint checks and induced monomial-coefficient metric evaluation. No optimization or analytic approximation theorem.
+- Activate two existing planned REKG-Lite IDs and add seven new contracts, 55 exact reference cases and nine control records; retain all previous 134 cases and 25 source records.
+- Preserve old mathematical operations, dependency policy, exact source pins and verification workflow. Publication remains disabled; hosted qualification and independent review are separate.
+
 ## Unreleased — 0.4.0 exact rational certificate candidate
 
 - Add exact rational shifted-factor and nonpositive-witness verification, preserving all existing integer checker semantics.

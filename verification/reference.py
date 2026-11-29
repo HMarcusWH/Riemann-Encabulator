@@ -74,3 +74,8 @@ run_algebra_reference(root)
 from certificate_reference import run as run_certificate_reference
 
 run_certificate_reference(root)
+
+# v0.5 retains all earlier exact cases and adds ordinary polynomial cases.
+from polynomial_reference import run as run_polynomial_reference
+
+run_polynomial_reference(root)

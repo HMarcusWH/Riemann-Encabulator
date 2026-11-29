@@ -59,6 +59,9 @@ pub fn rational_signed_energy(
     }
     let g = crate::gram::rational_weighted_gram(w, a, b)?;
     let c_squared = c.checked_mul(c)?;
-    let cross = Rational::from_integer(2).checked_mul(c)?.checked_mul(g.ab)?;
-    g.aa.checked_add(c_squared.checked_mul(g.bb)?)?.checked_add(cross)
+    let cross = Rational::from_integer(2)
+        .checked_mul(c)?
+        .checked_mul(g.ab)?;
+    g.aa.checked_add(c_squared.checked_mul(g.bb)?)?
+        .checked_add(cross)
 }

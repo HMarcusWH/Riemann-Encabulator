@@ -37,13 +37,19 @@ fn text(v: &[Rational]) -> String {
     if v.is_empty() {
         "-".to_owned()
     } else {
-        v.iter().map(ToString::to_string).collect::<Vec<_>>().join(",")
+        v.iter()
+            .map(ToString::to_string)
+            .collect::<Vec<_>>()
+            .join(",")
     }
 }
 
 fn matrix_parts(s: &str) -> (usize, usize, bool, Vec<Rational>) {
     let (shape, data) = s.split_once(':').unwrap();
-    let shape: Vec<_> = shape.split(',').map(|v| v.parse::<usize>().unwrap()).collect();
+    let shape: Vec<_> = shape
+        .split(',')
+        .map(|v| v.parse::<usize>().unwrap())
+        .collect();
     assert_eq!(shape.len(), 3);
     assert!(shape[2] <= 1);
     (shape[0], shape[1], shape[2] == 1, vec(data))
@@ -79,7 +85,9 @@ fn matrix_text(a: RationalMatrix<'_>) -> String {
 
 fn evaluate(op: &str, args: &[&str]) -> String {
     match op {
-        "dot" => rational_dot(&vec(args[0]), &vec(args[1])).unwrap().to_string(),
+        "dot" => rational_dot(&vec(args[0]), &vec(args[1]))
+            .unwrap()
+            .to_string(),
         "view" | "symmetry" | "quadratic" | "multiply" => {
             let (r, c, t, data) = matrix_parts(args[0]);
             let a = view(r, c, t, &data);
@@ -90,7 +98,7 @@ fn evaluate(op: &str, args: &[&str]) -> String {
                 "multiply" => {
                     let (r, c, t, data_b) = matrix_parts(args[1]);
                     let b = view(r, c, t, &data_b);
-                    let mut out = vec![q(7, 11); a.rows()*b.cols()];
+                    let mut out = vec![q(7, 11); a.rows() * b.cols()];
                     a.mul_into(b, &mut out).unwrap();
                     text(&out)
                 }
@@ -99,8 +107,19 @@ fn evaluate(op: &str, args: &[&str]) -> String {
         }
         "gram_type" | "determinant" => {
             let data = vec(args[0]);
-            let g = RationalGram2 { aa: data[0], ab: data[1], bb: data[2] };
-            assert_eq!(g, RationalGram2 { aa: g.aa, ab: g.ab, bb: g.bb });
+            let g = RationalGram2 {
+                aa: data[0],
+                ab: data[1],
+                bb: data[2],
+            };
+            assert_eq!(
+                g,
+                RationalGram2 {
+                    aa: g.aa,
+                    ab: g.ab,
+                    bb: g.bb
+                }
+            );
             if op == "determinant" {
                 g.determinant().unwrap().to_string()
             } else {
@@ -110,19 +129,31 @@ fn evaluate(op: &str, args: &[&str]) -> String {
         "cross" | "gram" | "ordered_minors" | "nonnegative_det" | "signed_energy" => {
             let (w, a, b) = (vec(args[0]), vec(args[1]), vec(args[2]));
             match op {
-                "cross" => rational_weighted_inner_product(&w, &a, &b).unwrap().to_string(),
+                "cross" => rational_weighted_inner_product(&w, &a, &b)
+                    .unwrap()
+                    .to_string(),
                 "gram" => {
                     let g = rational_weighted_gram(&w, &a, &b).unwrap();
                     text(&[g.aa, g.ab, g.bb])
                 }
                 "ordered_minors" => rational_ordered_minors(&w, &a, &b).unwrap().to_string(),
-                "nonnegative_det" => rational_nonnegative_gram_determinant(&w, &a, &b).unwrap().to_string(),
-                "signed_energy" => rational_signed_energy(&w, &a, &b, parse_q(args[3])).unwrap().to_string(),
+                "nonnegative_det" => rational_nonnegative_gram_determinant(&w, &a, &b)
+                    .unwrap()
+                    .to_string(),
+                "signed_energy" => rational_signed_energy(&w, &a, &b, parse_q(args[3]))
+                    .unwrap()
+                    .to_string(),
                 _ => unreachable!(),
             }
         }
-        "square_sum" => rational_weighted_square_sum(&vec(args[0]), &vec(args[1])).unwrap().to_string(),
-        "positive_square_sum" => rational_weighted_positive_square_sum(&vec(args[0]), &vec(args[1])).unwrap().to_string(),
+        "square_sum" => rational_weighted_square_sum(&vec(args[0]), &vec(args[1]))
+            .unwrap()
+            .to_string(),
+        "positive_square_sum" => {
+            rational_weighted_positive_square_sum(&vec(args[0]), &vec(args[1]))
+                .unwrap()
+                .to_string()
+        }
         _ => panic!("unknown algebra fixture operation {op}"),
     }
 }
@@ -151,7 +182,10 @@ fn rational_dot_controls() {
     assert_eq!(rational_dot(&[one], &[]), Err(Error::DimensionMismatch));
     assert_eq!(rational_dot(&[max], &[q(2, 1)]), Err(Error::Overflow));
     // Exact final value would be max; the intervening addition is unrepresentable.
-    assert_eq!(rational_dot(&[max, one, q(-1, 1)], &[one; 3]), Err(Error::Overflow));
+    assert_eq!(
+        rational_dot(&[max, one, q(-1, 1)], &[one; 3]),
+        Err(Error::Overflow)
+    );
     assert_eq!(rational_dot(&[max, max], &[one, q(-1, 1)]), Ok(zero));
 }
 
@@ -160,11 +194,17 @@ fn rational_view_controls() {
     let a = RationalMatrix::new(usize::MAX, 0, &[]).unwrap();
     let t = a.transpose();
     assert_eq!((t.rows(), t.cols()), (0, usize::MAX));
-    assert_eq!(t.get(0, usize::MAX-1), None);
-    assert_eq!(a.get(usize::MAX-1, 0), None);
+    assert_eq!(t.get(0, usize::MAX - 1), None);
+    assert_eq!(a.get(usize::MAX - 1, 0), None);
     assert_eq!(t.transpose().rows(), usize::MAX);
-    assert_eq!(RationalMatrix::new(usize::MAX, 2, &[]).unwrap_err(), Error::Overflow);
-    assert_eq!(RationalMatrix::new(2, 2, &[Rational::ONE]).unwrap_err(), Error::DimensionMismatch);
+    assert_eq!(
+        RationalMatrix::new(usize::MAX, 2, &[]).unwrap_err(),
+        Error::Overflow
+    );
+    assert_eq!(
+        RationalMatrix::new(2, 2, &[Rational::ONE]).unwrap_err(),
+        Error::DimensionMismatch
+    );
     assert!(!a.is_symmetric());
     assert!(!t.is_symmetric());
     assert!(RationalMatrix::new(0, 0, &[]).unwrap().is_symmetric());
@@ -187,7 +227,10 @@ fn rational_quadratic_controls() {
     assert_eq!(square.quadratic(&[]), Err(Error::DimensionMismatch));
     assert_eq!(square.quadratic(&[q(2, 1)]), Err(Error::Overflow));
     assert_eq!(square.quadratic(&[one]), Ok(max));
-    assert_eq!(RationalMatrix::new(0, 0, &[]).unwrap().quadratic(&[]), Ok(zero));
+    assert_eq!(
+        RationalMatrix::new(0, 0, &[]).unwrap().quadratic(&[]),
+        Ok(zero)
+    );
 }
 
 #[test]
@@ -199,8 +242,16 @@ fn rational_product_controls() {
     let mut out = [sentinel];
     assert_eq!(huge_a.mul_into(huge_b, &mut out), Err(Error::Overflow));
     assert_eq!(out, [sentinel]);
-    assert_eq!(huge_a.mul_into(RationalMatrix::new(0, 0, &[]).unwrap(), &mut []), Ok(()));
-    assert_eq!(RationalMatrix::new(0, 0, &[]).unwrap().mul_into(huge_b, &mut []), Ok(()));
+    assert_eq!(
+        huge_a.mul_into(RationalMatrix::new(0, 0, &[]).unwrap(), &mut []),
+        Ok(())
+    );
+    assert_eq!(
+        RationalMatrix::new(0, 0, &[])
+            .unwrap()
+            .mul_into(huge_b, &mut []),
+        Ok(())
+    );
     let data = [one];
     let a = RationalMatrix::new(1, 1, &data).unwrap();
     let empty = RationalMatrix::new(0, 1, &[]).unwrap();
@@ -229,25 +280,73 @@ fn rational_gram_controls() {
     let a = [one, zero];
     let b = [zero, one];
     let g = rational_weighted_gram(&w, &a, &b).unwrap();
-    assert_eq!(g, RationalGram2 { aa: one, ab: zero, bb: q(-1, 1) });
+    assert_eq!(
+        g,
+        RationalGram2 {
+            aa: one,
+            ab: zero,
+            bb: q(-1, 1)
+        }
+    );
     assert_eq!(g.determinant(), Ok(q(-1, 1)));
     assert_eq!(rational_ordered_minors(&w, &a, &b), Ok(q(-2, 1)));
-    assert_eq!(rational_nonnegative_gram_determinant(&w, &a, &b), Err(Error::InvalidDomain));
+    assert_eq!(
+        rational_nonnegative_gram_determinant(&w, &a, &b),
+        Err(Error::InvalidDomain)
+    );
     // A negative weight is invalid even when it would give a zero determinant.
-    assert_eq!(rational_nonnegative_gram_determinant(&[q(-1, 1)], &[zero], &[zero]), Err(Error::InvalidDomain));
+    assert_eq!(
+        rational_nonnegative_gram_determinant(&[q(-1, 1)], &[zero], &[zero]),
+        Err(Error::InvalidDomain)
+    );
     // Shape validation must precede arithmetic or the weight-domain check.
-    assert_eq!(rational_weighted_inner_product(&w, &a, &[]), Err(Error::DimensionMismatch));
-    assert_eq!(rational_weighted_gram(&w, &[], &b), Err(Error::DimensionMismatch));
-    assert_eq!(rational_ordered_minors(&w, &a, &[]), Err(Error::DimensionMismatch));
-    assert_eq!(rational_nonnegative_gram_determinant(&w, &a, &[]), Err(Error::DimensionMismatch));
-    assert_eq!(rational_weighted_inner_product(&[one], &[max], &[max]), Err(Error::Overflow));
-    assert_eq!(rational_weighted_gram(&[one], &[max], &[one]), Err(Error::Overflow));
-    assert_eq!(RationalGram2 { aa: max, ab: zero, bb: q(2, 1) }.determinant(), Err(Error::Overflow));
-    assert_eq!(rational_ordered_minors(&[one; 2], &[max, zero], &b), Err(Error::Overflow));
-    assert_eq!(rational_nonnegative_gram_determinant(&[one], &[max], &[one]), Err(Error::Overflow));
+    assert_eq!(
+        rational_weighted_inner_product(&w, &a, &[]),
+        Err(Error::DimensionMismatch)
+    );
+    assert_eq!(
+        rational_weighted_gram(&w, &[], &b),
+        Err(Error::DimensionMismatch)
+    );
+    assert_eq!(
+        rational_ordered_minors(&w, &a, &[]),
+        Err(Error::DimensionMismatch)
+    );
+    assert_eq!(
+        rational_nonnegative_gram_determinant(&w, &a, &[]),
+        Err(Error::DimensionMismatch)
+    );
+    assert_eq!(
+        rational_weighted_inner_product(&[one], &[max], &[max]),
+        Err(Error::Overflow)
+    );
+    assert_eq!(
+        rational_weighted_gram(&[one], &[max], &[one]),
+        Err(Error::Overflow)
+    );
+    assert_eq!(
+        RationalGram2 {
+            aa: max,
+            ab: zero,
+            bb: q(2, 1)
+        }
+        .determinant(),
+        Err(Error::Overflow)
+    );
+    assert_eq!(
+        rational_ordered_minors(&[one; 2], &[max, zero], &b),
+        Err(Error::Overflow)
+    );
+    assert_eq!(
+        rational_nonnegative_gram_determinant(&[one], &[max], &[one]),
+        Err(Error::Overflow)
+    );
     // A single diagonal ordered minor is exactly zero even with large entries.
     assert_eq!(rational_ordered_minors(&[one], &[max], &[max]), Ok(zero));
-    assert_eq!(rational_nonnegative_gram_determinant(&[zero, one], &a, &b), Ok(zero));
+    assert_eq!(
+        rational_nonnegative_gram_determinant(&[zero, one], &a, &b),
+        Ok(zero)
+    );
 }
 
 #[test]
@@ -255,17 +354,50 @@ fn rational_energy_controls() {
     let (one, zero, max) = (Rational::ONE, Rational::ZERO, q(i64::MAX, 1));
     let min = q(i64::MIN, 1);
     let negative = q(-1, 1);
-    assert_eq!(rational_weighted_square_sum(&[negative], &[q(2, 1)]), Ok(q(-4, 1)));
-    assert_eq!(rational_weighted_positive_square_sum(&[negative], &[q(2, 1)]), Ok(q(-4, 1)));
-    assert_eq!(rational_weighted_positive_square_sum(&[max], &[min]), Ok(zero));
-    assert_eq!(rational_weighted_square_sum(&[one], &[]), Err(Error::DimensionMismatch));
-    assert_eq!(rational_weighted_positive_square_sum(&[one], &[]), Err(Error::DimensionMismatch));
-    assert_eq!(rational_signed_energy(&[one], &[one], &[], zero), Err(Error::DimensionMismatch));
-    assert_eq!(rational_weighted_square_sum(&[one], &[max]), Err(Error::Overflow));
-    assert_eq!(rational_weighted_positive_square_sum(&[one], &[max]), Err(Error::Overflow));
-    assert_eq!(rational_signed_energy(&[one], &[one], &[one], max), Err(Error::Overflow));
+    assert_eq!(
+        rational_weighted_square_sum(&[negative], &[q(2, 1)]),
+        Ok(q(-4, 1))
+    );
+    assert_eq!(
+        rational_weighted_positive_square_sum(&[negative], &[q(2, 1)]),
+        Ok(q(-4, 1))
+    );
+    assert_eq!(
+        rational_weighted_positive_square_sum(&[max], &[min]),
+        Ok(zero)
+    );
+    assert_eq!(
+        rational_weighted_square_sum(&[one], &[]),
+        Err(Error::DimensionMismatch)
+    );
+    assert_eq!(
+        rational_weighted_positive_square_sum(&[one], &[]),
+        Err(Error::DimensionMismatch)
+    );
+    assert_eq!(
+        rational_signed_energy(&[one], &[one], &[], zero),
+        Err(Error::DimensionMismatch)
+    );
+    assert_eq!(
+        rational_weighted_square_sum(&[one], &[max]),
+        Err(Error::Overflow)
+    );
+    assert_eq!(
+        rational_weighted_positive_square_sum(&[one], &[max]),
+        Err(Error::Overflow)
+    );
+    assert_eq!(
+        rational_signed_energy(&[one], &[one], &[one], max),
+        Err(Error::Overflow)
+    );
     assert_eq!(rational_signed_energy(&[], &[], &[], min), Ok(zero));
     // A nonempty expansion evaluates all Gram entries, even when c is zero.
-    assert_eq!(rational_signed_energy(&[one], &[zero], &[max], zero), Err(Error::Overflow));
-    assert_eq!(rational_signed_energy(&[one], &[one], &[one], negative), Ok(zero));
+    assert_eq!(
+        rational_signed_energy(&[one], &[zero], &[max], zero),
+        Err(Error::Overflow)
+    );
+    assert_eq!(
+        rational_signed_energy(&[one], &[one], &[one], negative),
+        Ok(zero)
+    );
 }

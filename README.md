@@ -222,7 +222,7 @@ For installations not requiring the complete analytic number-theoretical apparat
 
 The initial Rust assembly consists of checked bounded integer arithmetic, borrowed finite matrices, weighted Gram algebra, positive-part energy evaluation, and exact-data positivity certificates.
 
-A supplementary reduced-fraction and rational-interval assembly has been developed, with further finite algebra, constrained polynomial approximation, block-matrix mathematics, and discrete mathematical components scheduled for integration.
+A supplementary reduced-fraction and rational-interval assembly has now been incorporated into the Rust unit, with further finite algebra, constrained polynomial approximation, block-matrix mathematics, and discrete mathematical components scheduled for integration.
 
 The Rust unit is of the zero-external-dependency type, requiring neither unsafe Rust nor heap allocation in its core operations.
 
@@ -272,7 +272,7 @@ These results apply to their exact historical revisions. They do not automatical
 
 ## The Rust Unit
 
-**Status: pre-release development.**
+**Status: v0.2.0, pre-release development.**
 
 The present repository implements selected reusable finite-mathematical components of the original research. It does not yet implement the complete mathematical apparatus described in the technical demonstration.
 
@@ -282,16 +282,16 @@ The present repository implements selected reusable finite-mathematical componen
 | Borrowed finite matrices | Implemented |
 | Weighted Gram algebra | Implemented |
 | Finite positive-part energy | Implemented |
-| Exact-data positivity verification | Implemented |
-| Reduced rational arithmetic | PR #2 candidate |
-| Closed rational intervals | PR #2 candidate |
+| Exact-data positivity verification | Implemented (integer inputs only) |
+| Reduced rational arithmetic | Implemented — [PR #2](https://github.com/HMarcusWH/Riemann-Encabulator/pull/2) |
+| Closed rational intervals | Implemented — [PR #2](https://github.com/HMarcusWH/Riemann-Encabulator/pull/2) |
 | Extended finite algebra | Planned |
 | Constrained polynomial approximation | Planned |
 | Block-matrix mathematics | Planned |
 | Finite stopping-tree algebra | Planned |
 | REKG-Lite traceability | Specified |
 
-The core is designed around zero external crate dependencies, `no_std`, forbidden unsafe code, caller-controlled storage, checked arithmetic, and explicit mathematical domains.
+The core is designed around zero external crate dependencies, `no_std`, forbidden unsafe code, caller-controlled storage, checked arithmetic, and explicit mathematical domains. The Rust library is independent of Lean at runtime and does not require any particular conclusion about the Riemann Hypothesis.
 
 ## Installation and Operation
 
@@ -303,7 +303,7 @@ cargo run --offline --locked --example matrix_certification
 python3 verification/reference.py
 ```
 
-The current example verifies a supplied exact integer factor for a symmetric positive-definite matrix.
+The current example verifies a supplied exact integer factor for a symmetric positive-definite matrix. It does not compute the factor or establish a property of a measured or approximated matrix. The rational and interval types do not enlarge the integer matrix certificate's accepted input domain.
 
 The implemented certificate checker is restricted to its specified input representation. It does not perform automatic factorization, arbitrary-precision arithmetic, floating-point certification, or general numerical verification of the Riemann Hypothesis.
 
@@ -311,7 +311,7 @@ The implemented certificate checker is restricted to its specified input represe
 
 The remaining development is governed by the [source-anchored BUILD PLAN v1.3 — REKG-Lite, audited](docs/BUILD_PLAN.md).
 
-The specification includes manuscript and Lean declaration correspondence, mathematical assumptions, numerical contracts, implementation boundaries, dependency-ordered development stages, independent reference requirements, and release acceptance gates.
+The specification includes manuscript and Lean declaration correspondence, mathematical assumptions, numerical contracts, implementation boundaries, dependency-ordered development stages, independent reference requirements, and release acceptance gates. It describes planned work, not completed implementation or release qualification. Dated source and CI observations are historical snapshots. Actual PR numbers may differ from the planned sequence.
 
 Supporting documentation:
 
@@ -331,7 +331,7 @@ All guarantees remain restricted to their stated mathematical assumptions, suppo
 
 ## License
 
-Apache-2.0.
+Apache-2.0. Crates.io publication remains disabled pending release review.
 
 See [LICENSE](LICENSE), [NOTICE](NOTICE), and [CITATION.cff](CITATION.cff) for licensing, attribution, and citation information.
 

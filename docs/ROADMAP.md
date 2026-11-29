@@ -2,7 +2,7 @@
 
 0.1: establish the bounded exact finite-algebra core, review source provenance, run current-head tests and compile on named targets. Do not publish until the qualification record is complete.
 
-0.2: consider a bounded rational or rigorously enclosed numerical representation for ordinary scientific mathematics. Require independent soundness arguments and counterexamples before exposing stronger certificates.
+0.2 candidate: bounded reduced rational numbers and closed rational intervals for ordinary scientific mathematics. Require current-head CI, independent fixture checks and review of representation and containment contracts. This does not extend the integer certificate API.
 
 0.3+: review additional generic algebraic results individually. A source-specific or noncomputable theorem is not an executable algorithm. Use explicit assumptions, independently stated target contracts, small exact fixtures and numerical bounds where needed.
 

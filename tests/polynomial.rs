@@ -50,8 +50,7 @@ fn case(op: &str, args: &[&str]) -> String {
     }
     let a = vecq(args[0]);
     match op {
-        "degree" => polynomial::degree(&a)
-            .map_or_else(|| "None".to_owned(), |d| d.to_string()),
+        "degree" => polynomial::degree(&a).map_or_else(|| "None".to_owned(), |d| d.to_string()),
         "evaluate" => polynomial::evaluate(&a, q(args[1])).unwrap().to_string(),
         "derivative_at" => {
             polynomial::evaluate_derivative(&a, args[1].parse().unwrap(), q(args[2]))
@@ -186,10 +185,7 @@ fn addition_controls() {
         Err(Error::DimensionMismatch)
     );
     assert_eq!(out, [o]);
-    assert_eq!(
-        polynomial::add_into(&[o], &[q("-1")], &mut out),
-        Ok(())
-    );
+    assert_eq!(polynomial::add_into(&[o], &[q("-1")], &mut out), Ok(()));
     assert_eq!(out, [z]);
     assert_eq!(
         polynomial::add_into(&[max], &[o], &mut out),
@@ -258,7 +254,10 @@ fn constraint_controls() {
         basis::check_polynomial_constraints(&[o], &[z], &[], &[o]),
         Err(Error::DimensionMismatch)
     );
-    assert_eq!(basis::check_polynomial_constraints(&[], &[], &[], &[]), Ok(true));
+    assert_eq!(
+        basis::check_polynomial_constraints(&[], &[], &[], &[]),
+        Ok(true)
+    );
     assert_eq!(
         basis::check_polynomial_constraints(&[o], &[z], &[0], &[z]),
         Ok(false)
@@ -286,8 +285,14 @@ fn metric_controls() {
     );
     let dependent = [o, o, q("2"), q("2")];
     let dependent = RationalMatrix::new(2, 2, &dependent).unwrap();
-    assert_eq!(basis::coordinate_norm_squared(dependent, &[o, q("-1")]), Ok(z));
+    assert_eq!(
+        basis::coordinate_norm_squared(dependent, &[o, q("-1")]),
+        Ok(z)
+    );
     let large = [max];
     let large = RationalMatrix::new(1, 1, &large).unwrap();
-    assert_eq!(basis::coordinate_norm_squared(large, &[o]), Err(Error::Overflow));
+    assert_eq!(
+        basis::coordinate_norm_squared(large, &[o]),
+        Err(Error::Overflow)
+    );
 }

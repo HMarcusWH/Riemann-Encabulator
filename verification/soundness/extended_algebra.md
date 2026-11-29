@@ -1,0 +1,55 @@
+# v0.3 extended exact finite algebra — operation contracts
+
+This is the authored specification and specialization argument for the additional rational APIs. It is not independent review or a compiler proof of Rust. The v0.2 [core contracts](core.md) and integer API remain unchanged, including the integer-only positive-definiteness certificates. The [audited build plan](../../docs/BUILD_PLAN.md) supplies the development scope. The [source registry](../theorem_map.json), [operation contracts](../module_contracts.json), [negative controls](../counterexamples.json), and [shared exact cases](../../tests/fixtures/extended_algebra.tsv) identify the new finite mathematics at operation level.
+
+## Representation, order and errors
+
+All operands and successful rational intermediates use the original reduced i64 numerator/positive i64 denominator representation. Each checked binary operation uses the existing i128 normalization path; every returned value is exact, but a representable final answer need not have representable intermediates. Each sum uses the documented input order. The library does not silently rearrange a sum or increase precision to force success. Error::DimensionMismatch is a shape/length failure; Error::InvalidDomain is a failed mathematical input premise; Error::Overflow is a size/representation failure. No error carries a numerical answer. No float, allocator, unsafe code, or external Rust dependency is introduced. Complexity below counts bounded checked rational operations, each of which includes the existing Euclidean normalization cost; auxiliary space excludes caller inputs and outputs.
+
+## RAT-DOT
+
+`numeric::rational_dot` accepts two equal-length rational slices (including empty). It multiplies corresponding entries and accumulates from zero using checked addition. Induction on the number of processed entries identifies each successful partial sum with its exact real counterpart. Thus success evaluates the finite dot product; the empty value is zero. The upstream cross definition with unit weights supplies the direct mathematical specialization. The arithmetic representation is a separate implementation argument. O(n) checked operations, O(1) auxiliary storage, no mutation.
+
+## RAT-MATRIX-VIEW
+
+`matrix::RationalMatrix` borrows an immutable row-major slice, storing its original dimensions and a transpose flag. `new` requires the checked usize product of dimensions to equal the slice length. It accepts zero dimensions; in particular MAX-by-zero has no entries. `rows` and `cols` are the logical dimensions; `get(i,j)` returns None outside the logical rectangle. In the ordinary view an in-range entry is i*base_cols+j; in the transposed view the same bound applies to j*base_cols+i. The checked original shape proves both indices are strictly below the slice length, so no intermediate index can overflow. The flag swaps dimensions and coordinate lookup; toggling it twice recovers the original logical view. `transpose` neither copies elements nor allocates. The type implements Copy, Clone and Debug; debug text is not a wire format. This groups the constructor and elementary accessors/transpose under one type contract. O(1) operations and auxiliary storage; immutable input.
+
+## RAT-MATRIX-SYM
+
+`RationalMatrix::is_symmetric` compares exact entries below the logical diagonal with their transposed partners. Rectangular matrices return false immediately, even for huge empty shapes; the empty square is symmetric. Every checked comparison uses the canonical rational equality, so equality on these pairs is equivalent to exact transpose symmetry. O(n^2) comparisons for an n-by-n view, O(1) otherwise and O(1) auxiliary storage; no mutation. Symmetry is not a positivity certificate.
+
+## RAT-MATRIX-QUAD
+
+`RationalMatrix::quadratic` requires a square logical shape matching the vector length. The empty square and empty vector give zero. The operation first accumulates each row sum, then accumulates x_i times that sum. The exact identity is x^T A x = sum_i x_i sum_j A_ij x_j, without symmetry or a positive-definiteness premise. The finite `quad` definition at the pinned Lean source supplies the corresponding real specialization. O(n^2) checked operations, O(1) auxiliary storage. Error on any unrepresentable partial product/sum; no mutation. A logical transpose may have different intermediate representability even when its quadratic form is mathematically equal.
+
+## RAT-MATRIX-MUL
+
+`RationalMatrix::mul_into` accepts logical shapes m-by-k and k-by-n, and exactly m*n caller-owned output entries. It checks compatibility, the checked output size and exact buffer length before writing. On any such failure output remains unchanged. For zero output size it returns immediately, including huge empty logical dimensions. With k=0 and nonempty output it fills the output with exact zeros. Otherwise, row-major output entry (i,j) is accumulated from zero in increasing inner-index order. Each successful cell equals sum_h A_ih B_hj; the checked output size bounds the row-major index. On arithmetic failure any earlier cells may already have been written. **Discard the entire output on error**, except that shape/size validation failures are documented not to write. No scratch buffer, allocation, or aliasing trick. Time O(m*n*k + m*n) checked operations including k=0, O(1) auxiliary storage; zero output is constant work. This is ordinary matrix multiplication, not an implementation of codimension-one completion. A caller may explicitly supply either input's logical transpose.
+
+## RAT-GRAM-TYPE and RAT-GRAM-DET
+
+`RationalGram2` contains arbitrary public aa, ab, bb rational values. Copy, Clone, Debug, Eq and PartialEq have their ordinary fieldwise semantics; the values by themselves assert neither Gram provenance nor nonnegativity. `determinant` evaluates aa*bb-ab^2 with checked products and subtraction. The type and determinant formula are locally specified; the ordered-minors source is context, not a theorem for arbitrary field values. Constant fixed-width arithmetic/storage, no mutation. A determinant may be negative or zero; cancellation after an unrepresentable product can fail.
+
+## RAT-GRAM-CROSS and RAT-GRAM-WEIGHTED
+
+`rational_weighted_inner_product` evaluates sum_i w_i a_i b_i in increasing index order, multiplying the two data coordinates first, then by the weight. Matching lengths are checked before any arithmetic. Signed weights are valid and the empty sum is zero. `rational_weighted_gram` evaluates the two self-sums and cross sum, returning aa, ab, bb. These are the direct finite rational restrictions of `FiniteWeightedGram.energy` and `.cross` over the reals, with separate representation and input-array arguments. Work O(n) checked operations and O(1) auxiliary storage, no mutation. No sign inference for signed weights.
+
+## RAT-GRAM-MINORS
+
+`rational_ordered_minors` evaluates sum over all ordered i,j of w_i*w_j*(a_i*b_j-a_j*b_i)^2. Lengths must agree and weights may be signed. Diagonal i=j summands are identically zero, so the implementation omits them without narrowing the mathematical domain. Both orientations of every distinct pair are retained in lexicographic iteration. Each cross product, difference, square, weight product, term and running sum must be representable. The direct theorem `FiniteWeightedGram.ordered_minors` identifies the ordered sum with 2*(aa*bb-ab^2) for Gram entries computed from the same mathematical inputs. This does not assert that either Rust evaluation succeeds whenever the other does. The independent oracle computes the unordered pair sum once, doubles it, and compares to the independently evaluated determinant. Time O(n^2) checked operations, O(1) auxiliary storage, no mutation. Empty and single-entry sums are zero (after shape validation).
+
+## RAT-GRAM-NONNEG
+
+`rational_nonnegative_gram_determinant` checks all three lengths first and rejects every negative weight, including a negative weight multiplying a zero datum. It then evaluates the ordinary Gram determinant. The direct theorem `FiniteWeightedGram.determinant_nonneg` applies because the actual weights are nonnegative. A successful result equals the exact determinant and is nonnegative, not necessarily strictly positive. It is not a certificate for arbitrary public Gram fields. Zero weights, collinear vectors and empty arrays may give zero. Representation failures remain Overflow. O(n) checked operations and O(1) auxiliary storage; immutable inputs.
+
+## RAT-ENERGY-SQUARE and RAT-ENERGY-POSITIVE
+
+`rational_weighted_square_sum` uses the cross function on two copies of the same input. This directly restricts the pinned energy definition. `rational_weighted_positive_square_sum` evaluates max(x_i,0) first, then squares and multiplies by the signed weight; the negative minimum numerator does not need to be negated. Both require equal lengths, allow signed weights, return zero for empty arrays, and have O(n) checked operations and O(1) auxiliary storage. The selector comparison theorem is context for the positive-part operation only, not an implementation of the whole two-source estimate. No nonnegativity is inferred for signed weights or sampled continuous integrals.
+
+## RAT-ENERGY-SIGNED
+
+`rational_signed_energy` evaluates the exact expansion E_w(a) + c^2 E_w(b) + (2c) G_w(a,b) under matching lengths, signed weights and arbitrary represented rational c. For empty matching slices the sum is zero without evaluating c. Otherwise it computes all three Gram entries, c^2, and the cross term (2c)*ab before the final checked additions. Every needed intermediate must be representable, even if a term would mathematically vanish for c=0. The upstream `FiniteWeightedGram.signed_energy` proves the returned mathematical expression equals the direct finite sum of w_i(a_i+c b_i)^2. The independent reference evaluates the latter and separately verifies the expansion. No vector a+c*b is materialized or claimed representable. O(n) checked operations and O(1) auxiliary storage; no mutation.
+
+## Evidence and non-goals
+
+The shared fixtures include rectangles, both transpose orientations, zero-inner products, zero-sized outputs, non-symmetric quadratic forms, signed-weight negative determinants, zero weights, collinear columns, positive/negative/zero expansion coefficients, and the single diagonal omission at a signed extremum. Rust controls exercise shape rejection, huge empty shapes, output-size overflow, unchanged output on validation failure, arithmetic failure after earlier writes, and intermediate overflow with a representable final sum. The Python Fraction oracle and its deterministic small-domain model test are independent calculations of the abstract values, not executions of Rust. Hosted qualification and independent mathematical/implementation review remain separate. There is no general scalar trait, complex or interval matrix backend, rank-completion solver, automatic factor generation, or transfer of an analytic theorem in this increment.

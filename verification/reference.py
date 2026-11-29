@@ -64,3 +64,8 @@ print(f"PASS: {rational_count} shared rational fixtures and interval endpoints")
 from foundation_reference import run as run_foundation_reference
 
 run_foundation_reference(root)
+
+# v0.3 extends the fixture inventory; the v0.2 checks above remain mandatory.
+from algebra_reference import run as run_algebra_reference
+
+run_algebra_reference(root)

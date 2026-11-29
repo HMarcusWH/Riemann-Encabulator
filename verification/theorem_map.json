@@ -230,6 +230,26 @@
       "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2",
       "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.value_le_iff_cover",
       "locator": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.value_le_iff_cover"
+    },
+    {
+      "id": "src:WEIGHTED-SIGNED-ENERGY",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.signed_energy",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.signed_energy"
+    },
+    {
+      "id": "src:WEIGHTED-DET-NONNEG",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.determinant_nonneg",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.determinant_nonneg"
     }
   ],
   "bindings": [
@@ -787,6 +807,234 @@
       "rationale": "Abstract finite binary observation-tree recursion with eligibility delay.",
       "bridge_obligations": [
         "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-DOT",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-CROSS",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-MATRIX-VIEW",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-QUAD",
+          "role": "consumer"
+        },
+        {
+          "source_id": "src:CODIM-COMPLETION",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XXVIII",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary finite support operation; source is context or a consumer, not a proof of Rust.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:RAT-MATRIX-SYM",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "Ordinary finite support operation; source is context or a consumer, not a proof of Rust.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:RAT-MATRIX-QUAD",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-QUAD",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-MATRIX-MUL",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:CODIM-COMPLETION",
+          "role": "consumer"
+        },
+        {
+          "source_id": "src:FINITE-QUAD",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "Ordinary finite support operation; source is context or a consumer, not a proof of Rust.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:RAT-GRAM-TYPE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-ENERGY",
+          "role": "consumer"
+        },
+        {
+          "source_id": "src:WEIGHTED-CROSS",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "Ordinary finite support operation; source is context or a consumer, not a proof of Rust.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:RAT-GRAM-DET",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-MINORS",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-GRAM",
+          "role": "context"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-GRAM-CROSS",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-CROSS",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-GRAM-WEIGHTED",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-ENERGY",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:WEIGHTED-CROSS",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-GRAM-MINORS",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-MINORS",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-GRAM-NONNEG",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-DET-NONNEG",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:WEIGHTED-MINORS",
+          "role": "context"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-ENERGY-SQUARE",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-ENERGY",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-ENERGY-POSITIVE",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:SIGNED-SELECTOR",
+          "role": "context"
+        },
+        {
+          "source_id": "src:WEIGHTED-ENERGY",
+          "role": "context"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
+      ]
+    },
+    {
+      "contract_id": "ctr:RAT-ENERGY-SIGNED",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-SIGNED-ENERGY",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:WEIGHTED-CROSS",
+          "role": "context"
+        },
+        {
+          "source_id": "src:WEIGHTED-ENERGY",
+          "role": "context"
+        }
+      ],
+      "rationale": "Exact finite real mathematical specialization or local finite specification; independent representation and implementation review remains required.",
+      "bridge_obligations": [
+        "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
       ]
     }
   ]

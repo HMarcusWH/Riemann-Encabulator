@@ -10,6 +10,10 @@ A small Rust library for checked finite mathematics and exact-data certificate v
 - Checked integer arithmetic and explicit error returns.
 - Separate certificate success, refutation, and inconclusive outcomes.
 
+## Development build plan
+
+**[Source-anchored BUILD PLAN v1.3 — REKG-Lite (audited)](docs/BUILD_PLAN.md)** is the implementation specification for the remaining development. It includes the pinned RH paper and Lean declaration crosswalk, numerical contracts, dependency-ordered PR roadmap, traceability graph schema, CI acceptance gates, and audit ledger. It describes planned work, not completed implementation or release qualification. Its dated source and CI observations are historical snapshots.
+
 ## Quick start
 
 From a checkout with the pinned Rust toolchain available:

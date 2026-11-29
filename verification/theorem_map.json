@@ -1036,6 +1036,54 @@
       "bridge_obligations": [
         "Review the stated rational specialization or local mathematical argument and exact checked representation in extended_algebra.md."
       ]
+    },
+    {
+      "contract_id": "ctr:CERT-RAT-PD-001",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:FRONTIER-N03",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XIII",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XV",
+          "role": "context"
+        }
+      ],
+      "rationale": "Exact rational restriction of the pinned real shifted-factor soundness theorem with a narrower symmetric nonempty input domain; no source-specific or interval claim.",
+      "bridge_obligations": [
+        "Review the real specialization, exact bounded arithmetic accumulation, input-domain validation and strict conclusion against the pinned source before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:CERT-RAT-WITNESS",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-QUAD",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:FRONTIER-N03",
+          "role": "context"
+        },
+        {
+          "source_id": "src:EXACT-EXAMPLES",
+          "role": "context"
+        }
+      ],
+      "rationale": "Exact real quadratic-form definition on represented rationals, followed by elementary negation of strict positivity; not the strict-negative theorem for refuting semidefiniteness.",
+      "bridge_obligations": [
+        "Review the real specialization, exact bounded arithmetic accumulation, input-domain validation and strict conclusion against the pinned source before admission."
+      ]
     }
   ]
 }

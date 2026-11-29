@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 0.4.0 exact rational certificate candidate
+
+- Add exact rational shifted-factor and nonpositive-witness verification, preserving all existing integer checker semantics.
+- Retain strict positive definiteness as the proposition; reject nonpositive shifts, invalid input domains and unrepresentable intermediates separately from mathematical verdicts.
+- Support logical transpose views, rank-deficient and zero-column factors without allocation, Gram or residual matrix materialization.
+- Extend REKG-Lite with two operation contracts, 38 exact reference cases and four control records using the original source anchors. All 96 previous fixtures remain mandatory.
+- Reconcile package, citation and verification inventories at 0.4.0. No interval matrix certificate, factor search, proof-record format, release or formal Rust verification is claimed.
+
 ## Unreleased — 0.3.0 extended finite algebra candidate
 
 - Add bounded rational dot products, immutable row-major and logical transpose views, caller-buffer matrix products, and exact quadratic forms.

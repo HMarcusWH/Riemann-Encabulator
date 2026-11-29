@@ -724,9 +724,9 @@
           "role": "context"
         }
       ],
-      "rationale": "Ordinary polynomial evaluation; analytic-germ theorem context only.",
+      "rationale": "Ordinary local finite polynomial mathematics; original source objects are context, not a transferred theorem.",
       "bridge_obligations": [
-        "Review the representation, exact specialization and domain before admission."
+        "Review the local mathematical argument, representation, domain and resources before admission."
       ]
     },
     {
@@ -750,9 +750,9 @@
           "role": "context"
         }
       ],
-      "rationale": "Ordinary polynomial constraints, retain actual metric; no Fourier transport.",
+      "rationale": "Ordinary local finite polynomial mathematics; original source objects are context, not a transferred theorem.",
       "bridge_obligations": [
-        "Review the representation, exact specialization and domain before admission."
+        "Review the local mathematical argument, representation, domain and resources before admission."
       ]
     },
     {
@@ -1083,6 +1083,104 @@
       "rationale": "Exact real quadratic-form definition on represented rationals, followed by elementary negation of strict positivity; not the strict-negative theorem for refuting semidefiniteness.",
       "bridge_obligations": [
         "Review the real specialization, exact bounded arithmetic accumulation, input-domain validation and strict conclusion against the pinned source before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:POLY-DEGREE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:LOCAL-QUOTIENT",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary mathematical support operation; no research-specific theorem or analytic approximation claim.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:POLY-DERIV-AT",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:LOCAL-QUOTIENT",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-BOUNDARY",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary local finite polynomial mathematics; original source objects are context, not a transferred theorem.",
+      "bridge_obligations": [
+        "Review the local mathematical argument, representation, domain and resources before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:POLY-DERIV",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:LOCAL-QUOTIENT",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary local finite polynomial mathematics; original source objects are context, not a transferred theorem.",
+      "bridge_obligations": [
+        "Review the local mathematical argument, representation, domain and resources before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:POLY-ADD",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:LOCAL-QUOTIENT",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary mathematical support operation; no research-specific theorem or analytic approximation claim.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:POLY-MUL",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:LOCAL-QUOTIENT",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary mathematical support operation; no research-specific theorem or analytic approximation claim.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:POLY-INTERPOLATE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:LOCAL-QUOTIENT",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary mathematical support operation; no research-specific theorem or analytic approximation claim.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:POLY-COORD-NORM",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:PAPER-XXVIII",
+          "role": "context"
+        },
+        {
+          "source_id": "src:MOMENT-METRIC",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary local finite polynomial mathematics; original source objects are context, not a transferred theorem.",
+      "bridge_obligations": [
+        "Review the local mathematical argument, representation, domain and resources before admission."
       ]
     }
   ]

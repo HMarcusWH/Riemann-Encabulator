@@ -90,8 +90,8 @@ class GraphControls(unittest.TestCase):
 
     def test_actual_seed_migration_and_inventory(self):
         r = self.reg()
-        self.assertEqual(len([m for m in r.modules.values() if m["state"]=="implemented"]), 9)
-        self.assertEqual(len([c for c in r.contracts.values() if c["state"]=="implemented"]), 45)
+        self.assertEqual(len([m for m in r.modules.values() if m["state"]=="implemented"]), 11)
+        self.assertEqual(len([c for c in r.contracts.values() if c["state"]=="implemented"]), 54)
         for cid in ("ctr:GRAM-WEIGHTED", "ctr:ENERGY-POSITIVE", "ctr:CERT-INT-PD-001", "ctr:CERT-INT-WITNESS"):
             self.assertIn(cid, r.bindings)
         self.assertEqual(r.bindings["ctr:ENERGY-POSITIVE"]["relation"], "ADAPTED")
@@ -124,7 +124,10 @@ class GraphControls(unittest.TestCase):
         self.assertEqual(
             sum(len(c["reference_cases"]) for c in r.contracts.values()
                 if c["state"] == "implemented"
-                and c["spec_path"] != "verification/soundness/rational_certificates.md"), 96,
+                and c["spec_path"] in {
+                    "verification/soundness/core.md",
+                    "verification/soundness/extended_algebra.md",
+                }), 96,
         )
         for cid, source in [
             ("ctr:RAT-GRAM-MINORS", "src:WEIGHTED-MINORS"),
@@ -162,10 +165,59 @@ class GraphControls(unittest.TestCase):
             self.assertIn(cid, r.impact("src/rational.rs")["contracts"])
         self.assertEqual(
             sum(len(c["reference_cases"]) for c in r.contracts.values()
-                if c["state"] == "implemented"), 134,
+                if c["state"] == "implemented"
+                and c["spec_path"] in {
+                    "verification/soundness/core.md",
+                    "verification/soundness/extended_algebra.md",
+                    "verification/soundness/rational_certificates.md",
+                }), 134,
         )
         self.assertEqual(
             len([node for node in r.graph["nodes"] if node["kind"] == "source"]), 25,
+        )
+
+    def test_polynomial_inventory_and_anchors(self):
+        r = self.reg()
+        ids = {
+            "ctr:POLY-DEGREE", "ctr:PLANNED-POLYNOMIAL", "ctr:POLY-DERIV-AT",
+            "ctr:POLY-DERIV", "ctr:POLY-ADD", "ctr:POLY-MUL",
+            "ctr:POLY-INTERPOLATE", "ctr:PLANNED-BASIS", "ctr:POLY-COORD-NORM",
+        }
+        self.assertEqual(
+            {c["id"] for c in r.contracts.values()
+             if c["spec_path"] == "verification/soundness/polynomial.md"},
+            ids,
+        )
+        for cid in ids:
+            contract = r.contracts[cid]
+            self.assertEqual(contract["state"], "implemented")
+            self.assertTrue(contract["release_scope"])
+            self.assertEqual(len(r.controls_by["gate:NEGATIVE-CONTROLS", cid]), 1)
+            self.assertNotEqual(r.bindings[cid]["relation"], "DIRECT")
+            self.assertIn(cid, r.impact("src/rational.rs")["contracts"])
+        self.assertEqual(
+            r.contracts["ctr:PLANNED-POLYNOMIAL"]["rust_symbol"],
+            "riemann_encabulator::polynomial::evaluate",
+        )
+        self.assertEqual(
+            r.contracts["ctr:PLANNED-BASIS"]["rust_symbol"],
+            "riemann_encabulator::basis::check_polynomial_constraints",
+        )
+        self.assertEqual(
+            len({v["id"] for cid in ids for v in r.contracts[cid]["reference_cases"]}),
+            55,
+        )
+        self.assertEqual(
+            sum(len(c["reference_cases"]) for c in r.contracts.values()
+                if c["state"] == "implemented"), 189,
+        )
+        self.assertIn(
+            {"role": "context", "source_id": "src:MOMENT-METRIC"},
+            r.bindings["ctr:POLY-COORD-NORM"]["anchors"],
+        )
+        self.assertEqual(
+            {m["id"] for m in r.modules.values() if m["state"] == "planned"},
+            {"mod:BLOCK", "mod:SCHUR", "mod:TREE"},
         )
 
     def test_duplicate_json_key_nonfinite_surrogate_bom(self):

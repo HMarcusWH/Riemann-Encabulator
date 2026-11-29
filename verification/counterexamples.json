@@ -517,6 +517,105 @@
       "test_path": "tests/rational_certificates.rs",
       "test_name": "rational_witness_overflow_controls",
       "fixture_paths": []
+    },
+    {
+      "id": "ev:POLY-DEGREE-CONTROL",
+      "contract_id": "ctr:POLY-DEGREE",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Zero, all-zero, constant and padded nonconstant inputs.",
+      "expected": "Exact degree or None.",
+      "test_path": "tests/polynomial.rs",
+      "test_name": "degree_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:PLANNED-POLYNOMIAL-CONTROL",
+      "contract_id": "ctr:PLANNED-POLYNOMIAL",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Zero and constant with extreme arguments, overflow in a nonconstant evaluation.",
+      "expected": "Exact result or explicit Overflow.",
+      "test_path": "tests/polynomial.rs",
+      "test_name": "evaluation_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:POLY-DERIV-AT-CONTROL",
+      "contract_id": "ctr:POLY-DERIV-AT",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "High order including usize::MAX, order zero, fractional high-order derivative and derivative coefficient overflow.",
+      "expected": "Exact derivative or explicit Overflow.",
+      "test_path": "tests/polynomial.rs",
+      "test_name": "derivative_value_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:POLY-DERIV-CONTROL",
+      "contract_id": "ctr:POLY-DERIV",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Constant derivative, wrong output length, late coefficient overflow.",
+      "expected": "Correct empty output or exact coefficients; validation leaves output unchanged; explicit error on overflow.",
+      "test_path": "tests/polynomial.rs",
+      "test_name": "derivative_buffer_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:POLY-ADD-CONTROL",
+      "contract_id": "ctr:POLY-ADD",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Length mismatch, complete cancellation and addition overflow.",
+      "expected": "Exact padded sum or explicit error; no writes on validation failure.",
+      "test_path": "tests/polynomial.rs",
+      "test_name": "addition_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:POLY-MUL-CONTROL",
+      "contract_id": "ctr:POLY-MUL",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Wrong output length, zero polynomial with extreme other factor, product overflow.",
+      "expected": "Exact zero or convolution; validation leaves output unchanged; explicit error on overflow.",
+      "test_path": "tests/polynomial.rs",
+      "test_name": "multiplication_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:POLY-INTERPOLATE-CONTROL",
+      "contract_id": "ctr:POLY-INTERPOLATE",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Equal reduced nodes, wrong value/output/scratch lengths, extreme node difference overflow.",
+      "expected": "Reject duplicate nodes and mismatched buffers before writing; overflow error, never fabricated interpolant.",
+      "test_path": "tests/polynomial.rs",
+      "test_name": "interpolation_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:PLANNED-BASIS-CONTROL",
+      "contract_id": "ctr:PLANNED-BASIS",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Length mismatch, no constraints, false equation, later overflow after earlier false equation.",
+      "expected": "Exact Boolean conjunction or explicit error; no short-circuit masking of overflow.",
+      "test_path": "tests/polynomial.rs",
+      "test_name": "constraint_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:POLY-COORD-NORM-CONTROL",
+      "contract_id": "ctr:POLY-COORD-NORM",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Nonorthogonal basis, rank-deficient null direction, huge empty matrix, dimension mismatch and square overflow.",
+      "expected": "Retain the induced metric, return exact value or explicit error.",
+      "test_path": "tests/polynomial.rs",
+      "test_name": "metric_controls",
+      "fixture_paths": []
     }
   ]
 }

@@ -13,7 +13,9 @@
         "mod:ENERGY",
         "mod:CERTIFICATE",
         "mod:RATIONAL",
-        "mod:INTERVAL"
+        "mod:INTERVAL",
+        "mod:POLYNOMIAL",
+        "mod:BASIS"
       ],
       "description": "Public module facade, no_std, forbids unsafe; Error re-export."
     },
@@ -102,23 +104,24 @@
     {
       "id": "mod:POLYNOMIAL",
       "path": "src/polynomial.rs",
-      "state": "planned",
+      "state": "implemented",
       "depends_on": [
         "mod:RATIONAL",
         "mod:ERROR"
       ],
-      "description": "Proposed ordinary finite polynomial arithmetic."
+      "description": "Exact ordinary rational polynomial operations and interpolation."
     },
     {
       "id": "mod:BASIS",
       "path": "src/basis.rs",
-      "state": "planned",
+      "state": "implemented",
       "depends_on": [
         "mod:POLYNOMIAL",
         "mod:MATRIX",
-        "mod:RATIONAL"
+        "mod:RATIONAL",
+        "mod:ERROR"
       ],
-      "description": "Proposed ordinary polynomial constraints."
+      "description": "Exact ordinary polynomial constraints and induced coefficient-space metric."
     },
     {
       "id": "mod:BLOCK",
@@ -1457,36 +1460,198 @@
       "module_id": "mod:POLYNOMIAL",
       "rust_symbol": "riemann_encabulator::polynomial::evaluate",
       "aliases": [],
-      "state": "planned",
-      "release_scope": false,
-      "spec_path": "docs/BUILD_PLAN.md",
-      "spec_locator": "§5 PR 6 — Polynomial mathematics",
-      "domain": "Future independently reviewed finite mathematical domain.",
-      "claim": "Ordinary polynomial evaluation; analytic-germ theorem context only.",
-      "representation": "To be specified in the future feature increment.",
-      "errors": "No implemented API.",
-      "resources": "Future explicit resource specification.",
-      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
-      "required_gates": [],
-      "reference_cases": []
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/polynomial.md",
+      "spec_locator": "PLANNED-POLYNOMIAL",
+      "domain": "Any ascending-degree finite rational coefficient slice and rational argument.",
+      "claim": "On success exact polynomial value by Horner evaluation, including empty zero and constants.",
+      "representation": "Canonical bounded Rational (i64 numerator, positive i64 denominator); each binary intermediate reduced and range-checked. Degree/size calculations use checked or bounded usize arithmetic and checked conversion where applicable.",
+      "errors": "Overflow.",
+      "resources": "O(input length) checked operations; O(1) auxiliary storage.",
+      "mutation": "Pure calculation; no caller input or output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-POLY-EVAL-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-EVAL-1",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-POLY-EVAL-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-EVAL-2",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-POLY-EVAL-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-EVAL-3",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "3/5"
+        },
+        {
+          "id": "REF-POLY-EVAL-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-EVAL-4",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "11/4"
+        },
+        {
+          "id": "REF-POLY-EVAL-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-EVAL-5",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-17/1"
+        },
+        {
+          "id": "REF-POLY-EVAL-6",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-EVAL-6",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "4/3"
+        }
+      ]
     },
     {
       "id": "ctr:PLANNED-BASIS",
       "module_id": "mod:BASIS",
       "rust_symbol": "riemann_encabulator::basis::check_polynomial_constraints",
       "aliases": [],
-      "state": "planned",
-      "release_scope": false,
-      "spec_path": "docs/BUILD_PLAN.md",
-      "spec_locator": "§5 PR 6 — ordinary constrained approximation",
-      "domain": "Future independently reviewed finite mathematical domain.",
-      "claim": "Ordinary polynomial constraints, retain actual metric; no Fourier transport.",
-      "representation": "To be specified in the future feature increment.",
-      "errors": "No implemented API.",
-      "resources": "Future explicit resource specification.",
-      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
-      "required_gates": [],
-      "reference_cases": []
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/polynomial.md",
+      "spec_locator": "PLANNED-BASIS",
+      "domain": "Finite ascending-degree coefficient slice; equal-length points, usize orders and expected rational values.",
+      "claim": "On success true iff every exact supplied derivative-value equation holds. Empty constraint list true; not a solvability or optimality claim.",
+      "representation": "Canonical bounded Rational (i64 numerator, positive i64 denominator); each binary intermediate reduced and range-checked. Degree/size calculations use checked or bounded usize arithmetic and checked conversion where applicable.",
+      "errors": "DimensionMismatch or Overflow; false is not an arithmetic error.",
+      "resources": "Sum of derivative evaluation costs plus linear constraint overhead; O(1) auxiliary storage.",
+      "mutation": "Pure calculation; no caller input or output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-POLY-CONSTRAINTS-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-CONSTRAINTS-1",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-POLY-CONSTRAINTS-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-CONSTRAINTS-2",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-POLY-CONSTRAINTS-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-CONSTRAINTS-3",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-POLY-CONSTRAINTS-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-CONSTRAINTS-4",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-POLY-CONSTRAINTS-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-CONSTRAINTS-5",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-POLY-CONSTRAINTS-6",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-CONSTRAINTS-6",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "true"
+        }
+      ]
     },
     {
       "id": "ctr:PLANNED-BLOCK",
@@ -3063,6 +3228,711 @@
           "rust_test_path": "tests/rational_certificates.rs",
           "rust_test_name": "shared_rational_certificate_cases",
           "expected": "Inconclusive"
+        }
+      ]
+    },
+    {
+      "id": "ctr:POLY-DEGREE",
+      "module_id": "mod:POLYNOMIAL",
+      "rust_symbol": "riemann_encabulator::polynomial::degree",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/polynomial.md",
+      "spec_locator": "POLY-DEGREE",
+      "domain": "Any finite rational coefficient slice in ascending degree order.",
+      "claim": "Returns None for the zero polynomial and the highest index of a nonzero coefficient otherwise.",
+      "representation": "Canonical bounded Rational (i64 numerator, positive i64 denominator); each binary intermediate reduced and range-checked. Degree/size calculations use checked or bounded usize arithmetic and checked conversion where applicable.",
+      "errors": "No arithmetic error; returns Option<usize>.",
+      "resources": "O(input length) comparisons; O(1) auxiliary storage.",
+      "mutation": "Pure calculation; no caller input or output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-POLY-DEGREE-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DEGREE-1",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "None"
+        },
+        {
+          "id": "REF-POLY-DEGREE-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DEGREE-2",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "None"
+        },
+        {
+          "id": "REF-POLY-DEGREE-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DEGREE-3",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0"
+        },
+        {
+          "id": "REF-POLY-DEGREE-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DEGREE-4",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "1"
+        },
+        {
+          "id": "REF-POLY-DEGREE-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DEGREE-5",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "id": "ctr:POLY-DERIV-AT",
+      "module_id": "mod:POLYNOMIAL",
+      "rust_symbol": "riemann_encabulator::polynomial::evaluate_derivative",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/polynomial.md",
+      "spec_locator": "POLY-DERIV-AT",
+      "domain": "Finite ascending-degree coefficients, nonnegative usize derivative order and rational argument.",
+      "claim": "Exact formal derivative value on success; order zero evaluates the polynomial and orders above degree return zero.",
+      "representation": "Canonical bounded Rational (i64 numerator, positive i64 denominator); each binary intermediate reduced and range-checked. Degree/size calculations use checked or bounded usize arithmetic and checked conversion where applicable.",
+      "errors": "Overflow including coefficient multiplication or checked factor conversion.",
+      "resources": "O(input length + (L-k)*(k+1)) for order k<L, O(input length) otherwise; O(1) auxiliary storage.",
+      "mutation": "Pure calculation; no caller input or output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-POLY-DERIV-AT-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-AT-1",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-POLY-DERIV-AT-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-AT-2",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-POLY-DERIV-AT-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-AT-3",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "11/4"
+        },
+        {
+          "id": "REF-POLY-DERIV-AT-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-AT-4",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "5/1"
+        },
+        {
+          "id": "REF-POLY-DERIV-AT-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-AT-5",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "6/1"
+        },
+        {
+          "id": "REF-POLY-DERIV-AT-6",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-AT-6",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-POLY-DERIV-AT-7",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-AT-7",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-12/1"
+        },
+        {
+          "id": "REF-POLY-DERIV-AT-8",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-AT-8",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "120/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:POLY-DERIV",
+      "module_id": "mod:POLYNOMIAL",
+      "rust_symbol": "riemann_encabulator::polynomial::derivative_into",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/polynomial.md",
+      "spec_locator": "POLY-DERIV",
+      "domain": "Finite ascending-degree coefficients; output length max(effective input length-1,0).",
+      "claim": "On success coefficient i of formal first derivative equals (i+1)*a_(i+1).",
+      "representation": "Canonical bounded Rational (i64 numerator, positive i64 denominator); each binary intermediate reduced and range-checked. Degree/size calculations use checked or bounded usize arithmetic and checked conversion where applicable.",
+      "errors": "DimensionMismatch or Overflow.",
+      "resources": "O(input length) operations; O(1) auxiliary storage excluding output.",
+      "mutation": "Validation failure leaves output unchanged; any arithmetic failure invalidates the entire caller output.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-POLY-DERIV-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-1",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-POLY-DERIV-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-2",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-POLY-DERIV-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-3",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-POLY-DERIV-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-4",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "2/1,6/1"
+        },
+        {
+          "id": "REF-POLY-DERIV-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-DERIV-5",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1,3/1,-3/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:POLY-ADD",
+      "module_id": "mod:POLYNOMIAL",
+      "rust_symbol": "riemann_encabulator::polynomial::add_into",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/polynomial.md",
+      "spec_locator": "POLY-ADD",
+      "domain": "Two finite ascending-degree coefficient slices; exact output length maximum of effective lengths.",
+      "claim": "On success exact coefficientwise sum; missing entries zero; trailing zero output permitted.",
+      "representation": "Canonical bounded Rational (i64 numerator, positive i64 denominator); each binary intermediate reduced and range-checked. Degree/size calculations use checked or bounded usize arithmetic and checked conversion where applicable.",
+      "errors": "DimensionMismatch or Overflow.",
+      "resources": "O(sum of input lengths) operations; O(1) auxiliary storage excluding output.",
+      "mutation": "Validation failure leaves output unchanged; any arithmetic failure invalidates the entire caller output.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-POLY-ADD-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-ADD-1",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-POLY-ADD-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-ADD-2",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "1/1,2/1"
+        },
+        {
+          "id": "REF-POLY-ADD-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-ADD-3",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "5/2,0/1"
+        },
+        {
+          "id": "REF-POLY-ADD-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-ADD-4",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-1/1,2/1,1/1"
+        },
+        {
+          "id": "REF-POLY-ADD-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-ADD-5",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "1/2,-3/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:POLY-MUL",
+      "module_id": "mod:POLYNOMIAL",
+      "rust_symbol": "riemann_encabulator::polynomial::multiply_into",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/polynomial.md",
+      "spec_locator": "POLY-MUL",
+      "domain": "Two finite ascending-degree coefficient slices; empty output if either zero, otherwise exact checked sum of degrees plus one.",
+      "claim": "Exact convolution of coefficients on success.",
+      "representation": "Canonical bounded Rational (i64 numerator, positive i64 denominator); each binary intermediate reduced and range-checked. Degree/size calculations use checked or bounded usize arithmetic and checked conversion where applicable.",
+      "errors": "DimensionMismatch or Overflow including output size.",
+      "resources": "O(sum of input lengths + product of effective lengths + output length) operations; O(1) auxiliary storage excluding output.",
+      "mutation": "Validation failure leaves output unchanged; any arithmetic failure invalidates the entire caller output.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-POLY-MUL-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-MUL-1",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-POLY-MUL-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-MUL-2",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-POLY-MUL-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-MUL-3",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "1/1,0/1,-1/1"
+        },
+        {
+          "id": "REF-POLY-MUL-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-MUL-4",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "1/1,11/6,-1/3"
+        },
+        {
+          "id": "REF-POLY-MUL-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-MUL-5",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "6/1,8/1"
+        },
+        {
+          "id": "REF-POLY-MUL-6",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-MUL-6",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1,0/1,0/1,1/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:POLY-INTERPOLATE",
+      "module_id": "mod:POLYNOMIAL",
+      "rust_symbol": "riemann_encabulator::polynomial::interpolate_into",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/polynomial.md",
+      "spec_locator": "POLY-INTERPOLATE",
+      "domain": "n pairwise distinct rational nodes and n values; output and scratch both exactly n entries. Empty data define zero.",
+      "claim": "On success the unique polynomial of degree less than n for n>0, reproducing the supplied values, padded to length n.",
+      "representation": "Canonical bounded Rational (i64 numerator, positive i64 denominator); each binary intermediate reduced and range-checked. Degree/size calculations use checked or bounded usize arithmetic and checked conversion where applicable.",
+      "errors": "DimensionMismatch, InvalidDomain for duplicate nodes, Overflow for unrepresentable intermediate.",
+      "resources": "O(n^2) operations; n caller scratch entries and n output entries; O(1) additional storage.",
+      "mutation": "Validation failure leaves both buffers unchanged; arithmetic failure invalidates both. Scratch has no result guarantee.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-POLY-INTERPOLATE-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-INTERPOLATE-1",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-POLY-INTERPOLATE-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-INTERPOLATE-2",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "7/4"
+        },
+        {
+          "id": "REF-POLY-INTERPOLATE-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-INTERPOLATE-3",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "3/1,2/1"
+        },
+        {
+          "id": "REF-POLY-INTERPOLATE-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-INTERPOLATE-4",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "1/1,2/1,3/1"
+        },
+        {
+          "id": "REF-POLY-INTERPOLATE-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-INTERPOLATE-5",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "1/1,2/1,3/1"
+        },
+        {
+          "id": "REF-POLY-INTERPOLATE-6",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-INTERPOLATE-6",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "1/1,2/1,1/1"
+        },
+        {
+          "id": "REF-POLY-INTERPOLATE-7",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-INTERPOLATE-7",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "3/1,0/1,0/1"
+        },
+        {
+          "id": "REF-POLY-INTERPOLATE-8",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-INTERPOLATE-8",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "1/1,-1/3,4/3,2/3"
+        }
+      ]
+    },
+    {
+      "id": "ctr:POLY-COORD-NORM",
+      "module_id": "mod:BASIS",
+      "rust_symbol": "riemann_encabulator::basis::coordinate_norm_squared",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/polynomial.md",
+      "spec_locator": "POLY-COORD-NORM",
+      "domain": "Logical rational r-by-c coefficient matrix B and c rational coordinates, allowing dependent columns and empty shapes.",
+      "claim": "On success exact squared Euclidean norm of Bz, i.e. z^T B^T B z. Norm in coordinates only for independent columns, otherwise seminorm.",
+      "representation": "Canonical bounded Rational (i64 numerator, positive i64 denominator); each binary intermediate reduced and range-checked. Degree/size calculations use checked or bounded usize arithmetic and checked conversion where applicable.",
+      "errors": "DimensionMismatch or Overflow.",
+      "resources": "O(r*c+r) operations for nonempty shape; constant after validation for empty shape; O(1) auxiliary storage.",
+      "mutation": "Pure calculation; no caller input or output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-POLY-NORM-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-NORM-1",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "5/1"
+        },
+        {
+          "id": "REF-POLY-NORM-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-NORM-2",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "5/1"
+        },
+        {
+          "id": "REF-POLY-NORM-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-NORM-3",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-POLY-NORM-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-NORM-4",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-POLY-NORM-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-NORM-5",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "26/1"
+        },
+        {
+          "id": "REF-POLY-NORM-6",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/polynomial.tsv"
+          ],
+          "reference_path": "verification/polynomial_reference.py",
+          "reference_case": "REF-POLY-NORM-6",
+          "rust_test_path": "tests/polynomial.rs",
+          "rust_test_name": "shared_polynomial_cases",
+          "expected": "0/1"
         }
       ]
     }

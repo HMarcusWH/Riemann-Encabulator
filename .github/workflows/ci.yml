@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,10 +17,22 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
-      - run: cargo test --offline --locked --all-targets
-      - run: cargo test --offline --locked --release
-      - run: cargo doc --offline --locked --no-deps
+      - name: Install pinned toolchain
+        run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+      - name: Checkout and toolchain identity
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          rustc -vV
+          cargo -V
+      - name: Debug tests and exact cases
+        run: cargo test --offline --locked --all-targets -- --nocapture
+      - name: Release tests and exact cases
+        run: cargo test --offline --locked --release --all-targets -- --nocapture
+      - name: Docs and doctests
+        run: |
+          cargo doc --offline --locked --no-deps
+          cargo test --offline --locked --doc
       - run: cargo check --offline --locked --lib
   reference-and-portability:
     runs-on: ubuntu-latest
@@ -27,10 +40,119 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
-      - run: rustup target add --toolchain 1.85.1 thumbv7em-none-eabi
-      - run: cargo check --offline --locked --lib --target thumbv7em-none-eabi
-      - run: python3 verification/reference.py
-      - run: python3 -O verification/reference.py
-      - run: cargo tree --offline --locked
-      - run: cargo clippy --offline --locked --all-targets -- -D warnings
+      - name: Install pinned toolchain
+        run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+      - name: Checkout and toolchain identity
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          rustc -vV
+          cargo -V
+          python3 --version
+          python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'
+      - name: Bare-metal compile only
+        run: |
+          rustup target add --toolchain 1.85.1 thumbv7em-none-eabi
+          cargo check --offline --locked --lib --target thumbv7em-none-eabi
+      - name: Minimum Rust version
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal
+          rustc +1.85.0 -vV
+          cargo +1.85.0 test --offline --locked --all-targets
+      - name: Reference normal
+        run: python3 -B verification/reference.py
+      - name: Reference optimized
+        run: python3 -B -O verification/reference.py
+      - name: Dependency policy
+        run: |
+          cargo tree --offline --locked
+          python3 -B verification/check_policy.py source
+      - name: Clippy
+        run: cargo clippy --offline --locked --all-targets -- -D warnings
+      - name: Local links
+        if: ${{ !cancelled() }}
+        run: python3 -B verification/check_policy.py links
+      - name: Package staging
+        if: ${{ !cancelled() }}
+        run: python3 -B verification/check_policy.py package
+      - name: Format
+        id: format
+        if: ${{ !cancelled() }}
+        run: cargo fmt --all -- --check
+      - name: Produce proposed formatting patch after a failed check
+        if: ${{ failure() && steps.format.outcome == 'failure' }}
+        run: |
+          cargo fmt --all
+          mkdir -p target/format-review
+          git diff -- src tests examples > target/format-review/rustfmt.patch
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ failure() && steps.format.outcome == 'failure' }}
+        with:
+          name: rustfmt-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/format-review/rustfmt.patch
+          if-no-files-found: error
+  traceability:
+    runs-on: ubuntu-latest
+    outputs:
+      graph_sha256: ${{ steps.materialize.outputs.graph_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Checkout and Python identity
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          python3 --version
+          python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'
+      - name: Validate and test
+        run: |
+          python3 -B verification/check_graph.py validate
+          python3 -B -O verification/check_graph.py validate
+          python3 -B verification/test_graph.py
+          python3 -B -O verification/test_graph.py
+      - name: Materialize and compare
+        id: materialize
+        run: |
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          python3 -B verification/check_graph.py build --out target/traceability
+          python3 -B -O verification/check_graph.py build --out target/traceability/comparison
+          for f in graph.json summary.md complete.json; do
+            cmp "target/traceability/$f" "target/traceability/comparison/$f"
+          done
+          python3 -B verification/check_graph.py status --out target/traceability
+          python3 -B verification/check_graph.py trace ctr:CERT-INT-PD-001
+          python3 -B verification/check_graph.py impact src/numeric.rs
+          python3 -B -c 'import json; from pathlib import Path; m=json.loads(Path("target/traceability/complete.json").read_text()); print("graph_sha256="+m["graph_sha256"])' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rekg-structural-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            target/traceability/graph.json
+            target/traceability/summary.md
+            target/traceability/complete.json
+            target/traceability/qualification.json
+          if-no-files-found: error
+  evidence-report:
+    name: Evidence report
+    if: ${{ always() }}
+    needs: [test, reference-and-portability, traceability]
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Record actual preceding job outcomes
+        env:
+          REKG_NEEDS: ${{ toJSON(needs) }}
+          REKG_READ_TOKEN: ${{ github.token }}
+        run: python3 -B verification/report_run.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: rekg-run-outcomes-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/traceability/evidence-report/run-outcomes.json
+          if-no-files-found: error

@@ -1,36 +1,793 @@
 {
-  "schema": 1,
-  "source_repository": "https://github.com/HMarcusWH/zeta-23-lean",
-  "source_commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
-  "status": "source-statement correspondence only; Rust implementation not formally verified",
-  "entries": [
+  "schema_version": 1,
+  "sources": [
     {
-      "rust": "gram::weighted_gram",
-      "lean": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram",
-      "file": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
-      "blob": "83dd162d601c02f73a245543f9f8a98c6c0d1d32",
-      "scope": "finite integer specialization of energy and cross definitions; no sign claim for signed weights"
+      "id": "src:FINITE-POSDEF-SHIFT",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
+      "blob_sha1": "85ff4116044517fa16079b2eb07c25f130f3fbc5",
+      "declaration": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.posDef_of_shifted_factor",
+      "locator": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.posDef_of_shifted_factor"
     },
     {
-      "rust": "energy::weighted_positive_square_sum",
-      "lean": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteSelectorEnergy.signed_weight_energy_comparison",
-      "file": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteSelectorEnergy.lean",
-      "blob": "438b9f71480b92645c66ad49f113d33b738366ae",
-      "scope": "evaluation of one finite sum at polarity +1; not the complete comparison theorem"
+      "id": "src:FINITE-QUAD",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
+      "blob_sha1": "85ff4116044517fa16079b2eb07c25f130f3fbc5",
+      "declaration": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.quad",
+      "locator": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.quad"
     },
     {
-      "rust": "certificate::verify_positive_factor",
-      "lean": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.posDef_of_shifted_factor",
-      "file": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
-      "blob": "85ff4116044517fa16079b2eb07c25f130f3fbc5",
-      "scope": "exact bounded-integer inputs, symmetric nonempty matrices; strict residual inequality"
+      "id": "src:FINITE-NORM",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
+      "blob_sha1": "85ff4116044517fa16079b2eb07c25f130f3fbc5",
+      "declaration": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.normSq",
+      "locator": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.normSq"
     },
     {
-      "rust": "certificate::verify_nonpositive_witness",
-      "lean": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.quad",
-      "file": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
-      "blob": "85ff4116044517fa16079b2eb07c25f130f3fbc5",
-      "scope": "elementary negation of strict positivity, including zero energy at a nonzero witness"
+      "id": "src:WEIGHTED-CROSS",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.cross",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.cross"
+    },
+    {
+      "id": "src:WEIGHTED-ENERGY",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.energy",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.energy"
+    },
+    {
+      "id": "src:WEIGHTED-MINORS",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.ordered_minors",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.ordered_minors"
+    },
+    {
+      "id": "src:SIGNED-SELECTOR",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteSelectorEnergy.lean",
+      "blob_sha1": "438b9f71480b92645c66ad49f113d33b738366ae",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteSelectorEnergy.signed_weight_energy_comparison",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteSelectorEnergy.signed_weight_energy_comparison"
+    },
+    {
+      "id": "src:FRONTIER-N03",
+      "kind": "research_record",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "research/RHRC/integration/opica_round4/arithmetic_frontier/BUILD_SPEC.md",
+      "blob_sha1": "2dee31af0127d3b3da2c72353d7891f7dc90d3e4",
+      "declaration": null,
+      "locator": "Increment 3F, M52 CR29 exact finite certificate soundness"
+    },
+    {
+      "id": "src:EXACT-EXAMPLES",
+      "kind": "research_record",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "docs/examples/exact_examples.py",
+      "blob_sha1": "f6ad1faec35ba1a1dfb256d44d2d9ac890525dec",
+      "declaration": null,
+      "locator": "exact finite examples; context, not a proof of Rust arithmetic"
+    },
+    {
+      "id": "src:PAPER-XIII",
+      "kind": "paper",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "papers/2026-11-21/Paper_XIII_Native_Causal_Probes_Finite_Gram_Certified_Regional_Exclusion_2026-10-27_v0_2_PROOFREAD.pdf",
+      "blob_sha1": "8003e60cd6069c102696fd585892363d3528b9e6",
+      "declaration": null,
+      "locator": "Theorem 6.1, PDF p. 7, contextual finite Gram identity only"
+    },
+    {
+      "id": "src:PAPER-XV",
+      "kind": "paper",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "papers/2026-11-21/Paper_XV_Fixed_Causal_Filter_Four_Column_Certificate_v0_2_PROOFREAD.pdf",
+      "blob_sha1": "b027e557aa2621cee13837b2496d93bfb1a5c9a0",
+      "declaration": null,
+      "locator": "Theorem 1.1, PDF p. 2, contextual exact-data example only"
+    },
+    {
+      "id": "src:PAPER-GRAM",
+      "kind": "paper",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "papers/2026-11-21/Explicit_Gram_Witnesses_Off_Critical_Pair_Blocks_2026-08-25_v1_2_PROOFREAD.pdf",
+      "blob_sha1": "3fd1a9f739d9456335d76648fce18eb0a3e708c4",
+      "declaration": null,
+      "locator": "Theorem 2.5 and equation (2.1), PDF p. 3; finite algebra context"
+    },
+    {
+      "id": "src:PAPER-XXIX",
+      "kind": "paper",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "papers/2026-11-26/Paper_XXIX_Signed_Mobius_Survivor_Energies_Opposed_Parity_Stopping_Covers_v0_2_PROOFREAD.pdf",
+      "blob_sha1": "e215aaa56ff5a643e6ffdcf20202dc9309575496",
+      "declaration": null,
+      "locator": "Finite weighted identities and stopping-cover context; no growing-horizon claim"
+    },
+    {
+      "id": "src:PAPER-BOUNDARY",
+      "kind": "paper",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "papers/2026-11-21/Persistent_Finite_Detection_Off_Critical_Zeros_Weil_CCM_2026-09-03_v0_2.pdf",
+      "blob_sha1": "28d9b8c56b728f16a640e92a7de87135f88c1162",
+      "declaration": null,
+      "locator": "Finite coefficient constraints, context only"
+    },
+    {
+      "id": "src:PAPER-XXVIII",
+      "kind": "paper",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "papers/2026-11-26/Paper_XXVIII_Exact_Moment_Slice_Parity_Sequences_Cofinal_RH_Criteria_v0_2_PROOFREAD.pdf",
+      "blob_sha1": "59bb224968252e0b572d856d713c7f6482271058",
+      "declaration": null,
+      "locator": "Fixed-coordinate metric context only"
+    },
+    {
+      "id": "src:PAPER-DEFECT",
+      "kind": "paper",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "papers/2026-11-21/Scalar_Defect_Reduction_Finite_Weil_CCM_Dictionaries_2026-08-30_v0_1_PROOFREAD.pdf",
+      "blob_sha1": "c5415765e8a657647fba9b175bad7030ca1d88eb",
+      "declaration": null,
+      "locator": "Theorem 5.2, PDF p. 7; source-specific defect context only"
+    },
+    {
+      "id": "src:PAPER-XXII",
+      "kind": "paper",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "papers/2026-11-21/Paper_XXII_Exact_Ground_Arithmetic_Branch_Complete_Source_Rigidity_v0_1.pdf",
+      "blob_sha1": "215b0a375c4f352f71ac1a2c8ca51f0719cfd5b6",
+      "declaration": null,
+      "locator": "Theorem 8.2, PDF p. 13; singular-case context only"
+    },
+    {
+      "id": "src:CODIM-COMPLETION",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/CCM/CodimOneMatrixCompletion.lean",
+      "blob_sha1": "a43c36055ce25fd521c512f7d018fa1b47e5351e",
+      "declaration": "Zeta23.CCM.codimOneMatrixCompletion_of_basisDiff",
+      "locator": "Zeta23.CCM.codimOneMatrixCompletion_of_basisDiff"
+    },
+    {
+      "id": "src:LOCAL-QUOTIENT",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICA/LocalQuotients.lean",
+      "blob_sha1": "769fc63e707a460f986371cc94f0ad4efbc42617",
+      "declaration": "Zeta23.OPICA.truncated_taylor_quotient_equiv",
+      "locator": "Zeta23.OPICA.truncated_taylor_quotient_equiv"
+    },
+    {
+      "id": "src:BOUNDARY-PROJECTION",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/CCM/BoundaryFlatProjection.lean",
+      "blob_sha1": "ccad52b06c052e02e49ab220c6ea2b387c726876",
+      "declaration": "Zeta23.CCM.boundaryFlatProject_idempotent",
+      "locator": "Zeta23.CCM.boundaryFlatProject_idempotent"
+    },
+    {
+      "id": "src:MOMENT-METRIC",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound4/ArithmeticFrontier/MomentSliceCoordinates.lean",
+      "blob_sha1": "f99044a3e42168395d13272c4a6c720044dddaa7",
+      "declaration": "Zeta23.OPICARound4.ArithmeticFrontier.evenMomentSliceSeedEquiv_norm_sq",
+      "locator": "Zeta23.OPICARound4.ArithmeticFrontier.evenMomentSliceSeedEquiv_norm_sq"
+    },
+    {
+      "id": "src:KERNEL-SAFE",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound3/KernelSafeSchur.lean",
+      "blob_sha1": "47a922e36cca517f9854b5539fb793b75d3ecc7d",
+      "declaration": "Zeta23.OPICARound3.kernelSafeResponse_spec",
+      "locator": "Zeta23.OPICARound3.kernelSafeResponse_spec"
+    },
+    {
+      "id": "src:STOPPING-COVER",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.value_le_iff_cover",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.value_le_iff_cover"
+    }
+  ],
+  "bindings": [
+    {
+      "contract_id": "ctr:ERROR-TYPE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:VERDICT-TYPE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:NUM-ADD",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-NORM",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:NUM-SUB",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-NORM",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:NUM-MUL",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-NORM",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:NUM-SQUARE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-NORM",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:NUM-DOT",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-CROSS",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:PAPER-GRAM",
+          "role": "context"
+        }
+      ],
+      "rationale": "Cross definition specialized to unit weights.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:MATRIX-VIEW",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:PAPER-DEFECT",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XXVIII",
+          "role": "context"
+        },
+        {
+          "source_id": "src:FINITE-QUAD",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:MATRIX-SYMMETRY",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:MATRIX-QUAD",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-QUAD",
+          "role": "primary"
+        }
+      ],
+      "rationale": "Finite mathematical source correspondence only; independent implementation review still required.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:GRAM-TYPE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:PAPER-GRAM",
+          "role": "context"
+        },
+        {
+          "source_id": "src:WEIGHTED-ENERGY",
+          "role": "consumer"
+        },
+        {
+          "source_id": "src:WEIGHTED-CROSS",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:GRAM-DET",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-MINORS",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-GRAM",
+          "role": "context"
+        }
+      ],
+      "rationale": "Finite mathematical source correspondence only; independent implementation review still required.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:GRAM-CROSS",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-CROSS",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:PAPER-XXIX",
+          "role": "context"
+        }
+      ],
+      "rationale": "Finite mathematical source correspondence only; independent implementation review still required.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:GRAM-WEIGHTED",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-ENERGY",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:WEIGHTED-CROSS",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:PAPER-XXIX",
+          "role": "context"
+        }
+      ],
+      "rationale": "Finite mathematical source correspondence only; independent implementation review still required.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:ENERGY-SQUARE",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:WEIGHTED-ENERGY",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:PAPER-XXIX",
+          "role": "context"
+        }
+      ],
+      "rationale": "Finite mathematical source correspondence only; independent implementation review still required.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:ENERGY-POSITIVE",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:SIGNED-SELECTOR",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XXIX",
+          "role": "context"
+        }
+      ],
+      "rationale": "Legacy selector theorem is comparison of two sums; this operation evaluates one finite sum at polarity +1, not the comparison theorem.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:CERT-INT-PD-001",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:FRONTIER-N03",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XIII",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XV",
+          "role": "context"
+        }
+      ],
+      "rationale": "Finite mathematical source correspondence only; independent implementation review still required.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:CERT-INT-WITNESS",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-QUAD",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:FRONTIER-N03",
+          "role": "context"
+        },
+        {
+          "source_id": "src:EXACT-EXAMPLES",
+          "role": "context"
+        }
+      ],
+      "rationale": "Elementary negation of strict positive definiteness using quad definition; not strict-negative-witness theorem.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:RATIONAL-TYPE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:PAPER-XV",
+          "role": "context"
+        },
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:RATIONAL-ADD",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:RATIONAL-SUB",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:RATIONAL-MUL",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:RATIONAL-DIV",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:RATIONAL-NEG",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:INTERVAL-TYPE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:PAPER-XIII",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XV",
+          "role": "context"
+        },
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:INTERVAL-ADD",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FRONTIER-N03",
+          "role": "context"
+        },
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:INTERVAL-SUB",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FRONTIER-N03",
+          "role": "context"
+        },
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:INTERVAL-MUL",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FRONTIER-N03",
+          "role": "context"
+        },
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:INTERVAL-DIV",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:FRONTIER-N03",
+          "role": "context"
+        },
+        {
+          "source_id": "src:FINITE-POSDEF-SHIFT",
+          "role": "consumer"
+        }
+      ],
+      "rationale": "New elementary support specification; cited theorem is a consumer or context, not a proof of this code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:PLANNED-POLYNOMIAL",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:LOCAL-QUOTIENT",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-BOUNDARY",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary polynomial evaluation; analytic-germ theorem context only.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:PLANNED-BASIS",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:BOUNDARY-PROJECTION",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XXVIII",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-BOUNDARY",
+          "role": "context"
+        },
+        {
+          "source_id": "src:MOMENT-METRIC",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary polynomial constraints, retain actual metric; no Fourier transport.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:PLANNED-BLOCK",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:CODIM-COMPLETION",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-DEFECT",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary finite real block assembly; no source-specific defect.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:PLANNED-SCHUR",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:KERNEL-SAFE",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XXII",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary exact checks on supplied small abstract matrices; no numerical solver.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:PLANNED-TREE",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:STOPPING-COVER",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XXIX",
+          "role": "context"
+        }
+      ],
+      "rationale": "Abstract finite binary observation-tree recursion with eligibility delay.",
+      "bridge_obligations": [
+        "Review the representation, exact specialization and domain before admission."
+      ]
     }
   ]
 }

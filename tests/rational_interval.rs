@@ -41,20 +41,38 @@ fn canonical_representation_and_order() {
     assert!(q(-1, 3) > q(-1, 2));
     assert!(q(i64::MAX - 1, i64::MAX) < Rational::ONE);
     assert_eq!(q(1, 2).checked_div(q(-3, 4)), Ok(q(-2, 3)));
-    assert_eq!(q(i64::MIN, 1).checked_sub(q(i64::MIN, 1)), Ok(Rational::ZERO));
-    assert_eq!(q(i64::MIN, 1).checked_div(q(i64::MIN, 1)), Ok(Rational::ONE));
+    assert_eq!(
+        q(i64::MIN, 1).checked_sub(q(i64::MIN, 1)),
+        Ok(Rational::ZERO)
+    );
+    assert_eq!(
+        q(i64::MIN, 1).checked_div(q(i64::MIN, 1)),
+        Ok(Rational::ONE)
+    );
 }
 
 #[test]
 fn representation_errors() {
     assert_eq!(Rational::new(1, 0), Err(Error::InvalidDomain));
     assert_eq!(Rational::new(1, -1), Err(Error::InvalidDomain));
-    assert_eq!(Rational::ONE.checked_div(Rational::ZERO), Err(Error::InvalidDomain));
-    assert_eq!(q(i64::MAX, 1).checked_add(Rational::ONE), Err(Error::Overflow));
-    assert_eq!(q(i64::MIN, 1).checked_sub(Rational::ONE), Err(Error::Overflow));
+    assert_eq!(
+        Rational::ONE.checked_div(Rational::ZERO),
+        Err(Error::InvalidDomain)
+    );
+    assert_eq!(
+        q(i64::MAX, 1).checked_add(Rational::ONE),
+        Err(Error::Overflow)
+    );
+    assert_eq!(
+        q(i64::MIN, 1).checked_sub(Rational::ONE),
+        Err(Error::Overflow)
+    );
     assert_eq!(q(i64::MIN, 1).checked_neg(), Err(Error::Overflow));
     assert_eq!(q(i64::MIN, 1).checked_div(q(-1, 1)), Err(Error::Overflow));
-    assert_eq!(q(1, i64::MAX).checked_mul(q(1, i64::MAX)), Err(Error::Overflow));
+    assert_eq!(
+        q(1, i64::MAX).checked_mul(q(1, i64::MAX)),
+        Err(Error::Overflow)
+    );
 }
 
 #[test]
@@ -99,7 +117,10 @@ fn closed_interval_examples() {
 
 #[test]
 fn interval_rejections() {
-    assert_eq!(Interval::new(Rational::ONE, Rational::ZERO), Err(Error::InvalidDomain));
+    assert_eq!(
+        Interval::new(Rational::ONE, Rational::ZERO),
+        Err(Error::InvalidDomain)
+    );
     let a = Interval::point(Rational::ONE);
     for b in [
         Interval::point(Rational::ZERO),

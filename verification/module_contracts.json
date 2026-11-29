@@ -1,0 +1,1541 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "id": "mod:LIB",
+      "path": "src/lib.rs",
+      "state": "implemented",
+      "depends_on": [
+        "mod:ERROR",
+        "mod:NUMERIC",
+        "mod:MATRIX",
+        "mod:GRAM",
+        "mod:ENERGY",
+        "mod:CERTIFICATE",
+        "mod:RATIONAL",
+        "mod:INTERVAL"
+      ],
+      "description": "Public module facade, no_std, forbids unsafe; Error re-export."
+    },
+    {
+      "id": "mod:ERROR",
+      "path": "src/error.rs",
+      "state": "implemented",
+      "depends_on": [],
+      "description": "Error enum and text representation."
+    },
+    {
+      "id": "mod:NUMERIC",
+      "path": "src/numeric.rs",
+      "state": "implemented",
+      "depends_on": [
+        "mod:ERROR"
+      ],
+      "description": "Checked i128 primitives and i64 dot product."
+    },
+    {
+      "id": "mod:MATRIX",
+      "path": "src/matrix.rs",
+      "state": "implemented",
+      "depends_on": [
+        "mod:NUMERIC",
+        "mod:ERROR"
+      ],
+      "description": "Validated borrowed row-major i64 view."
+    },
+    {
+      "id": "mod:GRAM",
+      "path": "src/gram.rs",
+      "state": "implemented",
+      "depends_on": [
+        "mod:NUMERIC",
+        "mod:ERROR"
+      ],
+      "description": "Weighted finite Gram sums and determinant."
+    },
+    {
+      "id": "mod:ENERGY",
+      "path": "src/energy.rs",
+      "state": "implemented",
+      "depends_on": [
+        "mod:NUMERIC",
+        "mod:GRAM",
+        "mod:ERROR"
+      ],
+      "description": "Exact weighted finite square sums."
+    },
+    {
+      "id": "mod:CERTIFICATE",
+      "path": "src/certificate.rs",
+      "state": "implemented",
+      "depends_on": [
+        "mod:NUMERIC",
+        "mod:MATRIX",
+        "mod:ERROR"
+      ],
+      "description": "Exact integer strict-positive-definiteness verification."
+    },
+    {
+      "id": "mod:RATIONAL",
+      "path": "src/rational.rs",
+      "state": "implemented",
+      "depends_on": [
+        "mod:ERROR"
+      ],
+      "description": "Canonical bounded reduced rationals."
+    },
+    {
+      "id": "mod:INTERVAL",
+      "path": "src/interval.rs",
+      "state": "implemented",
+      "depends_on": [
+        "mod:RATIONAL",
+        "mod:ERROR"
+      ],
+      "description": "Closed rational endpoint arithmetic."
+    },
+    {
+      "id": "mod:POLYNOMIAL",
+      "path": "src/polynomial.rs",
+      "state": "planned",
+      "depends_on": [
+        "mod:RATIONAL",
+        "mod:ERROR"
+      ],
+      "description": "Proposed ordinary finite polynomial arithmetic."
+    },
+    {
+      "id": "mod:BASIS",
+      "path": "src/basis.rs",
+      "state": "planned",
+      "depends_on": [
+        "mod:POLYNOMIAL",
+        "mod:MATRIX",
+        "mod:RATIONAL"
+      ],
+      "description": "Proposed ordinary polynomial constraints."
+    },
+    {
+      "id": "mod:BLOCK",
+      "path": "src/block.rs",
+      "state": "planned",
+      "depends_on": [
+        "mod:MATRIX",
+        "mod:RATIONAL"
+      ],
+      "description": "Proposed ordinary finite block algebra."
+    },
+    {
+      "id": "mod:SCHUR",
+      "path": "src/schur.rs",
+      "state": "planned",
+      "depends_on": [
+        "mod:BLOCK",
+        "mod:MATRIX",
+        "mod:RATIONAL"
+      ],
+      "description": "Proposed exact checks on supplied small real block matrices."
+    },
+    {
+      "id": "mod:TREE",
+      "path": "src/tree.rs",
+      "state": "planned",
+      "depends_on": [
+        "mod:RATIONAL",
+        "mod:ERROR"
+      ],
+      "description": "Proposed finite abstract cost trees."
+    }
+  ],
+  "contracts": [
+    {
+      "id": "ctr:ERROR-TYPE",
+      "module_id": "mod:ERROR",
+      "rust_symbol": "riemann_encabulator::Error",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "error / ERROR-TYPE",
+      "domain": "The three public Error variants.",
+      "claim": "DimensionMismatch, InvalidDomain and Overflow are distinct; Display is documented text; Copy, Clone, Debug, Eq and core::error::Error.",
+      "representation": "Public enum; private defining module with public crate re-export.",
+      "errors": "No error from enum construction or equality; formatting may return fmt::Error.",
+      "resources": "O(1) fixed-width operations and storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-ERROR-TYPE",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-ERROR-TYPE",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "dimension mismatch|invalid mathematical domain|arithmetic overflow"
+        }
+      ]
+    },
+    {
+      "id": "ctr:VERDICT-TYPE",
+      "module_id": "mod:CERTIFICATE",
+      "rust_symbol": "riemann_encabulator::certificate::Verdict",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "certificate / VERDICT-TYPE",
+      "domain": "The three public verdict labels.",
+      "claim": "Certified, Refuted and Inconclusive are distinct labels, not proof objects. Copy, Clone, Debug, Eq.",
+      "representation": "Public constructible enum.",
+      "errors": "No failure from construction or equality.",
+      "resources": "O(1) fixed-width operations and storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-VERDICT-TYPE",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-VERDICT-TYPE",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "Certified|Refuted|Inconclusive"
+        }
+      ]
+    },
+    {
+      "id": "ctr:NUM-ADD",
+      "module_id": "mod:NUMERIC",
+      "rust_symbol": "riemann_encabulator::numeric::add",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "numeric / NUM-ADD",
+      "domain": "Representable signed i128 operand(s).",
+      "claim": "Exact add if checked operation succeeds.",
+      "representation": "Signed i128 checked intermediate/result; no wrapping or saturation.",
+      "errors": "Overflow if operation cannot be represented.",
+      "resources": "O(1) fixed-width operations and storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-NUM-ADD",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-NUM-ADD",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-3"
+        }
+      ]
+    },
+    {
+      "id": "ctr:NUM-SUB",
+      "module_id": "mod:NUMERIC",
+      "rust_symbol": "riemann_encabulator::numeric::sub",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "numeric / NUM-SUB",
+      "domain": "Representable signed i128 operand(s).",
+      "claim": "Exact sub if checked operation succeeds.",
+      "representation": "Signed i128 checked intermediate/result; no wrapping or saturation.",
+      "errors": "Overflow if operation cannot be represented.",
+      "resources": "O(1) fixed-width operations and storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-NUM-SUB",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-NUM-SUB",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": "ctr:NUM-MUL",
+      "module_id": "mod:NUMERIC",
+      "rust_symbol": "riemann_encabulator::numeric::mul",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "numeric / NUM-MUL",
+      "domain": "Representable signed i128 operand(s).",
+      "claim": "Exact mul if checked operation succeeds.",
+      "representation": "Signed i128 checked intermediate/result; no wrapping or saturation.",
+      "errors": "Overflow if operation cannot be represented.",
+      "resources": "O(1) fixed-width operations and storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-NUM-MUL",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-NUM-MUL",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-42"
+        }
+      ]
+    },
+    {
+      "id": "ctr:NUM-SQUARE",
+      "module_id": "mod:NUMERIC",
+      "rust_symbol": "riemann_encabulator::numeric::square",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "numeric / NUM-SQUARE",
+      "domain": "Representable signed i128 operand(s).",
+      "claim": "Exact square if checked operation succeeds.",
+      "representation": "Signed i128 checked intermediate/result; no wrapping or saturation.",
+      "errors": "Overflow if operation cannot be represented.",
+      "resources": "O(1) fixed-width operations and storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-NUM-SQUARE",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-NUM-SQUARE",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "81"
+        }
+      ]
+    },
+    {
+      "id": "ctr:NUM-DOT",
+      "module_id": "mod:NUMERIC",
+      "rust_symbol": "riemann_encabulator::numeric::dot",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "numeric / NUM-DOT",
+      "domain": "Equal-length i64 slices including empty.",
+      "claim": "Exact sum of coordinate products; empty sum zero.",
+      "representation": "Bounded i64 entries; checked i128 intermediate arithmetic, may reject cancellation after intermediate overflow.",
+      "errors": "DimensionMismatch or Overflow.",
+      "resources": "O(n) checked operations, O(1) auxiliary storage, no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-NUM-DOT-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-NUM-DOT-1",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-24"
+        },
+        {
+          "id": "REF-NUM-DOT-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-NUM-DOT-2",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": "ctr:MATRIX-VIEW",
+      "module_id": "mod:MATRIX",
+      "rust_symbol": "riemann_encabulator::matrix::Matrix",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "matrix / MATRIX-VIEW",
+      "domain": "rows*cols fits usize and equals slice length; zero dimensions allowed.",
+      "claim": "new, rows, cols, get and row retain row-major shape and borrow; out-of-range access returns None; Copy, Clone, Debug.",
+      "representation": "Immutable i64 slice, checked shape product.",
+      "errors": "DimensionMismatch, Overflow; accessors return Option.",
+      "resources": "O(1) fixed-width operations and storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-MATRIX-VIEW-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-MATRIX-VIEW-1",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "2,3,1,6,4,5,6"
+        },
+        {
+          "id": "REF-MATRIX-VIEW-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-MATRIX-VIEW-2",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "0,3,None,None,None"
+        }
+      ]
+    },
+    {
+      "id": "ctr:MATRIX-SYMMETRY",
+      "module_id": "mod:MATRIX",
+      "rust_symbol": "riemann_encabulator::matrix::Matrix::is_symmetric",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "matrix / MATRIX-SYMMETRY",
+      "domain": "Validated borrowed rectangular view.",
+      "claim": "Exact transpose symmetry for square matrices; rectangular false; empty square true.",
+      "representation": "Integer comparisons, no tolerance.",
+      "errors": "No error; false for nonsquare.",
+      "resources": "O(n^2) comparisons for n-by-n square, O(1) storage.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-MATRIX-SYMMETRY-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-MATRIX-SYMMETRY-1",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-MATRIX-SYMMETRY-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-MATRIX-SYMMETRY-2",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "id": "ctr:MATRIX-QUAD",
+      "module_id": "mod:MATRIX",
+      "rust_symbol": "riemann_encabulator::matrix::Matrix::quadratic",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "matrix / MATRIX-QUAD",
+      "domain": "Square integer matrix and matching integer vector; symmetry not required.",
+      "claim": "Exact real quadratic form x^T A x on success.",
+      "representation": "Bounded i64 entries; checked i128 intermediate arithmetic, may reject cancellation after intermediate overflow.",
+      "errors": "DimensionMismatch or Overflow.",
+      "resources": "O(n^2) arithmetic, O(1) auxiliary storage.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-MATRIX-QUAD",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-MATRIX-QUAD",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "10"
+        }
+      ]
+    },
+    {
+      "id": "ctr:GRAM-TYPE",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::Gram2",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "gram / GRAM-TYPE",
+      "domain": "Three arbitrary signed i128 values.",
+      "claim": "Public fields aa, ab, bb; Copy, Clone, Debug, Eq; field values alone do not establish positivity.",
+      "representation": "Three stored integers, caller may construct arbitrary entries.",
+      "errors": "No error for construction/access.",
+      "resources": "O(1) fixed-width operations and storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-GRAM-TYPE",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-GRAM-TYPE",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "9,19,41"
+        }
+      ]
+    },
+    {
+      "id": "ctr:GRAM-DET",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::Gram2::determinant",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "gram / GRAM-DET",
+      "domain": "Any stored Gram2 fields.",
+      "claim": "Exact aa*bb-ab^2 on success; sign not automatically positive.",
+      "representation": "Signed i128 checked intermediate/result; no wrapping or saturation.",
+      "errors": "Overflow may occur before cancellation.",
+      "resources": "O(1) fixed-width operations and storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-GRAM-DET-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-GRAM-DET-1",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "8"
+        },
+        {
+          "id": "REF-GRAM-DET-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-GRAM-DET-2",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:GRAM-CROSS",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::weighted_inner_product",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "gram / GRAM-CROSS",
+      "domain": "Three equal-length i64 slices, signed weights allowed.",
+      "claim": "Exact finite sum of w*a*b.",
+      "representation": "Bounded i64 entries; checked i128 intermediate arithmetic, may reject cancellation after intermediate overflow.",
+      "errors": "DimensionMismatch or Overflow.",
+      "resources": "O(n) checked operations, O(1) auxiliary storage, no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-GRAM-CROSS",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-GRAM-CROSS",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "19"
+        }
+      ]
+    },
+    {
+      "id": "ctr:GRAM-WEIGHTED",
+      "module_id": "mod:GRAM",
+      "rust_symbol": "riemann_encabulator::gram::weighted_gram",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "gram / GRAM-WEIGHTED",
+      "domain": "Three equal-length i64 slices, signed weights allowed.",
+      "claim": "Exact aa, ab, bb from weighted energy and cross; no positivity for signed weights.",
+      "representation": "Bounded i64 entries; checked i128 intermediate arithmetic, may reject cancellation after intermediate overflow.",
+      "errors": "DimensionMismatch or Overflow.",
+      "resources": "O(n) checked operations, O(1) auxiliary storage, no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-GRAM-WEIGHTED-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-GRAM-WEIGHTED-1",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "9,19,41"
+        },
+        {
+          "id": "REF-GRAM-WEIGHTED-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-GRAM-WEIGHTED-2",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "1,0,-1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:ENERGY-SQUARE",
+      "module_id": "mod:ENERGY",
+      "rust_symbol": "riemann_encabulator::energy::weighted_square_sum",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "energy / ENERGY-SQUARE",
+      "domain": "Equal-length integer weights and data; signed weights allowed.",
+      "claim": "Exact sum of w*x^2.",
+      "representation": "Bounded i64 entries; checked i128 intermediate arithmetic, may reject cancellation after intermediate overflow.",
+      "errors": "DimensionMismatch or Overflow.",
+      "resources": "O(n) checked operations, O(1) auxiliary storage, no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-ENERGY-SQUARE",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-ENERGY-SQUARE",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "11"
+        }
+      ]
+    },
+    {
+      "id": "ctr:ENERGY-POSITIVE",
+      "module_id": "mod:ENERGY",
+      "rust_symbol": "riemann_encabulator::energy::weighted_positive_square_sum",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "energy / ENERGY-POSITIVE",
+      "domain": "Equal-length integer weights and data; signed weights allowed.",
+      "claim": "Exact sum of w*max(x,0)^2; not a continuous integral.",
+      "representation": "Bounded i64 entries; checked i128 intermediate arithmetic, may reject cancellation after intermediate overflow.",
+      "errors": "DimensionMismatch or Overflow.",
+      "resources": "O(n) checked operations, O(1) auxiliary storage, no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-ENERGY-POSITIVE-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-ENERGY-POSITIVE-1",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "3"
+        },
+        {
+          "id": "REF-ENERGY-POSITIVE-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-ENERGY-POSITIVE-2",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-18"
+        }
+      ]
+    },
+    {
+      "id": "ctr:CERT-INT-PD-001",
+      "module_id": "mod:CERTIFICATE",
+      "rust_symbol": "riemann_encabulator::certificate::verify_positive_factor",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "certificate / CERT-INT-PD-001",
+      "domain": "Nonempty square exactly symmetric integer A; R has same row count, any column count incl zero; positive integer tau.",
+      "claim": "Certified iff successfully evaluated residual Frobenius square is strictly less than tau^2; then strict positivity. Failed inequality Inconclusive.",
+      "representation": "Bounded i64 entries; checked i128 intermediate arithmetic, may reject cancellation after intermediate overflow.",
+      "errors": "DimensionMismatch, InvalidDomain, Overflow.",
+      "resources": "O(n^2(m+1)) arithmetic and O(1) auxiliary storage for n-by-m factor.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-CERT-INT-PD-001-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-CERT-INT-PD-001-1",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "Certified"
+        },
+        {
+          "id": "REF-CERT-INT-PD-001-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-CERT-INT-PD-001-2",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "Inconclusive"
+        },
+        {
+          "id": "REF-CERT-INT-PD-001-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-CERT-INT-PD-001-3",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "Certified"
+        }
+      ]
+    },
+    {
+      "id": "ctr:CERT-INT-WITNESS",
+      "module_id": "mod:CERTIFICATE",
+      "rust_symbol": "riemann_encabulator::certificate::verify_nonpositive_witness",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "certificate / CERT-INT-WITNESS",
+      "domain": "Nonempty square symmetric integer A and matching nonzero integer x.",
+      "claim": "Refuted iff successfully evaluated x^T A x <= 0; otherwise Inconclusive. Refutes strict PD, not necessarily PSD.",
+      "representation": "Bounded i64 entries; checked i128 intermediate arithmetic, may reject cancellation after intermediate overflow.",
+      "errors": "DimensionMismatch, InvalidDomain, Overflow.",
+      "resources": "O(n^2) arithmetic, O(1) auxiliary storage.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-CERT-INT-WITNESS-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-CERT-INT-WITNESS-1",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "Refuted"
+        },
+        {
+          "id": "REF-CERT-INT-WITNESS-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-CERT-INT-WITNESS-2",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "Refuted"
+        },
+        {
+          "id": "REF-CERT-INT-WITNESS-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-CERT-INT-WITNESS-3",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "Inconclusive"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RATIONAL-TYPE",
+      "module_id": "mod:RATIONAL",
+      "rust_symbol": "riemann_encabulator::rational::Rational",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "rational / RATIONAL-TYPE",
+      "domain": "new requires positive i64 denominator; from_integer accepts all i64.",
+      "claim": "new normalizes, from_integer and ZERO/ONE exact; numerator/denominator; Eq/Ord/PartialOrd consistent, Hash on canonical components, Display n/d; Copy, Clone, Debug.",
+      "representation": "Private canonical representation; cross products of i64 components fit i128.",
+      "errors": "InvalidDomain for nonpositive denominator; no invalid stored state; formatting may return fmt::Error.",
+      "resources": "O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RATIONAL-TYPE-1",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-TYPE-1",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-3/4"
+        },
+        {
+          "id": "REF-RATIONAL-TYPE-2",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-TYPE-2",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-4611686018427387904/1"
+        },
+        {
+          "id": "REF-RATIONAL-TYPE-3",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-TYPE-3",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-RATIONAL-TYPE-4",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-TYPE-4",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "greater"
+        },
+        {
+          "id": "REF-RATIONAL-TYPE-5",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-TYPE-5",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "equal"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RATIONAL-ADD",
+      "module_id": "mod:RATIONAL",
+      "rust_symbol": "riemann_encabulator::rational::Rational::checked_add",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "rational / RATIONAL-ADD",
+      "domain": "Canonical bounded rational operand(s); division requires nonzero divisor.",
+      "claim": "Exact rational add when representable.",
+      "representation": "Reduced signed i64 numerator, strictly positive i64 denominator; checked i128 intermediate, reduce before narrowing.",
+      "errors": "Overflow on unrepresentable result.",
+      "resources": "O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RATIONAL-ADD",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-ADD",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "7/30"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RATIONAL-SUB",
+      "module_id": "mod:RATIONAL",
+      "rust_symbol": "riemann_encabulator::rational::Rational::checked_sub",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "rational / RATIONAL-SUB",
+      "domain": "Canonical bounded rational operand(s); division requires nonzero divisor.",
+      "claim": "Exact rational sub when representable.",
+      "representation": "Reduced signed i64 numerator, strictly positive i64 denominator; checked i128 intermediate, reduce before narrowing.",
+      "errors": "Overflow on unrepresentable result.",
+      "resources": "O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RATIONAL-SUB",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-SUB",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-29/21"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RATIONAL-MUL",
+      "module_id": "mod:RATIONAL",
+      "rust_symbol": "riemann_encabulator::rational::Rational::checked_mul",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "rational / RATIONAL-MUL",
+      "domain": "Canonical bounded rational operand(s); division requires nonzero divisor.",
+      "claim": "Exact rational mul when representable.",
+      "representation": "Reduced signed i64 numerator, strictly positive i64 denominator; checked i128 intermediate, reduce before narrowing.",
+      "errors": "Overflow on unrepresentable result.",
+      "resources": "O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RATIONAL-MUL",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-MUL",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-32/27"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RATIONAL-DIV",
+      "module_id": "mod:RATIONAL",
+      "rust_symbol": "riemann_encabulator::rational::Rational::checked_div",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "rational / RATIONAL-DIV",
+      "domain": "Canonical bounded rational operand(s); division requires nonzero divisor.",
+      "claim": "Exact rational div when representable.",
+      "representation": "Reduced signed i64 numerator, strictly positive i64 denominator; checked i128 intermediate, reduce before narrowing.",
+      "errors": "Overflow on unrepresentable result; InvalidDomain for zero divisor.",
+      "resources": "O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RATIONAL-DIV",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-DIV",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-1/6"
+        }
+      ]
+    },
+    {
+      "id": "ctr:RATIONAL-NEG",
+      "module_id": "mod:RATIONAL",
+      "rust_symbol": "riemann_encabulator::rational::Rational::checked_neg",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "rational / RATIONAL-NEG",
+      "domain": "Canonical bounded rational operand(s); division requires nonzero divisor.",
+      "claim": "Exact rational neg when representable.",
+      "representation": "Reduced signed i64 numerator, strictly positive i64 denominator; checked i128 intermediate, reduce before narrowing.",
+      "errors": "Overflow on unrepresentable result.",
+      "resources": "O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-RATIONAL-NEG",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-RATIONAL-NEG",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "2/3"
+        }
+      ]
+    },
+    {
+      "id": "ctr:INTERVAL-TYPE",
+      "module_id": "mod:INTERVAL",
+      "rust_symbol": "riemann_encabulator::interval::Interval",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "interval / INTERVAL-TYPE",
+      "domain": "Two canonical rational endpoints with lower <= upper; point accepts any Rational.",
+      "claim": "new, point, lower, upper, contains (closed) and Eq/Copy/Clone/Debug preserve closed endpoint semantics.",
+      "representation": "Closed intervals with exact bounded rational endpoints; endpoint arithmetic may return Overflow.",
+      "errors": "InvalidDomain for reversed endpoints.",
+      "resources": "Constant number of bounded rational operations; fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-INTERVAL-TYPE",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-INTERVAL-TYPE",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-1/2,2/3"
+        }
+      ]
+    },
+    {
+      "id": "ctr:INTERVAL-ADD",
+      "module_id": "mod:INTERVAL",
+      "rust_symbol": "riemann_encabulator::interval::Interval::checked_add",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "interval / INTERVAL-ADD",
+      "domain": "Two valid closed rational intervals.",
+      "claim": "Exact endpoint enclosure on successful add; correlations need not be tight.",
+      "representation": "Closed intervals with exact bounded rational endpoints; endpoint arithmetic may return Overflow.",
+      "errors": "Overflow on unrepresentable endpoint or intermediate.",
+      "resources": "Constant number of bounded rational operations; fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-INTERVAL-ADD",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-INTERVAL-ADD",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-1/4,13/6"
+        }
+      ]
+    },
+    {
+      "id": "ctr:INTERVAL-SUB",
+      "module_id": "mod:INTERVAL",
+      "rust_symbol": "riemann_encabulator::interval::Interval::checked_sub",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "interval / INTERVAL-SUB",
+      "domain": "Two valid closed rational intervals.",
+      "claim": "Exact endpoint enclosure on successful sub; correlations need not be tight.",
+      "representation": "Closed intervals with exact bounded rational endpoints; endpoint arithmetic may return Overflow.",
+      "errors": "Overflow on unrepresentable endpoint or intermediate.",
+      "resources": "Constant number of bounded rational operations; fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-INTERVAL-SUB",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-INTERVAL-SUB",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-2/1,5/12"
+        }
+      ]
+    },
+    {
+      "id": "ctr:INTERVAL-MUL",
+      "module_id": "mod:INTERVAL",
+      "rust_symbol": "riemann_encabulator::interval::Interval::checked_mul",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "interval / INTERVAL-MUL",
+      "domain": "Two valid closed rational intervals.",
+      "claim": "Exact endpoint enclosure on successful mul; correlations need not be tight.",
+      "representation": "Closed intervals with exact bounded rational endpoints; endpoint arithmetic may return Overflow.",
+      "errors": "Overflow on unrepresentable endpoint or intermediate.",
+      "resources": "Constant number of bounded rational operations; fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-INTERVAL-MUL",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-INTERVAL-MUL",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-3/4,1/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:INTERVAL-DIV",
+      "module_id": "mod:INTERVAL",
+      "rust_symbol": "riemann_encabulator::interval::Interval::checked_div",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/core.md",
+      "spec_locator": "interval / INTERVAL-DIV",
+      "domain": "Two valid closed rational intervals; divisor excludes zero, including endpoints.",
+      "claim": "Exact endpoint enclosure on successful div; correlations need not be tight.",
+      "representation": "Closed intervals with exact bounded rational endpoints; endpoint arithmetic may return Overflow.",
+      "errors": "Overflow on unrepresentable endpoint or intermediate; InvalidDomain if divisor contains zero.",
+      "resources": "Constant number of bounded rational operations; fixed-width storage; no allocation.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-INTERVAL-DIV",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/foundation.tsv"
+          ],
+          "reference_path": "verification/foundation_reference.py",
+          "reference_case": "REF-INTERVAL-DIV",
+          "rust_test_path": "tests/regression.rs",
+          "rust_test_name": "shared_foundation_cases",
+          "expected": "-2/1,8/3"
+        }
+      ]
+    },
+    {
+      "id": "ctr:PLANNED-POLYNOMIAL",
+      "module_id": "mod:POLYNOMIAL",
+      "rust_symbol": "riemann_encabulator::polynomial::evaluate",
+      "aliases": [],
+      "state": "planned",
+      "release_scope": false,
+      "spec_path": "docs/BUILD_PLAN.md",
+      "spec_locator": "§5 PR 6 — Polynomial mathematics",
+      "domain": "Future independently reviewed finite mathematical domain.",
+      "claim": "Ordinary polynomial evaluation; analytic-germ theorem context only.",
+      "representation": "To be specified in the future feature increment.",
+      "errors": "No implemented API.",
+      "resources": "Future explicit resource specification.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [],
+      "reference_cases": []
+    },
+    {
+      "id": "ctr:PLANNED-BASIS",
+      "module_id": "mod:BASIS",
+      "rust_symbol": "riemann_encabulator::basis::check_polynomial_constraints",
+      "aliases": [],
+      "state": "planned",
+      "release_scope": false,
+      "spec_path": "docs/BUILD_PLAN.md",
+      "spec_locator": "§5 PR 6 — ordinary constrained approximation",
+      "domain": "Future independently reviewed finite mathematical domain.",
+      "claim": "Ordinary polynomial constraints, retain actual metric; no Fourier transport.",
+      "representation": "To be specified in the future feature increment.",
+      "errors": "No implemented API.",
+      "resources": "Future explicit resource specification.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [],
+      "reference_cases": []
+    },
+    {
+      "id": "ctr:PLANNED-BLOCK",
+      "module_id": "mod:BLOCK",
+      "rust_symbol": "riemann_encabulator::block::assemble",
+      "aliases": [],
+      "state": "planned",
+      "release_scope": false,
+      "spec_path": "docs/BUILD_PLAN.md",
+      "spec_locator": "§5 PR 7 — Abstract block-matrix mathematics",
+      "domain": "Future independently reviewed finite mathematical domain.",
+      "claim": "Ordinary finite real block assembly; no source-specific defect.",
+      "representation": "To be specified in the future feature increment.",
+      "errors": "No implemented API.",
+      "resources": "Future explicit resource specification.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [],
+      "reference_cases": []
+    },
+    {
+      "id": "ctr:PLANNED-SCHUR",
+      "module_id": "mod:SCHUR",
+      "rust_symbol": "riemann_encabulator::schur::check_response",
+      "aliases": [],
+      "state": "planned",
+      "release_scope": false,
+      "spec_path": "docs/BUILD_PLAN.md",
+      "spec_locator": "§5 PR 7 — Abstract block-matrix mathematics",
+      "domain": "Future independently reviewed finite mathematical domain.",
+      "claim": "Ordinary exact checks on supplied small abstract matrices; no numerical solver.",
+      "representation": "To be specified in the future feature increment.",
+      "errors": "No implemented API.",
+      "resources": "Future explicit resource specification.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [],
+      "reference_cases": []
+    },
+    {
+      "id": "ctr:PLANNED-TREE",
+      "module_id": "mod:TREE",
+      "rust_symbol": "riemann_encabulator::tree::value",
+      "aliases": [],
+      "state": "planned",
+      "release_scope": false,
+      "spec_path": "docs/BUILD_PLAN.md",
+      "spec_locator": "§5 PR 8 — Finite discrete mathematics",
+      "domain": "Future independently reviewed finite mathematical domain.",
+      "claim": "Abstract finite binary observation-tree recursion with eligibility delay.",
+      "representation": "To be specified in the future feature increment.",
+      "errors": "No implemented API.",
+      "resources": "Future explicit resource specification.",
+      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
+      "required_gates": [],
+      "reference_cases": []
+    }
+  ]
+}

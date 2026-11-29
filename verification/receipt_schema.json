@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "receipt_fields": [
+    "checked_commit",
+    "checked_tree",
+    "checks",
+    "covered_contract_ids",
+    "covered_control_ids",
+    "covered_reference_ids",
+    "gate_id",
+    "global_scope",
+    "graph_sha256",
+    "id",
+    "kind",
+    "pr_base",
+    "pr_head",
+    "repo",
+    "review_ref",
+    "reviewer",
+    "run_attempt",
+    "run_id",
+    "schema_version",
+    "workflow_commit",
+    "workflow_path"
+  ],
+  "check_fields": [
+    "artifact_sha256",
+    "check_id",
+    "evidence_ref",
+    "job_ids",
+    "outcome",
+    "target",
+    "toolchain"
+  ],
+  "outcomes": [
+    "CANCELED",
+    "FAIL",
+    "IN_PROGRESS",
+    "PASS",
+    "QUEUED",
+    "SKIPPED"
+  ],
+  "authority": "offline shape and scope only; never authenticated PASS"
+}

@@ -15,6 +15,9 @@ pub fn weighted_positive_square_sum(w: &[i64], x: &[i64]) -> Result<i128, Error>
     }
     w.iter().zip(x).try_fold(0, |sum, (&wi, &xi)| {
         let positive = i128::from(xi.max(0));
-        numeric::add(sum, numeric::mul(i128::from(wi), numeric::square(positive)?)?)
+        numeric::add(
+            sum,
+            numeric::mul(i128::from(wi), numeric::square(positive)?)?,
+        )
     })
 }

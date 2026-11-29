@@ -68,7 +68,10 @@ pub fn check_schur_complement(
                 let right = x.get(k, j).ok_or(Error::DimensionMismatch)?;
                 sum = sum.checked_add(left.checked_mul(right)?)?;
             }
-            let value = d.get(i, j).ok_or(Error::DimensionMismatch)?.checked_sub(sum)?;
+            let value = d
+                .get(i, j)
+                .ok_or(Error::DimensionMismatch)?
+                .checked_sub(sum)?;
             equal &= value == s.get(i, j).ok_or(Error::DimensionMismatch)?;
         }
     }

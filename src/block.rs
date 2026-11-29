@@ -11,10 +11,7 @@ pub fn assemble(
     d: RationalMatrix<'_>,
     out: &mut [Rational],
 ) -> Result<(), Error> {
-    if a.rows() != b.rows()
-        || c.rows() != d.rows()
-        || a.cols() != c.cols()
-        || b.cols() != d.cols()
+    if a.rows() != b.rows() || c.rows() != d.rows() || a.cols() != c.cols() || b.cols() != d.cols()
     {
         return Err(Error::DimensionMismatch);
     }

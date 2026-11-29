@@ -1,0 +1,9 @@
+# Mathematical provenance
+
+The original research repository is [Zeta23](https://github.com/HMarcusWH/zeta-23-lean), pinned for this extraction at [d649f57310bb05a306d3d488ba019e4ab45b0b20](https://github.com/HMarcusWH/zeta-23-lean/tree/d649f57310bb05a306d3d488ba019e4ab45b0b20).
+
+The [reuse catalogue](https://github.com/HMarcusWH/zeta-23-lean/blob/d649f57310bb05a306d3d488ba019e4ab45b0b20/docs/REUSABLE_COMPONENTS.md) distinguishes portable finite algebra from source-dependent and noncomputable constructions. The machine-readable [theorem map](../verification/theorem_map.json) identifies the exact reference files and blobs. It is a source correspondence record, not a proof of Rust correctness.
+
+The Rust implementation is a fresh finite-integer implementation of the stated mathematical operations. No upstream Lean source, arithmetic proof tree, binary, or research runtime is vendored. The worked examples and formulas are credited to their source. The original project license and attribution should be consulted before copying any additional code.
+
+The existing repository's Apache-2.0 license is retained. No dual-licensing decision or third-party endorsement is implied.

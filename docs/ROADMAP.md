@@ -1,0 +1,11 @@
+# Roadmap and release gates
+
+0.1: establish the bounded exact finite-algebra core, review source provenance, run current-head tests and compile on named targets. Do not publish until the qualification record is complete.
+
+0.2: consider a bounded rational or rigorously enclosed numerical representation for ordinary scientific mathematics. Require independent soundness arguments and counterexamples before exposing stronger certificates.
+
+0.3+: review additional generic algebraic results individually. A source-specific or noncomputable theorem is not an executable algorithm. Use explicit assumptions, independently stated target contracts, small exact fixtures and numerical bounds where needed.
+
+1.0: only after API review, licensing review, dependency and allocation checks, error-path tests, independent reproduction, documented supported targets, and reproducible mathematical benchmarks.
+
+No military-specific integration, operational signal-processing demonstrations, or institutional deployment requirements are part of this bootstrap.

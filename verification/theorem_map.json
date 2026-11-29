@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "source_repository": "https://github.com/HMarcusWH/zeta-23-lean",
+  "source_commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+  "status": "source-statement correspondence only; Rust implementation not formally verified",
+  "entries": [
+    {
+      "rust": "gram::weighted_gram",
+      "lean": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram",
+      "file": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob": "83dd162d601c02f73a245543f9f8a98c6c0d1d32",
+      "scope": "finite integer specialization of energy and cross definitions; no sign claim for signed weights"
+    },
+    {
+      "rust": "energy::weighted_positive_square_sum",
+      "lean": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteSelectorEnergy.signed_weight_energy_comparison",
+      "file": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteSelectorEnergy.lean",
+      "blob": "438b9f71480b92645c66ad49f113d33b738366ae",
+      "scope": "evaluation of one finite sum at polarity +1; not the complete comparison theorem"
+    },
+    {
+      "rust": "certificate::verify_positive_factor",
+      "lean": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.posDef_of_shifted_factor",
+      "file": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
+      "blob": "85ff4116044517fa16079b2eb07c25f130f3fbc5",
+      "scope": "exact bounded-integer inputs, symmetric nonempty matrices; strict residual inequality"
+    },
+    {
+      "rust": "certificate::verify_nonpositive_witness",
+      "lean": "Zeta23.OPICARound4.ArithmeticFrontier.FiniteCertificateSoundness.quad",
+      "file": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
+      "blob": "85ff4116044517fa16079b2eb07c25f130f3fbc5",
+      "scope": "elementary negation of strict positivity, including zero energy at a nonzero witness"
+    }
+  ]
+}

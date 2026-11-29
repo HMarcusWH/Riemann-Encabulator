@@ -272,7 +272,7 @@ These results apply to their exact historical revisions. They do not automatical
 
 ## The Rust Unit
 
-**Status: v0.3.0 candidate, pre-release development.**
+**Status: v0.4.0 candidate, pre-release development.**
 
 The present repository implements selected reusable finite-mathematical components of the original research. It does not yet implement the complete mathematical apparatus described in the technical demonstration.
 
@@ -282,16 +282,18 @@ The present repository implements selected reusable finite-mathematical componen
 | Borrowed finite matrices | Implemented |
 | Weighted Gram algebra | Implemented |
 | Finite positive-part energy | Implemented |
-| Exact-data positivity verification | Implemented (integer inputs only) |
+| Exact-data positivity verification | Integer checker implemented; rational checker implemented in the v0.4 candidate — qualification required |
 | Reduced rational arithmetic | Implemented — [PR #2](https://github.com/HMarcusWH/Riemann-Encabulator/pull/2) |
 | Closed rational intervals | Implemented — [PR #2](https://github.com/HMarcusWH/Riemann-Encabulator/pull/2) |
-| Extended finite algebra | Implemented in the v0.3 candidate — qualification required |
+| Extended finite algebra | Implemented — [PR #5](https://github.com/HMarcusWH/Riemann-Encabulator/pull/5) |
 | Constrained polynomial approximation | Planned |
 | Block-matrix mathematics | Planned |
 | Finite stopping-tree algebra | Planned |
 | REKG-Lite traceability | Implemented — [foundation PR #4](https://github.com/HMarcusWH/Riemann-Encabulator/pull/4) |
 
-The v0.3 candidate adds rational dot products, borrowed matrix/transpose views, caller-buffer matrix multiplication and quadratic forms, exact weighted Gram entries and ordered minors, and signed finite energy expansions. Arithmetic success gives the exact represented result; intermediate overflow may prevent a result. Matrix product output must be discarded on arithmetic failure. Nonnegative Gram determinants require explicitly nonnegative weights.
+The v0.3 increment added rational dot products, borrowed matrix/transpose views, caller-buffer matrix multiplication and quadratic forms, exact weighted Gram entries and ordered minors, and signed finite energy expansions. Arithmetic success gives the exact represented result; intermediate overflow may prevent a result. Matrix product output must be discarded on arithmetic failure. Nonnegative Gram determinants require explicitly nonnegative weights.
+
+The v0.4 candidate adds exact rational shifted-factor verification and nonpositive-witness verification for strict positive definiteness of represented nonempty symmetric matrices. The existing integer checker is unchanged. A failed factor proposal or positive witness value is inconclusive; invalid domains and unrepresentable intermediate values return errors. Neither a bare verdict nor a rational certificate establishes an interval, measured-matrix or general analytic guarantee.
 
 The core is designed around zero external crate dependencies, `no_std`, forbidden unsafe code, caller-controlled storage, checked arithmetic, and explicit mathematical domains. The Rust library is independent of Lean at runtime and does not require any particular conclusion about the Riemann Hypothesis.
 
@@ -305,7 +307,7 @@ cargo run --offline --locked --example matrix_certification
 python3 verification/reference.py
 ```
 
-The current example verifies a supplied exact integer factor for a symmetric positive-definite matrix. It does not compute the factor or establish a property of a measured or approximated matrix. The rational and interval types do not enlarge the integer matrix certificate's accepted input domain.
+The current example verifies a supplied exact integer factor for a symmetric positive-definite matrix. It does not compute the factor or establish a property of a measured or approximated matrix. The rational and interval types do not enlarge the integer matrix certificate's accepted input domain. The separate rational certificate API consumes exact rational matrix views, not interval enclosures.
 
 The implemented certificate checker is restricted to its specified input representation. It does not perform automatic factorization, arbitrary-precision arithmetic, floating-point certification, or general numerical verification of the Riemann Hypothesis.
 
@@ -325,6 +327,7 @@ Supporting documentation:
 - [REKG-Lite architecture](docs/ARCHITECTURE.md)
 - [Foundation qualification procedure](docs/FOUNDATION_QUALIFICATION.md)
 - [Extended algebra mathematical contracts](verification/soundness/extended_algebra.md)
+- [Exact rational certificate contracts](verification/soundness/rational_certificates.md)
 
 ## Verification and Attribution
 

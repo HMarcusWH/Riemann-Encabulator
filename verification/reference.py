@@ -69,3 +69,8 @@ run_foundation_reference(root)
 from algebra_reference import run as run_algebra_reference
 
 run_algebra_reference(root)
+
+# v0.4 extends the reference inventory without replacing earlier checks.
+from certificate_reference import run as run_certificate_reference
+
+run_certificate_reference(root)

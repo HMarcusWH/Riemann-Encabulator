@@ -473,6 +473,50 @@
       "test_path": "tests/extended_algebra.rs",
       "test_name": "rational_energy_controls",
       "fixture_paths": []
+    },
+    {
+      "id": "ev:CERT-RAT-PD-001-BOUNDARY",
+      "contract_id": "ctr:CERT-RAT-PD-001",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Strict equality, nonpositive shifts, unsuitable proposal, nonsymmetric or empty matrix, incompatible shape including huge empty logical shapes.",
+      "expected": "Inconclusive on failed strict inequality or unsuitable factor; invalid inputs return their specific error, never Certified.",
+      "test_path": "tests/rational_certificates.rs",
+      "test_name": "rational_factor_boundary_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:CERT-RAT-PD-001-OVERFLOW",
+      "contract_id": "ctr:CERT-RAT-PD-001",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Unrepresentable Gram product/sum, first or second residual subtraction, residual square, full Frobenius accumulation and shift square, including zero residual and unrepresentable denominator.",
+      "expected": "Overflow, never a successful verdict.",
+      "test_path": "tests/rational_certificates.rs",
+      "test_name": "rational_factor_overflow_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:CERT-RAT-WITNESS-BOUNDARY",
+      "contract_id": "ctr:CERT-RAT-WITNESS",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Nonzero kernel vector, zero vector, mismatched length, positive background with a negative direction and another positive direction, nonsymmetric, rectangular and empty matrices.",
+      "expected": "Zero or negative energy refutes strict positivity; positive energy inconclusive; invalid domains and dimensions rejected.",
+      "test_path": "tests/rational_certificates.rs",
+      "test_name": "rational_witness_boundary_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:CERT-RAT-WITNESS-OVERFLOW",
+      "contract_id": "ctr:CERT-RAT-WITNESS",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Overflow in quadratic evaluation, representable minimum numerator, and mathematically zero quadratic value with unrepresentable intermediate products.",
+      "expected": "Overflow on unrepresentable computation; exact representable minimum-numerator nonpositive witness refutes strict positivity.",
+      "test_path": "tests/rational_certificates.rs",
+      "test_name": "rational_witness_overflow_controls",
+      "fixture_paths": []
     }
   ]
 }

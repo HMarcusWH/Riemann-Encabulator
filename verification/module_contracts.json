@@ -15,7 +15,9 @@
         "mod:RATIONAL",
         "mod:INTERVAL",
         "mod:POLYNOMIAL",
-        "mod:BASIS"
+        "mod:BASIS",
+        "mod:BLOCK",
+        "mod:SCHUR"
       ],
       "description": "Public module facade, no_std, forbids unsafe; Error re-export."
     },
@@ -126,23 +128,24 @@
     {
       "id": "mod:BLOCK",
       "path": "src/block.rs",
-      "state": "planned",
+      "state": "implemented",
       "depends_on": [
         "mod:MATRIX",
-        "mod:RATIONAL"
+        "mod:RATIONAL",
+        "mod:ERROR"
       ],
-      "description": "Proposed ordinary finite block algebra."
+      "description": "Exact ordinary rectangular block copies and extraction."
     },
     {
       "id": "mod:SCHUR",
       "path": "src/schur.rs",
-      "state": "planned",
+      "state": "implemented",
       "depends_on": [
-        "mod:BLOCK",
         "mod:MATRIX",
-        "mod:RATIONAL"
+        "mod:RATIONAL",
+        "mod:ERROR"
       ],
-      "description": "Proposed exact checks on supplied small real block matrices."
+      "description": "Exact supplied finite matrix equality checks."
     },
     {
       "id": "mod:TREE",
@@ -1658,36 +1661,294 @@
       "module_id": "mod:BLOCK",
       "rust_symbol": "riemann_encabulator::block::assemble",
       "aliases": [],
-      "state": "planned",
-      "release_scope": false,
-      "spec_path": "docs/BUILD_PLAN.md",
-      "spec_locator": "§5 PR 7 — Abstract block-matrix mathematics",
-      "domain": "Future independently reviewed finite mathematical domain.",
-      "claim": "Ordinary finite real block assembly; no source-specific defect.",
-      "representation": "To be specified in the future feature increment.",
-      "errors": "No implemented API.",
-      "resources": "Future explicit resource specification.",
-      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
-      "required_gates": [],
-      "reference_cases": []
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/block_schur.md",
+      "spec_locator": "PLANNED-BLOCK",
+      "domain": "Compatible logical four rectangular blocks; checked combined shape and exact output length.",
+      "claim": "Exact row-major block assembly, including empty outputs.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch or Overflow. All shape checks precede writes.",
+      "resources": "O(1+output size) operations; O(1) auxiliary storage.",
+      "mutation": "Caller-owned output unchanged on validation error; exact copies on success.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-PLANNED-BLOCK-01",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-01",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "1/1,2/1,1/2,4/1"
+        },
+        {
+          "id": "REF-PLANNED-BLOCK-02",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-02",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "1/1,3/1,4/1,2/1,5/1,6/1,7/1,8/1,9/1"
+        },
+        {
+          "id": "REF-PLANNED-BLOCK-03",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-03",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "1/1,3/1,2/1,4/1,5/1,6/1"
+        },
+        {
+          "id": "REF-PLANNED-BLOCK-04",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-04",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-PLANNED-BLOCK-05",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-05",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "1/1,2/1"
+        },
+        {
+          "id": "REF-PLANNED-BLOCK-06",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-06",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-PLANNED-BLOCK-07",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-07",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-PLANNED-BLOCK-08",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-08",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "DimensionMismatch"
+        },
+        {
+          "id": "REF-PLANNED-BLOCK-09",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-09",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "DimensionMismatch"
+        },
+        {
+          "id": "REF-PLANNED-BLOCK-10",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-BLOCK-10",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "DimensionMismatch"
+        }
+      ]
     },
     {
       "id": "ctr:PLANNED-SCHUR",
       "module_id": "mod:SCHUR",
       "rust_symbol": "riemann_encabulator::schur::check_response",
       "aliases": [],
-      "state": "planned",
-      "release_scope": false,
-      "spec_path": "docs/BUILD_PLAN.md",
-      "spec_locator": "§5 PR 7 — Abstract block-matrix mathematics",
-      "domain": "Future independently reviewed finite mathematical domain.",
-      "claim": "Ordinary exact checks on supplied small abstract matrices; no numerical solver.",
-      "representation": "To be specified in the future feature increment.",
-      "errors": "No implemented API.",
-      "resources": "Future explicit resource specification.",
-      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
-      "required_gates": [],
-      "reference_cases": []
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/block_schur.md",
+      "spec_locator": "PLANNED-SCHUR",
+      "domain": "Compatible exact rational A m-by-n, X n-by-p, B m-by-p; arbitrary rank and rectangular shapes.",
+      "claim": "True iff successful full evaluation gives AX=B; false rejects only the supplied candidate.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch or Overflow; no early false masking later arithmetic failure.",
+      "resources": "O(1+m*p*(n+1)) checked operations; O(1) storage; empty result constant.",
+      "mutation": "Immutable inputs; no output mutation.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-PLANNED-SCHUR-01",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-01",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-PLANNED-SCHUR-02",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-02",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-PLANNED-SCHUR-03",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-03",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-PLANNED-SCHUR-04",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-04",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-PLANNED-SCHUR-05",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-05",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-PLANNED-SCHUR-06",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-06",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-PLANNED-SCHUR-07",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-07",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-PLANNED-SCHUR-08",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-08",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-PLANNED-SCHUR-09",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-09",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-PLANNED-SCHUR-10",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-PLANNED-SCHUR-10",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "DimensionMismatch"
+        }
+      ]
     },
     {
       "id": "ctr:PLANNED-TREE",
@@ -3933,6 +4194,300 @@
           "rust_test_path": "tests/polynomial.rs",
           "rust_test_name": "shared_polynomial_cases",
           "expected": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "ctr:BLOCK-EXTRACT",
+      "module_id": "mod:BLOCK",
+      "rust_symbol": "riemann_encabulator::block::extract_into",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/block_schur.md",
+      "spec_locator": "BLOCK-EXTRACT",
+      "domain": "Logical rectangle within matrix bounds, checked endpoint additions and exact output size.",
+      "claim": "Exact row-major copy of requested logical rectangle.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch or Overflow. All validation precedes writes.",
+      "resources": "O(1+output size) operations; O(1) auxiliary storage.",
+      "mutation": "Caller-owned output unchanged on validation error; exact copies on success.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-BLOCK-EXTRACT-01",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-01",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "1/1,2/1,4/1,5/1"
+        },
+        {
+          "id": "REF-BLOCK-EXTRACT-02",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-02",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "5/1,6/1,8/1,9/1"
+        },
+        {
+          "id": "REF-BLOCK-EXTRACT-03",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-03",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "3/1,6/1,9/1"
+        },
+        {
+          "id": "REF-BLOCK-EXTRACT-04",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-04",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "2/1,5/1,3/1,-6/7"
+        },
+        {
+          "id": "REF-BLOCK-EXTRACT-05",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-05",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-BLOCK-EXTRACT-06",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-06",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-BLOCK-EXTRACT-07",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-07",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "-"
+        },
+        {
+          "id": "REF-BLOCK-EXTRACT-08",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-08",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "DimensionMismatch"
+        },
+        {
+          "id": "REF-BLOCK-EXTRACT-09",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-09",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "DimensionMismatch"
+        },
+        {
+          "id": "REF-BLOCK-EXTRACT-10",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-BLOCK-EXTRACT-10",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "DimensionMismatch"
+        }
+      ]
+    },
+    {
+      "id": "ctr:SCHUR-CHECK",
+      "module_id": "mod:SCHUR",
+      "rust_symbol": "riemann_encabulator::schur::check_schur_complement",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/block_schur.md",
+      "spec_locator": "SCHUR-CHECK",
+      "domain": "Symmetric rational A n-by-n, D and S p-by-p; B and X n-by-p; exact compatible logical views.",
+      "claim": "True iff successful evaluation verifies AX=B and S=D-B^T X; no positivity or uniqueness claim.",
+      "representation": "Canonical Rational: i64 numerator and positive reduced i64 denominator; checked i128 normalization for each binary rational operation, with possible intermediate Overflow. Matrix dimensions and indexing use checked validated usize shape.",
+      "errors": "DimensionMismatch, InvalidDomain, Overflow; both equalities evaluated on valid domains.",
+      "resources": "O(1+n^2+p^2+n^2*p+n*p^2) checked operations; O(1) storage.",
+      "mutation": "Immutable inputs; no output mutation.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-SCHUR-CHECK-01",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-01",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-SCHUR-CHECK-02",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-02",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-SCHUR-CHECK-03",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-03",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-SCHUR-CHECK-04",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-04",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-SCHUR-CHECK-05",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-05",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-SCHUR-CHECK-06",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-06",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-SCHUR-CHECK-07",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-07",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-SCHUR-CHECK-08",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-08",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-SCHUR-CHECK-09",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-09",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "InvalidDomain"
+        },
+        {
+          "id": "REF-SCHUR-CHECK-10",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/block_schur.tsv"
+          ],
+          "reference_path": "verification/block_reference.py",
+          "reference_case": "REF-SCHUR-CHECK-10",
+          "rust_test_path": "tests/block_schur.rs",
+          "rust_test_name": "shared_block_schur_cases",
+          "expected": "true"
         }
       ]
     }

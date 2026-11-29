@@ -54,7 +54,7 @@ def source_policy():
     empty_dependencies(m)
     require("workspace" not in m and "patch" not in m and "replace" not in m, "unexpected Cargo workspace/override")
     pkg = m["package"]
-    require(pkg["name"] == "riemann-encabulator" and pkg["version"] == "0.5.0", "unexpected package identity")
+    require(pkg["name"] == "riemann-encabulator" and pkg["version"] == "0.6.0", "unexpected package identity")
     require(pkg["publish"] is False and pkg["license"] == "Apache-2.0", "publication/license policy changed")
     require(pkg.get("rust-version") == "1.85", "MSRV changed")
     require(pkg.get("build", False) is False and m.get("lib", {}).get("proc-macro", False) is False, "build script or proc macro")

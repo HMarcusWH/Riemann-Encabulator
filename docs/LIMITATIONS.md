@@ -17,3 +17,7 @@ The v0.4 candidate checks strict positive definiteness of the represented, nonem
 ## Ordinary polynomial boundary
 
 The v0.5 candidate operates on supplied exact finite ascending-degree rational coefficients, not unknown analytic functions. Distinct rational nodes imply existence and uniqueness of the abstract degree-bounded interpolant, but bounded intermediate arithmetic can still fail. The constraint checker verifies a supplied polynomial; it does not solve general constraints or minimize an objective. The induced coordinate metric is the squared Euclidean norm of the monomial coefficient image, not a continuous function norm, and dependent columns can have a nonzero null direction. No projection, analytic convergence, Fourier-carrier approximation, sampled-data error or orthogonality claim is admitted. See [polynomial contracts](../verification/soundness/polynomial.md).
+
+## Abstract block-matrix boundary
+
+The v0.6 candidate verifies supplied ordinary finite matrix identities, not the existence or uniqueness of an unsupplied solution. A successful equality does not establish invertibility, orthogonality, positive definiteness, or a canonical response. Failed input premises or unrepresentable intermediates are errors. There is no singular operator solver, inverse, application-specific operator, analytic theorem transfer, or continuous approximation guarantee. See [block-matrix contracts](../verification/soundness/block_schur.md).

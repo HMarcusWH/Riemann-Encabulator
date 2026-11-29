@@ -90,8 +90,8 @@ class GraphControls(unittest.TestCase):
 
     def test_actual_seed_migration_and_inventory(self):
         r = self.reg()
-        self.assertEqual(len([m for m in r.modules.values() if m["state"]=="implemented"]), 11)
-        self.assertEqual(len([c for c in r.contracts.values() if c["state"]=="implemented"]), 54)
+        self.assertEqual(len([m for m in r.modules.values() if m["state"]=="implemented"]), 13)
+        self.assertEqual(len([c for c in r.contracts.values() if c["state"]=="implemented"]), 58)
         for cid in ("ctr:GRAM-WEIGHTED", "ctr:ENERGY-POSITIVE", "ctr:CERT-INT-PD-001", "ctr:CERT-INT-WITNESS"):
             self.assertIn(cid, r.bindings)
         self.assertEqual(r.bindings["ctr:ENERGY-POSITIVE"]["relation"], "ADAPTED")
@@ -209,7 +209,13 @@ class GraphControls(unittest.TestCase):
         )
         self.assertEqual(
             sum(len(c["reference_cases"]) for c in r.contracts.values()
-                if c["state"] == "implemented"), 189,
+                if c["state"] == "implemented"
+                and c["spec_path"] in {
+                    "verification/soundness/core.md",
+                    "verification/soundness/extended_algebra.md",
+                    "verification/soundness/rational_certificates.md",
+                    "verification/soundness/polynomial.md",
+                }), 189,
         )
         self.assertIn(
             {"role": "context", "source_id": "src:MOMENT-METRIC"},
@@ -217,7 +223,46 @@ class GraphControls(unittest.TestCase):
         )
         self.assertEqual(
             {m["id"] for m in r.modules.values() if m["state"] == "planned"},
-            {"mod:BLOCK", "mod:SCHUR", "mod:TREE"},
+            {"mod:TREE"},
+        )
+
+    def test_block_schur_inventory_and_anchors(self):
+        r = self.reg()
+        ids = {
+            "ctr:PLANNED-BLOCK": "block::assemble",
+            "ctr:BLOCK-EXTRACT": "block::extract_into",
+            "ctr:PLANNED-SCHUR": "schur::check_response",
+            "ctr:SCHUR-CHECK": "schur::check_schur_complement",
+        }
+        self.assertEqual(
+            {c["id"] for c in r.contracts.values()
+             if c["spec_path"] == "verification/soundness/block_schur.md"},
+            set(ids),
+        )
+        for cid, symbol in ids.items():
+            contract = r.contracts[cid]
+            self.assertEqual(contract["state"], "implemented")
+            self.assertTrue(contract["release_scope"])
+            self.assertEqual(contract["rust_symbol"], "riemann_encabulator::" + symbol)
+            self.assertEqual(len(contract["reference_cases"]), 10)
+            self.assertEqual(len(r.controls_by["gate:NEGATIVE-CONTROLS", cid]), 1)
+            self.assertNotEqual(r.bindings[cid]["relation"], "DIRECT")
+            self.assertIn(cid, r.impact("src/rational.rs")["contracts"])
+        self.assertEqual(
+            r.bindings["ctr:BLOCK-EXTRACT"]["relation"], "SUPPORT",
+        )
+        for cid in ("ctr:PLANNED-SCHUR", "ctr:SCHUR-CHECK"):
+            self.assertIn(
+                {"role": "context", "source_id": "src:KERNEL-SAFE"},
+                r.bindings[cid]["anchors"],
+            )
+        self.assertEqual(
+            sum(len(c["reference_cases"]) for c in r.contracts.values()
+                if c["state"] == "implemented"), 229,
+        )
+        self.assertEqual(
+            {m["id"] for m in r.modules.values() if m["state"] == "planned"},
+            {"mod:TREE"},
         )
 
     def test_duplicate_json_key_nonfinite_surrogate_bom(self):

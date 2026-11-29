@@ -768,9 +768,9 @@
           "role": "context"
         }
       ],
-      "rationale": "Ordinary finite real block assembly; no source-specific defect.",
+      "rationale": "Ordinary exact finite matrix operation with independent local proof; source-specific analytic or canonical-solution claims excluded.",
       "bridge_obligations": [
-        "Review the representation, exact specialization and domain before admission."
+        "Review the local real/rational specialization and checked representation; no source-specific theorem transfer."
       ]
     },
     {
@@ -786,9 +786,9 @@
           "role": "context"
         }
       ],
-      "rationale": "Ordinary exact checks on supplied small abstract matrices; no numerical solver.",
+      "rationale": "Ordinary exact finite matrix operation with independent local proof; source-specific analytic or canonical-solution claims excluded.",
       "bridge_obligations": [
-        "Review the representation, exact specialization and domain before admission."
+        "Review the local real/rational specialization and checked representation; no source-specific theorem transfer."
       ]
     },
     {
@@ -1181,6 +1181,40 @@
       "rationale": "Ordinary local finite polynomial mathematics; original source objects are context, not a transferred theorem.",
       "bridge_obligations": [
         "Review the local mathematical argument, representation, domain and resources before admission."
+      ]
+    },
+    {
+      "contract_id": "ctr:BLOCK-EXTRACT",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:CODIM-COMPLETION",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary local storage and indexing specification; source is context only.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:SCHUR-CHECK",
+      "relation": "ADAPTED",
+      "anchors": [
+        {
+          "source_id": "src:KERNEL-SAFE",
+          "role": "context"
+        },
+        {
+          "source_id": "src:PAPER-XXII",
+          "role": "context"
+        },
+        {
+          "source_id": "src:MOMENT-METRIC",
+          "role": "context"
+        }
+      ],
+      "rationale": "Ordinary exact finite matrix operation with independent local proof; source-specific analytic or canonical-solution claims excluded.",
+      "bridge_obligations": [
+        "Review the local real/rational specialization and checked representation; no source-specific theorem transfer."
       ]
     }
   ]

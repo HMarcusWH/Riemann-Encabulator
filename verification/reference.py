@@ -79,3 +79,8 @@ run_certificate_reference(root)
 from polynomial_reference import run as run_polynomial_reference
 
 run_polynomial_reference(root)
+
+# v0.6 retains all earlier exact cases and adds ordinary block identities.
+from block_reference import run as run_block_reference
+
+run_block_reference(root)

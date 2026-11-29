@@ -7,6 +7,7 @@
 //! verified Rust implementation.
 
 pub mod basis;
+pub mod block;
 pub mod certificate;
 pub mod energy;
 pub mod gram;
@@ -15,6 +16,7 @@ pub mod matrix;
 pub mod numeric;
 pub mod polynomial;
 pub mod rational;
+pub mod schur;
 
 mod error;
 pub use error::Error;

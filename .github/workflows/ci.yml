@@ -70,11 +70,14 @@ jobs:
       - name: Clippy
         run: cargo clippy --offline --locked --all-targets -- -D warnings
       - name: Local links
+        if: ${{ !cancelled() }}
         run: python3 -B verification/check_policy.py links
       - name: Package staging
+        if: ${{ !cancelled() }}
         run: python3 -B verification/check_policy.py package
       - name: Format
         id: format
+        if: ${{ !cancelled() }}
         run: cargo fmt --all -- --check
       - name: Produce proposed formatting patch after a failed check
         if: ${{ failure() && steps.format.outcome == 'failure' }}

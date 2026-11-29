@@ -129,9 +129,16 @@ fn check_case(op: &str, v: &[i128]) -> String {
             let b = q(data[2], data[3]);
             match op {
                 "rational_order" => {
-                    assert_eq!(a.partial_cmp(&b), Some(a.cmp(&b)));
-                    assert_eq!(a == b, a.cmp(&b).is_eq());
-                    if a < b { "less".to_owned() } else if a > b { "greater".to_owned() } else { "equal".to_owned() }
+                    let order = a.cmp(&b);
+                    assert_eq!(a.partial_cmp(&b), Some(order));
+                    assert_eq!(a == b, order.is_eq());
+                    assert_eq!(a < b, order.is_lt());
+                    assert_eq!(a > b, order.is_gt());
+                    match order {
+                        core::cmp::Ordering::Less => "less".to_owned(),
+                        core::cmp::Ordering::Greater => "greater".to_owned(),
+                        core::cmp::Ordering::Equal => "equal".to_owned(),
+                    }
                 }
                 "rational_add" => a.checked_add(b).unwrap().to_string(),
                 "rational_sub" => a.checked_sub(b).unwrap().to_string(),

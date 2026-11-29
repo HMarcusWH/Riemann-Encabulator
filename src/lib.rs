@@ -1,6 +1,6 @@
 #![no_std]
 #![forbid(unsafe_code)]
-//! Checked finite mathematical operations over bounded exact integer data.
+//! Checked finite mathematical operations over bounded exact integer and rational data.
 //!
 //! All public operations return errors on invalid inputs or intermediate
 //! overflow. This is not a floating-point interval library or a formally
@@ -9,8 +9,10 @@
 pub mod certificate;
 pub mod energy;
 pub mod gram;
+pub mod interval;
 pub mod matrix;
 pub mod numeric;
+pub mod rational;
 
 mod error;
 pub use error::Error;

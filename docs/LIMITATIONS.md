@@ -1,8 +1,8 @@
 # Limitations
 
-- Bootstrap only; no stable public API or released crate.
-- Bounded exact integer arithmetic, not arbitrary real or complex arithmetic.
-- No floating-point, interval, discretization, continuous-integral or sampled-data guarantees.
+- Pre-release only; no stable public API or released crate.
+- Bounded exact integer and rational arithmetic, not arbitrary-precision, arbitrary real or complex arithmetic.
+- Exact rational intervals only; no floating-point rounding, interval matrix certificate, discretization, continuous-integral or sampled-data guarantees.
 - No automated factor generation, general eigensolver, analytic-germ evaluation or singular operator solver.
 - No generalization of source-specific number-theory theorems is asserted.
 - A theorem about exact mathematical objects does not automatically verify a Rust implementation.

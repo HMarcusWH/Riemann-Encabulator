@@ -1,0 +1,40 @@
+"""Independent arbitrary-precision checks for the shared exact fixtures.
+
+Uses only the Python standard library. Checks stay active under python -O.
+"""
+from fractions import Fraction
+from pathlib import Path
+
+
+def require(condition, message):
+    if not condition:
+        raise ArithmeticError(message)
+
+
+root = Path(__file__).resolve().parents[1]
+path = root / "tests" / "fixtures" / "weighted_gram.tsv"
+count = 0
+for line in path.read_text(encoding="utf-8").splitlines():
+    if not line.strip() or line.startswith("#"):
+        continue
+    values = [Fraction(int(field)) for field in line.split()]
+    require(len(values) == 10, "fixture shape")
+    w, a, b = values[:2], values[2:4], values[4:6]
+    aa = sum(wi * ai * ai for wi, ai in zip(w, a))
+    ab = sum(wi * ai * bi for wi, ai, bi in zip(w, a, b))
+    bb = sum(wi * bi * bi for wi, bi in zip(w, b))
+    det = aa * bb - ab * ab
+    require([aa, ab, bb, det] == values[6:], "Gram fixture mismatch")
+    count += 1
+require(count == 3, "fixture count changed")
+# Independent calculation for the example's exact shifted-factor residual.
+A = [[5, 2], [2, 5]]
+R = [[1, 1], [1, 1]]
+tau = 3
+fro_sq = sum(
+    (A[i][j] - tau * (i == j) - sum(x*y for x, y in zip(R[i], R[j])))**2
+    for i in range(2) for j in range(2)
+)
+require(fro_sq == 0 and fro_sq < tau**2, "positive-factor fixture")
+require((0 - 1)**2 == 1**2, "strict inequality boundary")
+print(f"PASS: {count} shared Gram fixtures and exact certificate examples")

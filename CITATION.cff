@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the exact repository revision."
+title: "Riemann Encabulator"
+type: software
+authors:
+  - name: "Riemann Encabulator contributors"
+version: 0.1.0
+repository-code: "https://github.com/HMarcusWH/Riemann-Encabulator"
+license: Apache-2.0

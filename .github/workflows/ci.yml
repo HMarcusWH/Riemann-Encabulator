@@ -1,0 +1,36 @@
+name: Bootstrap checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+      - run: cargo test --offline --locked --all-targets
+      - run: cargo test --offline --locked --release
+      - run: cargo doc --offline --locked --no-deps
+      - run: cargo check --offline --locked --lib
+  reference-and-portability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+      - run: rustup target add --toolchain 1.85.1 thumbv7em-none-eabi
+      - run: cargo check --offline --locked --lib --target thumbv7em-none-eabi
+      - run: python3 verification/reference.py
+      - run: python3 -O verification/reference.py
+      - run: cargo tree --offline --locked
+      - run: cargo clippy --offline --locked --all-targets -- -D warnings

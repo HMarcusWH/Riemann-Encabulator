@@ -124,9 +124,7 @@ fn main() -> Result<(), Error> {
             setup_ns: start.elapsed().as_nanos(),
             caller_bytes: 0,
         },
-        || {
-            black_box(a).checked_add(black_box(b)).map(Value::Scalar)
-        },
+        || black_box(a).checked_add(black_box(b)).map(Value::Scalar),
     );
     let start = Instant::now();
     let zero = Rational::ZERO;
@@ -138,9 +136,7 @@ fn main() -> Result<(), Error> {
             setup_ns: start.elapsed().as_nanos(),
             caller_bytes: 0,
         },
-        || {
-            black_box(a).checked_div(black_box(zero)).map(Value::Scalar)
-        },
+        || black_box(a).checked_div(black_box(zero)).map(Value::Scalar),
     );
 
     let start = Instant::now();
@@ -172,9 +168,7 @@ fn main() -> Result<(), Error> {
             setup_ns: start.elapsed().as_nanos(),
             caller_bytes: 0,
         },
-        || {
-            black_box(a).quadratic(black_box(&x)).map(Value::Scalar)
-        },
+        || black_box(a).quadratic(black_box(&x)).map(Value::Scalar),
     );
 
     let start = Instant::now();
@@ -188,9 +182,7 @@ fn main() -> Result<(), Error> {
             setup_ns: start.elapsed().as_nanos(),
             caller_bytes: 0,
         },
-        || {
-            polynomial::evaluate(black_box(&coefficients), black_box(point)).map(Value::Scalar)
-        },
+        || polynomial::evaluate(black_box(&coefficients), black_box(point)).map(Value::Scalar),
     );
     let start = Instant::now();
     let nodes = [-1, 0, 2].map(q);
@@ -256,7 +248,13 @@ fn main() -> Result<(), Error> {
             caller_bytes: size_of_val(&output),
         },
         || {
-            block::assemble(black_box(a1), black_box(b1), black_box(c1), black_box(d1), &mut output)?;
+            block::assemble(
+                black_box(a1),
+                black_box(b1),
+                black_box(c1),
+                black_box(d1),
+                &mut output,
+            )?;
             Ok(Value::Quad(output))
         },
     );
@@ -296,9 +294,7 @@ fn main() -> Result<(), Error> {
             setup_ns: start.elapsed().as_nanos(),
             caller_bytes: size_of_val(&depths) + size_of_val(&values),
         },
-        || {
-            tree::value(black_box(&tree_nodes), 0, &mut depths, &mut values).map(Value::Scalar)
-        },
+        || tree::value(black_box(&tree_nodes), 0, &mut depths, &mut values).map(Value::Scalar),
     );
     Ok(())
 }

@@ -6,8 +6,10 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import zipfile
 
 import reconcile_evidence as e
+import review_bundle as bundle
 
 
 class EvidenceControls(unittest.TestCase):
@@ -33,9 +35,11 @@ class EvidenceControls(unittest.TestCase):
     def record(self, lane):
         raw = "REFERENCE_CASE REF-A: PASS\n" if lane in e.PY_LANES else self.rust
         target, argv = e.commands_for(lane, self.plan)[0]
+        host = {"linux": "x86_64-unknown-linux-gnu", "windows": "x86_64-pc-windows-msvc",
+                "macos": "aarch64-apple-darwin", "reference": ""}[lane.split("-")[0]]
         return {"schema_version": 1, "source": self.source, "graph_sha256": self.identity[1],
                 "run_id": 10, "run_attempt": 2, "lane": lane, "job_name": e.lane_job(lane),
-                "toolchain": "Python 3.12.0" if lane in e.PY_LANES else "rustc 1.85.1 (fixture)",
+                "toolchain": "Python 3.12.0" if lane in e.PY_LANES else f"rustc 1.85.1 (fixture)\nhost: {host}\nrelease: 1.85.1\n",
                 "commands": [{"target": target, "argv": argv, "exit_code": 0, "stdout": raw, "stderr": "",
                               "stdout_sha256": e.sha256(raw.encode()), "stderr_sha256": e.sha256(b"")}]}
 
@@ -62,6 +66,19 @@ class EvidenceControls(unittest.TestCase):
             records = copy.deepcopy(self.records)
             mutate(records)
             with self.assertRaises(ValueError):
+                self.evaluate(records)
+
+    def test_wrong_or_ambiguous_toolchain(self):
+        for lane, value in (
+            ("linux-debug", "rustc 1.85.1 (fixture)\nhost: aarch64-apple-darwin\nrelease: 1.85.1\n"),
+            ("windows-debug", "rustc 1.85.1 (fixture)\nrelease: 1.85.1\n"),
+            ("macos-debug", self.records["macos-debug"]["toolchain"] + "host: x86_64-apple-darwin\n"),
+            ("linux-debug", self.records["linux-debug"]["toolchain"].replace("release: 1.85.1", "release: 1.85.0")),
+            ("reference-normal", "Python 3.11.9"),
+        ):
+            records = copy.deepcopy(self.records)
+            records[lane]["toolchain"] = value
+            with self.subTest(lane=lane, value=value), self.assertRaises(ValueError):
                 self.evaluate(records)
 
     def test_command_failure_and_log_digest(self):
@@ -158,6 +175,54 @@ class FrozenCheckoutControls(unittest.TestCase):
             for path, blob in sorted(frozen.items()):
                 with self.subTest(path=path):
                     self.assertEqual(e.blob_sha((root / path).read_bytes()), blob)
+
+
+class ArchiveControls(unittest.TestCase):
+    def test_strict_json(self):
+        for data in (b'{"a": 1, "a": 2}', b'{"a": NaN}', b'{"a": Infinity}'):
+            with self.assertRaises(ValueError):
+                bundle.parse(data)
+
+    def test_archive_inventory_and_digest(self):
+        with tempfile.TemporaryDirectory(prefix="encabulator-archive-") as d:
+            directory = Path(d)
+            metadata = {"total_count": 7, "artifacts": []}
+            expected = bundle.expected_members(10, 2)
+            for aid, (name, members) in enumerate(sorted(expected.items()), 1):
+                p = directory / f"github-actions-artifact-{aid}.zip"
+                with zipfile.ZipFile(p, "w") as archive:
+                    for member in sorted(members):
+                        archive.writestr(member, b"fixture")
+                metadata["artifacts"].append({"id": aid, "name": name, "expired": False,
+                                              "workflow_run": {"id": 10, "head_sha": "a" * 40},
+                                              "digest": "sha256:" + bundle.sha256(p.read_bytes())})
+            members, digests, head = bundle.read_archives(metadata, directory, 10, 2)
+            self.assertEqual(set(members), set().union(*expected.values()))
+            self.assertEqual(len(digests), 7)
+            self.assertEqual(head, "a" * 40)
+            for mutate in (
+                lambda x: x["artifacts"].pop(),
+                lambda x: x["artifacts"][0].update(expired=True),
+                lambda x: x["artifacts"][0]["workflow_run"].update(id=11),
+                lambda x: x["artifacts"][0]["workflow_run"].update(head_sha="b" * 40),
+                lambda x: x["artifacts"][0].update(digest="sha256:" + "0" * 64),
+                lambda x: x["artifacts"][0].update(name=x["artifacts"][1]["name"]),
+                lambda x: x["artifacts"][0].update(id=x["artifacts"][1]["id"]),
+            ):
+                bad = copy.deepcopy(metadata)
+                mutate(bad)
+                with self.assertRaises(ValueError):
+                    bundle.read_archives(bad, directory, 10, 2)
+            with self.assertRaises(ValueError):
+                bundle.read_archives(metadata, directory, 10, 3)
+            # Even a matching archive digest cannot admit a path traversal
+            # or an unexpected member.
+            p = directory / "github-actions-artifact-1.zip"
+            with zipfile.ZipFile(p, "w") as archive:
+                archive.writestr("../outside", b"fixture")
+            metadata["artifacts"][0]["digest"] = "sha256:" + bundle.sha256(p.read_bytes())
+            with self.assertRaises(ValueError):
+                bundle.read_archives(metadata, directory, 10, 2)
 
 
 if __name__ == "__main__":

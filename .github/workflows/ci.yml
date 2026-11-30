@@ -99,6 +99,8 @@ jobs:
           python3 -B -O verification/reconcile_evidence.py scope
           python3 -B verification/test_evidence.py
           python3 -B -O verification/test_evidence.py
+          python3 -B verification/test_provider_diagnostics.py
+          python3 -B -O verification/test_provider_diagnostics.py
       - name: Record mapped normal reference execution
         id: replay-reference-normal
         run: python3 -B verification/reconcile_evidence.py capture --lane reference-normal

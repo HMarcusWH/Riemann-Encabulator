@@ -47,3 +47,10 @@ The final reporter checks the exact expected package inventory and recipe source
 
 The repository links and consumer-package links are separate checks. Frozen soundness documents, source registries and research history remain unchanged, and consumer links to omitted authorities use immutable repository URLs. Independent review must still confirm provenance and usability, including the [cold-start procedure](INDEPENDENT_REVIEW.md#cold-start-usability-review).
 
+## Interrupted runs and fresh qualification
+
+A cancelled, abandoned, skipped, timed-out, or otherwise unsuccessful job is not a successful mathematical execution. Provider status alone cannot establish whether the underlying cause was runner provisioning, user cancellation, an implementation defect, or another interruption. Inspect actual failed steps and runner logs; missing logs remain an explicit evidence limitation. An aggregate skipped matrix placeholder (for example, consumer) never substitutes for the three required host jobs.
+
+The early reference job exercises provider-inventory diagnostic controls in normal and optimized Python. The primary reporter records actual non-success observations and reports missing or collapsed primary jobs without inventing their records. The final reporter inspects both current-run job and archive inventories before downloading anything. Its blocked diagnostic identifies missing/unexpected names, collapsed matrices, non-success classifications, observed failed steps, and the missing replay member names. It produces no successful final qualification record on an incomplete run. Exact job, run, attempt, source, digest, member and coverage requirements are unchanged.
+
+If a run is interrupted, start a new full workflow run for the exact candidate (or push an explicitly reviewed repair). Do not rerun only failed jobs or reuse earlier-attempt artifacts; a new run ID and a complete single-attempt archive set are required. The original qualification workflow remains a mandatory three-host matrix with no waived macOS lane.

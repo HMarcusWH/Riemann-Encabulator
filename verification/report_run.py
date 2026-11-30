@@ -49,17 +49,25 @@ def main():
         # They may already be visible as queued/waiting jobs in the Actions API.
         for job in inventory["jobs"]:
             name = job["name"]
-            if name in {qualification.REPORT_JOB, qualification.FINAL_JOB, *qualification.DOWNSTREAM}:
+            if name in {qualification.REPORT_JOB, qualification.FINAL_JOB, *qualification.DOWNSTREAM, "consumer"}:
                 continue
-            if name not in qualification.PRIMARY:
+            if name not in qualification.PRIMARY and name != "test":
                 raise ValueError("unexpected job in primary report")
             if job["run_id"] != run_id or job["head_sha"] not in {env["GITHUB_SHA"], pr["head"]["sha"] if pr else env["GITHUB_SHA"]}:
                 raise ValueError("job source/run mismatch")
             if "run_attempt" in job and job["run_attempt"] != attempt:
                 raise ValueError("wrong run attempt")
             jobs.append({k: job.get(k) for k in ("id","name","status","conclusion","head_sha","html_url","run_id","run_attempt")})
-        if len(jobs) != len(qualification.PRIMARY) or {job["name"] for job in jobs} != qualification.PRIMARY:
-            raise ValueError("incomplete or duplicate primary job inventory")
+            observed = qualification.job_observation(job)
+            if observed["classification"] != "SUCCESS":
+                print("PRIMARY_JOB_BLOCKED:", json.dumps(observed, sort_keys=True))
+        diff = qualification.name_differences([job["name"] for job in jobs], qualification.PRIMARY)
+        if any(diff.values()):
+            problems.append("PRIMARY_JOB_INVENTORY_MISMATCH")
+            print("PRIMARY_JOB_INVENTORY_BLOCKED:", json.dumps({
+                **diff, "collapsed_matrices": {"test": qualification.COLLAPSED_MATRICES["test"]}
+                if "test" in diff["unexpected"] else {},
+            }, sort_keys=True))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         # Never print authentication headers or exception bodies containing credentials.
         problems.append("JOB_INVENTORY_UNAVAILABLE")
@@ -77,6 +85,10 @@ def main():
     if out.is_symlink():
         raise RuntimeError("unsafe report output")
     out.write_bytes(g.canonical(report))
+    for name, result in report["prerequisite_results"].items():
+        if result != "success":
+            print("PRIMARY_PREREQUISITE_BLOCKED:", name, result,
+                  "(provider status only; inspect actual job/runner logs)")
     print("EVIDENCE_REPORT:", report["prerequisite_results"], problems)
     return 1 if problems else 0
 

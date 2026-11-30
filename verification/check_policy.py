@@ -110,6 +110,7 @@ def package():
         "verification/qualification_support.py", "verification/fetch_review_bundle.py",
         "verification/check_compiler_api.py", "verification/compiler_api_contract.json",
         "verification/test_compiler_api.py", "verification/test_qualification_support.py",
+        "verification/test_provider_diagnostics.py",
         "verification/run_consumer.py", "verification/consumer/api_probe.rs",
         "verification/reproduce.py", "verification/final_qualification.py",
         "docs/COMPLETE_QUALIFICATION.md",

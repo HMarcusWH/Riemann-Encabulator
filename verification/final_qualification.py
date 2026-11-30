@@ -70,10 +70,9 @@ def verify_details(details, ctx, reg, plan, primary_rows):
 def main():
     co, reg, plan, ctx = q.context()
     expected_jobs = q.PRIMARY | {q.REPORT_JOB} | set(q.DOWNSTREAM)
-    jobs = q.provider_jobs(ctx, expected_jobs)
     primary = bundle.expected_members(ctx["run_id"], ctx["run_attempt"])
     downstream = q.artifact_names(ctx)
-    metadata = q.metadata(ctx, set(primary) | set(downstream))
+    jobs, metadata = q.final_inputs(ctx, expected_jobs, set(primary) | set(downstream))
     by_name = {r["name"]: r for r in metadata["artifacts"]}
     primary_rows = {name: {"artifact_id": by_name[name]["id"], "sha256": by_name[name]["digest"][7:]}
                     for name in primary}

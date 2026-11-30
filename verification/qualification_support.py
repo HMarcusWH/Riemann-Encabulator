@@ -3,6 +3,7 @@
 The caller supplies a trusted checked-out revision. CI metadata and local records
 are technical evidence, not independent review or release authorization.
 """
+from collections import Counter
 import hashlib
 import io
 import json
@@ -33,6 +34,48 @@ CHECK_JOBS = {"ARCHIVE-RECONCILIATION": ["Archive reconciliation"],
               "EXTERNAL-CONSUMER": sorted(CONSUMERS),
               "CLEAN-REPRODUCTION": ["Clean reproduction"]}
 LIMIT = 16 * 1024 * 1024
+COLLAPSED_MATRICES = {"test": sorted(replay.JOBS.values()), "consumer": sorted(CONSUMERS)}
+
+
+class QualificationBlocked(ValueError):
+    """A rejected inventory; diagnostic context never supplies missing evidence."""
+
+    def __init__(self, code, details):
+        self.code = code
+        self.details = details
+        super().__init__(code + ": " + json.dumps(details, sort_keys=True, ensure_ascii=True))
+
+    def diagnostic(self):
+        return {"code": self.code, "details": self.details}
+
+
+def job_observation(job):
+    """Describe provider status, without inferring the cause of an interruption."""
+    status = job.get("status")
+    conclusion = job.get("conclusion")
+    if status == "completed" and conclusion == "success":
+        classification = "SUCCESS"
+    elif conclusion in {"cancelled", "abandoned", "timed_out", "startup_failure", "stale"}:
+        classification = "EXECUTION_INTERRUPTED_CAUSE_UNDETERMINED"
+    elif conclusion == "skipped":
+        classification = "NOT_EXECUTED"
+    elif conclusion == "failure":
+        classification = "JOB_FAILED_CAUSE_UNDETERMINED"
+    elif status != "completed":
+        classification = "NOT_COMPLETED"
+    else:
+        classification = "NON_SUCCESS"
+    return {"job_id": job.get("id"), "name": job.get("name"), "status": status,
+            "conclusion": conclusion, "classification": classification,
+            "failed_steps": [step.get("name") for step in (job.get("steps") or [])
+                             if step.get("conclusion") == "failure"]}
+
+
+def name_differences(names, expected):
+    counts = Counter(names)
+    return {"missing": sorted(set(expected) - counts.keys()),
+            "unexpected": sorted(counts.keys() - set(expected)),
+            "duplicate_names": sorted(name for name, count in counts.items() if count > 1)}
 
 
 def require(ok, message):
@@ -143,19 +186,38 @@ def artifact_names(ctx):
     return {f"qualification-{kind}{suffix}": kind + ".json" for kind in DOWNSTREAM.values()}
 
 
-def metadata(ctx, expected):
-    run = ctx["run_id"]
-    result = bundle.parse(api_request(f"/actions/runs/{run}/artifacts?per_page=100"))
+def validate_metadata(ctx, expected, result):
+    run, attempt = ctx["run_id"], ctx["run_attempt"]
     rows = result["artifacts"]
-    require(result["total_count"] == len(rows) == len(expected), "incomplete or mixed-attempt artifact inventory")
-    require({r["name"] for r in rows} == set(expected), "unexpected artifact names")
+    require(isinstance(rows, list) and all(isinstance(row.get("name"), str) and row["name"] for row in rows),
+            "invalid artifact inventory")
+    names = [row["name"] for row in rows]
+    diff = name_differences(names, expected)
+    members = {**bundle.expected_members(run, attempt),
+               **{name: {member} for name, member in artifact_names(ctx).items()}}
+    if (type(result["total_count"]) is not int or result["total_count"] != len(rows)
+            or len(rows) != len(expected) or any(diff.values())):
+        raise QualificationBlocked("ARTIFACT_INVENTORY_BLOCKED", {
+            "run_id": run, "run_attempt": attempt, "provider_total": result["total_count"],
+            "observed_count": len(rows), "expected_count": len(expected), **diff,
+            "missing_members": {name: sorted(members.get(name, ())) for name in diff["missing"]},
+            "action": "Use a fresh complete workflow run; never combine attempts.",
+        })
     require(len({r["id"] for r in rows}) == len(rows), "duplicate artifact id")
     for row in rows:
         wr = row["workflow_run"]
         require(type(row["id"]) is int and row["id"] > 0 and row["expired"] is False
                 and wr["id"] == run and wr["head_sha"] == ctx["head_sha"]
-                and re.fullmatch(r"sha256:[0-9a-f]{64}", row["digest"]) is not None, "artifact identity mismatch")
+                and isinstance(row["digest"], str)
+                and re.fullmatch(r"sha256:[0-9a-f]{64}", row["digest"]) is not None,
+                "artifact identity mismatch: " + row["name"])
     return result
+
+
+def metadata(ctx, expected):
+    run = ctx["run_id"]
+    result = bundle.parse(api_request(f"/actions/runs/{run}/artifacts?per_page=100"))
+    return validate_metadata(ctx, expected, result)
 
 
 def download(row):
@@ -183,19 +245,61 @@ def validate_record(obj, ctx, kind):
     return obj["details"]
 
 
-def provider_jobs(ctx, expected):
-    raw = bundle.parse(api_request(f"/actions/runs/{ctx['run_id']}/attempts/{ctx['run_attempt']}/jobs?per_page=100"))
+def validate_provider_jobs(ctx, expected, raw):
     rows = raw["jobs"]
-    require(raw["total_count"] == len(rows), "incomplete jobs page")
-    require({j["name"] for j in rows} == set(expected) | {FINAL_JOB} and len(rows) == len(expected) + 1,
-            "unexpected final job inventory")
+    expected = set(expected)
+    names = expected | {FINAL_JOB}
+    require(isinstance(rows, list) and all(isinstance(j.get("name"), str) and j["name"] for j in rows),
+            "invalid job inventory")
+    diff = name_differences([j["name"] for j in rows], names)
+    # Check actual row identities before interpreting any status. A collapsed
+    # matrix is an observation, never a substitute for its constituent jobs.
+    require(all(type(j["id"]) is int and j["id"] > 0 for j in rows), "invalid job id")
     require(len({j["id"] for j in rows}) == len(rows), "duplicate job id")
-    result = {}
     for j in rows:
         require(j["run_id"] == ctx["run_id"] and j["run_attempt"] == ctx["run_attempt"]
-                and j["head_sha"] in {ctx["head_sha"], ctx["source"]["checked_commit"]}, "stale job")
-        if j["name"] == FINAL_JOB:
-            continue
-        require(j["status"] == "completed" and j["conclusion"] == "success", "failed prerequisite: " + j["name"])
-        result[j["name"]] = {k: j[k] for k in ("id", "status", "conclusion", "run_id", "run_attempt", "head_sha")}
-    return result
+                and j["head_sha"] in {ctx["head_sha"], ctx["source"]["checked_commit"]},
+                "stale job: " + j["name"])
+    blocked = [job_observation(j) for j in rows if j["name"] != FINAL_JOB
+               and (j["status"] != "completed" or j["conclusion"] != "success")]
+    collapsed = {name: [job for job in COLLAPSED_MATRICES[name] if job in names]
+                 for name in diff["unexpected"] if name in COLLAPSED_MATRICES}
+    if (type(raw["total_count"]) is not int or raw["total_count"] != len(rows)
+            or len(rows) != len(names) or any(diff.values()) or blocked):
+        raise QualificationBlocked("JOB_QUALIFICATION_BLOCKED", {
+            "run_id": ctx["run_id"], "run_attempt": ctx["run_attempt"],
+            "provider_total": raw["total_count"], "observed_count": len(rows),
+            "expected_count": len(names), **diff,
+            "collapsed_matrices": collapsed, "non_success_jobs": blocked,
+            "action": "Inspect failed steps or runner interruption; all actual prerequisite jobs must succeed in one fresh run.",
+        })
+    # The final reporter verifies identities but does not attest its own
+    # still-running job. Exact expected job names and success are mandatory.
+    return {j["name"]: {k: j[k] for k in ("id", "status", "conclusion", "run_id", "run_attempt", "head_sha")}
+            for j in rows if j["name"] != FINAL_JOB}
+
+
+def provider_jobs(ctx, expected):
+    raw = bundle.parse(api_request(f"/actions/runs/{ctx['run_id']}/attempts/{ctx['run_attempt']}/jobs?per_page=100"))
+    return validate_provider_jobs(ctx, expected, raw)
+
+
+def final_inputs(ctx, expected_jobs, expected_artifacts):
+    """Report both blocked inventories before attempting any artifact download."""
+    blocks = []
+    jobs = artifacts = None
+    try:
+        jobs = provider_jobs(ctx, expected_jobs)
+    except QualificationBlocked as exc:
+        blocks.append(exc.diagnostic())
+    try:
+        artifacts = metadata(ctx, expected_artifacts)
+    except QualificationBlocked as exc:
+        blocks.append(exc.diagnostic())
+    if blocks:
+        raise QualificationBlocked("FINAL_QUALIFICATION_BLOCKED", {
+            "run_id": ctx["run_id"], "run_attempt": ctx["run_attempt"],
+            "authentication": "NOT_AUTHENTICATED", "release_state": "BLOCKED",
+            "publication_authorized": False, "blockers": blocks,
+        })
+    return jobs, artifacts

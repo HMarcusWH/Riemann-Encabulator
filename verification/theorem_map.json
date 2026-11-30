@@ -250,6 +250,66 @@
       "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32",
       "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.determinant_nonneg",
       "locator": "Zeta23.OPICARound6.PrimeFactorPaths.FiniteWeightedGram.determinant_nonneg"
+    },
+    {
+      "id": "src:OBS-TREE-NODE",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations"
+    },
+    {
+      "id": "src:OBS-TREE-VALUE",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.value",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.value"
+    },
+    {
+      "id": "src:OBS-TREE-COVER",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.canCover",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.canCover"
+    },
+    {
+      "id": "src:OBS-TREE-HIGH",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.hasHighPath",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.hasHighPath"
+    },
+    {
+      "id": "src:STOPPING-HIGH",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.lt_value_iff_highPath",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.lt_value_iff_highPath"
+    },
+    {
+      "id": "src:STOPPING-NO-COVER",
+      "kind": "lean_declaration",
+      "repo": "HMarcusWH/zeta-23-lean",
+      "commit": "d649f57310bb05a306d3d488ba019e4ab45b0b20",
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2",
+      "declaration": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.no_cover_iff_highPath",
+      "locator": "Zeta23.OPICARound6.PrimeFactorPaths.StoppingAlgebra.Observations.no_cover_iff_highPath"
     }
   ],
   "bindings": [
@@ -793,8 +853,12 @@
     },
     {
       "contract_id": "ctr:PLANNED-TREE",
-      "relation": "ADAPTED",
+      "relation": "DIRECT",
       "anchors": [
+        {
+          "source_id": "src:OBS-TREE-VALUE",
+          "role": "primary"
+        },
         {
           "source_id": "src:STOPPING-COVER",
           "role": "context"
@@ -802,11 +866,15 @@
         {
           "source_id": "src:PAPER-XXIX",
           "role": "context"
+        },
+        {
+          "source_id": "src:EXACT-EXAMPLES",
+          "role": "context"
         }
       ],
-      "rationale": "Abstract finite binary observation-tree recursion with eligibility delay.",
+      "rationale": "Exact finite scalar restriction of the pinned inductive source, using the stated validation and depth/remaining-delay correspondence. Independent implementation review remains required.",
       "bridge_obligations": [
-        "Review the representation, exact specialization and domain before admission."
+        "Review finite topology, exact ordering and the depth induction before admission. No source-specific or infinite theorem transfer."
       ]
     },
     {
@@ -1215,6 +1283,82 @@
       "rationale": "Ordinary exact finite matrix operation with independent local proof; source-specific analytic or canonical-solution claims excluded.",
       "bridge_obligations": [
         "Review the local real/rational specialization and checked representation; no source-specific theorem transfer."
+      ]
+    },
+    {
+      "contract_id": "ctr:TREE-NODE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:OBS-TREE-NODE",
+          "role": "context"
+        }
+      ],
+      "rationale": "Locally specified flat storage and topology; original inductive type is context, not a proof of indexing code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:TREE-VALIDATE",
+      "relation": "SUPPORT",
+      "anchors": [
+        {
+          "source_id": "src:OBS-TREE-NODE",
+          "role": "context"
+        }
+      ],
+      "rationale": "Locally specified flat storage and topology; original inductive type is context, not a proof of indexing code.",
+      "bridge_obligations": []
+    },
+    {
+      "contract_id": "ctr:TREE-COVER",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:STOPPING-COVER",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:OBS-TREE-COVER",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:OBS-TREE-VALUE",
+          "role": "context"
+        },
+        {
+          "source_id": "src:EXACT-EXAMPLES",
+          "role": "context"
+        }
+      ],
+      "rationale": "Exact finite scalar restriction of the pinned inductive source, using the stated validation and depth/remaining-delay correspondence. Independent implementation review remains required.",
+      "bridge_obligations": [
+        "Review finite topology, exact ordering and the depth induction before admission. No source-specific or infinite theorem transfer."
+      ]
+    },
+    {
+      "contract_id": "ctr:TREE-HIGH-PATH",
+      "relation": "DIRECT",
+      "anchors": [
+        {
+          "source_id": "src:STOPPING-HIGH",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:OBS-TREE-HIGH",
+          "role": "primary"
+        },
+        {
+          "source_id": "src:STOPPING-NO-COVER",
+          "role": "context"
+        },
+        {
+          "source_id": "src:OBS-TREE-VALUE",
+          "role": "context"
+        }
+      ],
+      "rationale": "Exact finite scalar restriction of the pinned inductive source, using the stated validation and depth/remaining-delay correspondence. Independent implementation review remains required.",
+      "bridge_obligations": [
+        "Review finite topology, exact ordering and the depth induction before admission. No source-specific or infinite theorem transfer."
       ]
     }
   ]

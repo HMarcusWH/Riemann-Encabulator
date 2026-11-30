@@ -17,6 +17,7 @@ pub mod numeric;
 pub mod polynomial;
 pub mod rational;
 pub mod schur;
+pub mod tree;
 
 mod error;
 pub use error::Error;

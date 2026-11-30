@@ -90,13 +90,13 @@ class GraphControls(unittest.TestCase):
 
     def test_actual_seed_migration_and_inventory(self):
         r = self.reg()
-        self.assertEqual(len([m for m in r.modules.values() if m["state"]=="implemented"]), 13)
-        self.assertEqual(len([c for c in r.contracts.values() if c["state"]=="implemented"]), 58)
+        self.assertEqual(len([m for m in r.modules.values() if m["state"]=="implemented"]), 14)
+        self.assertEqual(len([c for c in r.contracts.values() if c["state"]=="implemented"]), 63)
         for cid in ("ctr:GRAM-WEIGHTED", "ctr:ENERGY-POSITIVE", "ctr:CERT-INT-PD-001", "ctr:CERT-INT-WITNESS"):
             self.assertIn(cid, r.bindings)
         self.assertEqual(r.bindings["ctr:ENERGY-POSITIVE"]["relation"], "ADAPTED")
         self.assertEqual(r.bindings["ctr:CERT-INT-WITNESS"]["relation"], "DIRECT")
-        self.assertEqual({m["state"] for m in r.modules.values()}, {"implemented","planned"})
+        self.assertEqual({m["state"] for m in r.modules.values()}, {"implemented"})
         self.assertEqual({n["kind"] for n in r.graph["nodes"]}, set(["source","module","contract","gate","evidence"]))
         self.assertFalse(any(e["type"]=="RECEIPT_FOR" for e in r.graph["edges"]))
         self.assertEqual(g.overlay(r,[],[])["release_state"],"BLOCKED")
@@ -173,7 +173,11 @@ class GraphControls(unittest.TestCase):
                 }), 134,
         )
         self.assertEqual(
-            len([node for node in r.graph["nodes"] if node["kind"] == "source"]), 25,
+            len([node for node in r.graph["nodes"] if node["kind"] == "source"
+                 and node["id"] not in {
+                     "src:OBS-TREE-NODE", "src:OBS-TREE-VALUE", "src:OBS-TREE-COVER",
+                     "src:OBS-TREE-HIGH", "src:STOPPING-HIGH", "src:STOPPING-NO-COVER",
+                 }]), 25,
         )
 
     def test_polynomial_inventory_and_anchors(self):
@@ -223,7 +227,7 @@ class GraphControls(unittest.TestCase):
         )
         self.assertEqual(
             {m["id"] for m in r.modules.values() if m["state"] == "planned"},
-            {"mod:TREE"},
+            set(),
         )
 
     def test_block_schur_inventory_and_anchors(self):
@@ -258,11 +262,62 @@ class GraphControls(unittest.TestCase):
             )
         self.assertEqual(
             sum(len(c["reference_cases"]) for c in r.contracts.values()
-                if c["state"] == "implemented"), 229,
+                if c["state"] == "implemented"
+                and c["spec_path"] in {
+                    "verification/soundness/core.md",
+                    "verification/soundness/extended_algebra.md",
+                    "verification/soundness/rational_certificates.md",
+                    "verification/soundness/polynomial.md",
+                    "verification/soundness/block_schur.md",
+                }), 229,
         )
         self.assertEqual(
             {m["id"] for m in r.modules.values() if m["state"] == "planned"},
-            {"mod:TREE"},
+            set(),
+        )
+
+    def test_tree_inventory_and_anchors(self):
+        r = self.reg()
+        ids = {
+            "ctr:TREE-NODE": "Node",
+            "ctr:TREE-VALIDATE": "validate",
+            "ctr:PLANNED-TREE": "value",
+            "ctr:TREE-COVER": "can_cover",
+            "ctr:TREE-HIGH-PATH": "has_high_path",
+        }
+        self.assertEqual(
+            {c["id"] for c in r.contracts.values()
+             if c["spec_path"] == "verification/soundness/tree.md"},
+            set(ids),
+        )
+        for cid, symbol in ids.items():
+            contract = r.contracts[cid]
+            self.assertEqual(contract["state"], "implemented")
+            self.assertTrue(contract["release_scope"])
+            self.assertEqual(contract["module_id"], "mod:TREE")
+            self.assertEqual(contract["rust_symbol"], "riemann_encabulator::tree::" + symbol)
+            self.assertEqual(len(contract["reference_cases"]), 10)
+            self.assertEqual(len(r.controls_by["gate:NEGATIVE-CONTROLS", cid]), 1)
+            self.assertIn(cid, r.impact("src/rational.rs")["contracts"])
+        for cid in ("ctr:TREE-NODE", "ctr:TREE-VALIDATE"):
+            self.assertEqual(r.bindings[cid]["relation"], "SUPPORT")
+        for cid, source in [
+            ("ctr:PLANNED-TREE", "src:OBS-TREE-VALUE"),
+            ("ctr:TREE-COVER", "src:STOPPING-COVER"),
+            ("ctr:TREE-HIGH-PATH", "src:STOPPING-HIGH"),
+        ]:
+            self.assertEqual(r.bindings[cid]["relation"], "DIRECT")
+            self.assertIn({"role": "primary", "source_id": source}, r.bindings[cid]["anchors"])
+        self.assertIn(
+            {"role": "context", "source_id": "src:STOPPING-NO-COVER"},
+            r.bindings["ctr:TREE-HIGH-PATH"]["anchors"],
+        )
+        self.assertEqual(len(r.sources), 31)
+        self.assertEqual(len(r.modules), 14)
+        self.assertEqual(len(r.contracts), 63)
+        self.assertTrue(all(c["state"] == "implemented" for c in r.contracts.values()))
+        self.assertEqual(
+            sum(len(c["reference_cases"]) for c in r.contracts.values()), 279,
         )
 
     def test_duplicate_json_key_nonfinite_surrogate_bom(self):
@@ -294,9 +349,66 @@ class GraphControls(unittest.TestCase):
         self.reject("theorem_map",duplicated,"ANCHOR_ROLE")
         self.reject("theorem_map",lambda d: d["bindings"][0].update(relation="DEFERRED"),"DEFERRED_STATE")
         self.reject("theorem_map",lambda d: next(x for x in d["bindings"] if x["contract_id"]=="ctr:CERT-INT-PD-001")["anchors"][0].update(role="context"),"NO_PRIMARY")
-        self.reject("module_contracts",lambda d: self.contract(d,"ctr:PLANNED-TREE").update(release_scope=True),"RELEASE_STATE")
-        r=self.reg({"module_contracts":lambda d:self.contract(d,"ctr:PLANNED-TREE").update(state="deferred"),"theorem_map":lambda d:next(x for x in d["bindings"] if x["contract_id"]=="ctr:PLANNED-TREE").update(relation="DEFERRED")})
-        self.assertEqual(r.contracts["ctr:PLANNED-TREE"]["state"],"deferred")
+        # The selected module inventory is complete. Future lifecycle controls
+        # remain meaningful on explicitly synthetic, non-exported registry rows.
+        def future(d, state="planned", selected=False):
+            d["modules"].append({
+                "id": "mod:SYNTHETIC-FUTURE",
+                "path": "src/synthetic_future.rs",
+                "state": state,
+                "depends_on": ["mod:RATIONAL"],
+                "description": "Isolated lifecycle control, not a real module.",
+            })
+            contract = copy.deepcopy(self.contract(d, "ctr:PLANNED-TREE"))
+            contract.update(
+                id="ctr:SYNTHETIC-FUTURE",
+                module_id="mod:SYNTHETIC-FUTURE",
+                rust_symbol="riemann_encabulator::synthetic_future::fixture",
+                state=state,
+                release_scope=selected,
+                required_gates=[],
+                reference_cases=[],
+                spec_path="docs/BUILD_PLAN.md",
+                spec_locator="Isolated synthetic lifecycle fixture",
+                claim="No implemented or exported operation.",
+            )
+            d["contracts"].append(contract)
+
+        def future_map(d, state="planned"):
+            d["bindings"].append({
+                "contract_id": "ctr:SYNTHETIC-FUTURE",
+                "relation": "DEFERRED" if state == "deferred" else "ADAPTED",
+                "anchors": [{"source_id": "src:STOPPING-COVER", "role": "context"}],
+                "rationale": "Synthetic lifecycle control only.",
+                "bridge_obligations": ["Not an admitted implementation."],
+            })
+
+        planned = self.reg({"module_contracts": future, "theorem_map": future_map})
+        self.assertEqual(planned.contracts["ctr:SYNTHETIC-FUTURE"]["state"], "planned")
+        self.assertFalse(planned.contracts["ctr:SYNTHETIC-FUTURE"]["release_scope"])
+        with self.assertRaisesRegex(g.Invalid, "RELEASE_STATE"):
+            self.reg({
+                "module_contracts": lambda d: future(d, selected=True),
+                "theorem_map": future_map,
+            })
+        deferred = self.reg({
+            "module_contracts": lambda d: future(d, "deferred"),
+            "theorem_map": lambda d: future_map(d, "deferred"),
+        })
+        self.assertEqual(deferred.contracts["ctr:SYNTHETIC-FUTURE"]["state"], "deferred")
+        self.assertFalse(deferred.contracts["ctr:SYNTHETIC-FUTURE"]["release_scope"])
+        with self.assertRaisesRegex(g.Invalid, "DEFERRED_STATE"):
+            self.reg({
+                "module_contracts": lambda d: future(d, "deferred"),
+                "theorem_map": future_map,
+            })
+        def bad_dependency(d):
+            future(d)
+            next(m for m in d["modules"] if m["id"] == "mod:LIB")["depends_on"].append(
+                "mod:SYNTHETIC-FUTURE"
+            )
+        with self.assertRaisesRegex(g.Invalid, "DEPENDENCY_STATE"):
+            self.reg({"module_contracts": bad_dependency, "theorem_map": future_map})
 
     def test_missing_checks_and_cases(self):
         self.reject("acceptance_gates",lambda d:self.gate(d)["check_ids"].pop(),"MANDATORY_GATE")

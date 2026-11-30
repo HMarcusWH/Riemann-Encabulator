@@ -54,7 +54,7 @@ def source_policy():
     empty_dependencies(m)
     require("workspace" not in m and "patch" not in m and "replace" not in m, "unexpected Cargo workspace/override")
     pkg = m["package"]
-    require(pkg["name"] == "riemann-encabulator" and pkg["version"] == "0.9.0", "unexpected package identity")
+    require(pkg["name"] == "riemann-encabulator" and pkg["version"] == "1.0.0-rc.1", "unexpected package identity")
     require(pkg["publish"] is False and pkg["license"] == "Apache-2.0", "publication/license policy changed")
     require(pkg.get("rust-version") == "1.85", "MSRV changed")
     require(pkg.get("build", False) is False and m.get("lib", {}).get("proc-macro", False) is False, "build script or proc macro")
@@ -103,6 +103,9 @@ def package():
         "Cargo.toml", "Cargo.lock", "LICENSE", "NOTICE", "README.md",
         "tests/fixtures/benchmark.tsv", "verification/api_inventory.json",
         "docs/API.md", "docs/PERFORMANCE.md", "docs/RELEASE_QUALIFICATION.md",
+        "docs/RELEASE_CHECKLIST.md", "docs/DEFERRED_OPERATIONS.md",
+        "docs/INDEPENDENT_REVIEW.md", "verification/release_scope.json",
+        "verification/reconcile_evidence.py", "verification/test_evidence.py",
     }
     require(required <= listed, "package list omitted required source/notice")
     require(not any(p.startswith("target/") or p.startswith(".git/") for p in listed), "generated/internal package path")

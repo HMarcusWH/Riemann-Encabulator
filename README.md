@@ -272,7 +272,7 @@ These results apply to their exact historical revisions. They do not automatical
 
 ## The Rust Unit
 
-**Status: v0.9.0 candidate, pre-release development.**
+**Status: 1.0.0-rc.1 release candidate; independent admission pending. Publication disabled.**
 
 The present repository implements selected reusable finite-mathematical components of the original research. It does not yet implement the complete mathematical apparatus described in the technical demonstration.
 
@@ -301,7 +301,9 @@ The v0.6 increment added exact rectangular block assembly and extraction and ver
 
 The v0.7 increment added static finite binary-tree topology validation and exact scalar value and threshold predicates for supplied rational costs. Root-zero, parent-before-child arrays have explicit caller-owned depth and value workspaces; leaves remain eligible at all delays, and the strict/non-strict threshold distinction is retained. All 14 selected mathematical module records are implemented; release qualification remains separate. No generated path or cover witness, adaptive policy, application-specific construction or infinite-horizon claim is introduced. Performance, usability and release review remain separate milestones.
 
-The v0.9 candidate adds an exact-byte-bound public source API census, runnable mathematical examples, a fixed host benchmark record and a per-contract current-run evidence inventory. All mathematical operation bodies remain unchanged. All 63 contracts, 279 mapped reference cases, 65 negative-control records and 31 source records are retained. Ten supplementary benchmark reference answers are independently checked; timings are recorded only by actual host execution. No comparative performance or independent release claim is made.
+The v0.9 increment added an exact-byte-bound public source API census, runnable mathematical examples, a fixed host benchmark record and a per-contract current-run evidence inventory. All mathematical operation bodies remain unchanged. All 63 contracts, 279 mapped reference cases, 65 negative-control records and 31 source records are retained. Ten supplementary benchmark reference answers are independently checked; timings are recorded only by actual host execution. No comparative performance or independent release claim is made.
+
+The 1.0.0-rc.1 candidate freezes the existing selected mathematical code, examples, tests, operation contracts and source API census. It adds an exact-scope replay and evidence-reconciliation procedure, explicit exclusions and independent-review checklist. The 63 contracts, 279 mapped cases, 65 negative-control records and 31 source records are unchanged. Replay records are not independently authenticated receipts; no stable release, tag or publication is authorized.
 
 The core is designed around zero external crate dependencies, `no_std`, forbidden unsafe code, caller-controlled storage, checked arithmetic, and explicit mathematical domains. The Rust library is independent of Lean at runtime and does not require any particular conclusion about the Riemann Hypothesis.
 
@@ -318,6 +320,7 @@ cargo run --offline --locked --example polynomial_interpolation
 cargo run --offline --locked --example finite_tree
 python3 -B verification/reference.py
 python3 -B verification/check_api.py
+python3 -B verification/reconcile_evidence.py scope
 cargo run --offline --locked --example math_benchmark -- --smoke
 ```
 
@@ -347,7 +350,10 @@ Supporting documentation:
 - [Finite tree mathematical contracts](verification/soundness/tree.md)
 - [API and resource inventory](docs/API.md)
 - [Host benchmark protocol](docs/PERFORMANCE.md)
-- [Release qualification inventory](docs/RELEASE_QUALIFICATION.md)
+- [Release qualification inventory and replay procedure](docs/RELEASE_QUALIFICATION.md)
+- [Release admission checklist](docs/RELEASE_CHECKLIST.md)
+- [Independent review procedure](docs/INDEPENDENT_REVIEW.md)
+- [Explicit excluded operations](docs/DEFERRED_OPERATIONS.md)
 
 ## Verification and Attribution
 

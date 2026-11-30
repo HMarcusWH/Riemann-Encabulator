@@ -29,3 +29,7 @@ The v0.7 candidate evaluates exact scalar properties of supplied static finite b
 ## v0.9 qualification and measurement boundary
 
 The selected interface is a pre-release candidate, not a stable ABI or wire format. The API inventory is a conservative source census and reviewed-byte binding, not a complete compiler-derived API or independent review. Measurements of fixed ordinary mathematical examples include result-check overhead and do not establish a performance comparison, application-specific capability or hardware certification. Current-run job context is not an authenticated release receipt. Independent review, exact case/check reconciliation and explicit publication authorization remain outstanding. See [release qualification](RELEASE_QUALIFICATION.md).
+
+## Release-candidate evidence boundary
+
+The 1.0.0-rc.1 candidate adds no mathematical operations. Frozen-source checks, case replay records and offline reconciliation improve auditability but cannot establish artifact authenticity or independent review. Complete structurally reconciled bundles still report release BLOCKED and NOT_AUTHENTICATED. See [release qualification](RELEASE_QUALIFICATION.md) and [explicit exclusions](DEFERRED_OPERATIONS.md). No final stable version or publication is authorized.

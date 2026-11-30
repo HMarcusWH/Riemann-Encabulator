@@ -1,0 +1,21 @@
+# 1.0 release admission checklist
+
+Candidate version: `1.0.0-rc.1`. Status: **BLOCKED / NOT_AUTHENTICATED**. This is a development checklist derived from section 8 of [BUILD_PLAN v1.3](BUILD_PLAN.md), not a completion receipt. The [frozen scope](../verification/release_scope.json) identifies the proposed interface and mathematical bytes. The final candidate identity and review records must be bound externally; this document cannot self-bind to its own future commit hash.
+
+| Requirement | Candidate preparation | Admission evidence still required |
+| --- | --- | --- |
+| All selected operations have reviewed mathematical/representation contracts | 63 implemented contracts retained | Independent E0–E2 dispositions |
+| Source relationships and actual assumptions preserved | 31 source records retained; upstream identities rechecked | Independent source/theorem/bridge review |
+| Exact numerical reference cases and controls | 279 cases and 65 controls retained; per-lane replay procedure added | Actual current-attempt case/test reconciliation and authentication |
+| Dependency, unsafe, allocation and overflow policy | Existing zero-dependency `no_std` implementation frozen | Current policy and independent resource review |
+| Resource and mutation obligations | Operation contracts and API inventory retained | Independent implementation review |
+| Supported targets and minimum compiler | Existing Linux, Windows, macOS, Rust 1.85.0 and compile-only bare-metal checks retained | Current complete CI, target-specific reproduction |
+| Format, lint, docs, package staging | Existing checks retained | Current successful run and artifact review |
+| Evidence archive and graph reproducibility | Exact-source graph and replay records prepared by workflow | Current digests and independently authenticated complete records |
+| Complete selected API | 161 source-authored entries retained | Independent actual exported-interface review; no ABI/layout promise |
+| Deferred operations | Explicitly excluded; see [register](DEFERRED_OPERATIONS.md) | Reviewer confirms scope |
+| Independent reproduction | [Procedure](INDEPENDENT_REVIEW.md) prepared | Human review and attributable reproduction record |
+| Ownership, licensing and notices | Apache-2.0 retained; pinned upstream notice read | Owner/reviewer verification |
+| Crate-name availability and publication authorization | Not confirmed; publication disabled | Fresh registry availability check and separate explicit owner authorization |
+
+No checkbox in an authored document or structurally reconciled record counts as authentication. Do not tag, publish, claim stable API admission or change `publish` based only on CI. A final version or source change requires a new exact candidate and fresh qualification.

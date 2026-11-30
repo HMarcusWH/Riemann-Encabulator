@@ -1,4 +1,4 @@
-# Release qualification inventory (v0.9 candidate)
+# Release qualification inventory (1.0.0-rc.1 candidate)
 
 The selected finite mathematics modules are implemented in v0.7. The v0.9 increment is an interface, example, measurement and evidence-preparation increment, not an independently accepted release. The authoritative release checklist is [BUILD_PLAN v1.3](BUILD_PLAN.md), section 8.
 
@@ -14,7 +14,7 @@ The generated inventory deliberately marks automated entries `UNAUTHENTICATED_JO
 
 ## Admission boundaries
 
-| Gate level | Required evidence | Current v0.9 disposition |
+| Gate level | Required evidence | Current release-candidate disposition |
 |---|---|---|
 | E0 | Domain and specification review | Operation contracts available; review pending |
 | E1 | Pinned source and mathematical specialization | Anchors and local arguments available; review pending |
@@ -27,3 +27,20 @@ The generated inventory deliberately marks automated entries `UNAUTHENTICATED_JO
 A complete selected module inventory is not a complete scientific or release proof. The API checker is a conservative source census, pinned to exact reviewed bytes; it is not a Rust grammar parser, compiler proof of API coverage, or independent reviewer. Compiler-derived blanket/auto traits, ABI, layout, debug text and stable hash digests are not individually promised by the pre-release API. Any changes to the proposed stable scope, representation or semantics require explicit review and new evidence.
 
 No optional integer Charges extension, analytic/source-specific module, interval-valued matrix certificate or general solver is admitted. Release admission must record disposition of all deferred operations in the audited plan and must verify actual provenance, license and notices, crate-name availability and owner authorization. `publish = false` is unchanged. No release tag or publication is authorized by this increment.
+
+## Exact candidate scope and replay reconciliation
+
+The [release scope](../verification/release_scope.json) freezes the selected mathematical and public-interface files at the merged v0.9 basis. The [replay tool](../verification/reconcile_evidence.py) validates that scope against the current tracked bytes and existing graph and API inventories. It adds no release-admission authority. The independent-review procedure and [admission checklist](RELEASE_CHECKLIST.md) remain pending; [excluded operations](DEFERRED_OPERATIONS.md) are explicitly out of scope.
+
+Frozen identities refer to exact Git blob bytes, not to newline-normalized working-tree text. The repository's `.gitattributes` pins the protected text formats, including the extensionless `LICENSE` and `NOTICE`, to LF on every checkout. The evidence-control suite reconstructs all frozen paths in a temporary Git index and materializes them with `core.autocrlf=true` to check their raw byte identities. Use a fresh checkout honoring these attributes for reproduction; do not modify a frozen hash or normalize a mismatched file in the evidence checker.
+
+The workflow retains the original parallel all-target debug/release and reference checks. It additionally records two Python reference lanes and six Rust replay lanes, one per host and profile. Each Rust replay invokes each of the six mapped integration-test targets separately with one test thread. This avoids ambiguous interleaving when assigning a case marker to its owning test. Every command must exit successfully. The checker matches all 279 exact case identifiers, the actual owning test name and target, complete successful libtest totals and all 65 mapped negative-control records (35 distinct named tests) in each Rust lane. The original and replay logs are distinct executions: do not count the whole combined job log as one fixture run. The ten supplemental benchmark references and actual benchmark artifact remain separately required. Log digests cover the decoded UTF-8 text retained in the JSON, not independently downloaded archive bytes.
+
+Obtain the replay artifacts and original `run-outcomes.json` for the same run and attempt directly from the CI provider, independently verify their provenance, and extract the eight lane JSON files plus the outcome file into an otherwise empty directory. Check out the exact tested commit (the synthetic PR merge commit for a PR run, or the actual integrated commit for a push run), with a clean working tree. Use:
+
+```sh
+python3 -B verification/reconcile_evidence.py scope
+python3 -B verification/reconcile_evidence.py reconcile --directory /path/to/replay-files --run-id RUN_ID --attempt ATTEMPT
+```
+
+Use actual integer run and attempt identifiers in place of the placeholders. The tool checks the exact checkout identity, graph digest, all eight expected lane labels and commands, log digest consistency, case/test ownership and counts, and matching preceding job outcomes. A partial or mixed-attempt bundle is rejected. The outcome reporter does not attest itself: independently check the evidence-report job, all required step results and actual artifact identities as part of E5. The standalone reconciliation report, even with coverage `STRUCTURALLY_RECONCILED`, is always `NOT_AUTHENTICATED`, `BLOCKED` and publication unauthorized. A local JSON file can be fabricated; its shape or matching hash alone is not proof of origin. Archive independently authenticated references and review findings separately. The complete RC run, independent reproduction, source/license review, name availability and release authorization are required before admission.

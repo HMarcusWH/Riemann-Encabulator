@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "candidate_version": "1.0.0-rc.1",
+  "basis_commit": "89d0620a5e47176509239c91b1a048cc924157da",
+  "basis_tree": "e47a458cfa6c6e6f373a3b215f307b4d9d2d139a",
+  "frozen_files": {
+    "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "NOTICE": "ed68991567760beceb7103b3beaaa992f4ee7361",
+    "docs/BUILD_PLAN.md": "d04776dd2662fce5c9c220ed34550a6202b516f2",
+    "examples/finite_tree.rs": "a7fd8c9d1913b199e23947cf873d9c7d3f901e64",
+    "examples/math_benchmark.rs": "12510c7e87221e858689cf4db1a01bcd317f1ad0",
+    "examples/matrix_algebra.rs": "fa5adf4d09a03fc2e7d9f1d2c457987d59568def",
+    "examples/matrix_certification.rs": "0bcc71520d8ecdce8a7e92043ed62b1377ced982",
+    "examples/polynomial_interpolation.rs": "f94b743455d3d9aa0839559ebeca35e2fb0039a4",
+    "examples/rational_arithmetic.rs": "6aa9821ab751f1cc23738c1d71aafd59645b16f6",
+    "src/basis.rs": "12c0a5d2298fde8213bee032c29470ba137f2b7e",
+    "src/block.rs": "38f6425a40d202ba1a7c82ce06040905a18a13ee",
+    "src/certificate.rs": "a20daf2157058f601934de773d832dbae2dae8fe",
+    "src/energy.rs": "7c107fa354d011d6456c37923d9e429ae42b0c7a",
+    "src/error.rs": "2844a1e3c95969057f64c0ed83b7798a3d4db6a6",
+    "src/gram.rs": "ae8a6c028eb3640a4ab1fab5b5e233c922c4792b",
+    "src/interval.rs": "ed46aed3220e5c6835d7342df4e0467c946bcb3f",
+    "src/lib.rs": "af1ca586dd7011fde00b39364915b3f091c8b702",
+    "src/matrix.rs": "ef0ff49afea26be58d63e3534b69fc18b904aa98",
+    "src/numeric.rs": "252fe0e2245b7b11165b2ffdfc758eadafedd7bc",
+    "src/polynomial.rs": "c8114c5a040490a5454ca37a06425f17335154f5",
+    "src/rational.rs": "a0b3b8500e38186cbd58de9e5b7a84a78aa90f15",
+    "src/schur.rs": "406f45b544c599babaf54a64517cdbd9aad5137a",
+    "src/tree.rs": "334db2891a1c5221b0f95596c20742c3314b6094",
+    "tests/block_schur.rs": "6ad78374c62d02ce6b552ce5649313553e991d34",
+    "tests/extended_algebra.rs": "44007cb7c2a0d3d69165721794c0ff1b95b4d0b6",
+    "tests/finite_algebra.rs": "4a0cec71cdc415d9185a3b04e0c86fe428180755",
+    "tests/fixtures/benchmark.tsv": "b44fe87be725c19f953e5a9fe99dfcbb14d65a09",
+    "tests/fixtures/block_schur.tsv": "979cf87e3bc31c542af077220a8d7dd9a939e946",
+    "tests/fixtures/extended_algebra.tsv": "e21c08e49d604e47856cef23cc7f80f06051d9ec",
+    "tests/fixtures/foundation.tsv": "1b2920ae8ffcef225eda46a16fb79a090c4091aa",
+    "tests/fixtures/polynomial.tsv": "f48c1fd998073818f9eebaa664c231bc22c1d3ff",
+    "tests/fixtures/rational.tsv": "e1f4f2925ed85c7297698f46538b0f0e4900ac76",
+    "tests/fixtures/rational_certificates.tsv": "7f5fd13e9455ce5be83ea53da57ad6cc43eb8bb1",
+    "tests/fixtures/tree.tsv": "844931aa434a0f271bbbd6b1b1cca2cb99306b07",
+    "tests/fixtures/weighted_gram.tsv": "1739b197fb91ccff47bd589401cc064e9f6f29a3",
+    "tests/polynomial.rs": "509ba803888f34a08dbcb1bcb6f628442b378d14",
+    "tests/rational_certificates.rs": "dd3971d3ea5b6f669f006ac92d3a50dc5e9bf302",
+    "tests/rational_interval.rs": "67c6f1bccf92e3a0755766bc6c5f8e148ff1d908",
+    "tests/regression.rs": "eaa5b3ff2a9215ad2dda3e27b9e90b01e042e055",
+    "tests/tree.rs": "3396a7f343ff441be0f9103c45155ebd95adc8cc",
+    "verification/api_inventory.json": "d423a191b7ea554b52fdbd9214d81ce68afe6a31",
+    "verification/check_graph.py": "9e214248cad03cd83e8abb22abd582a17c573048",
+    "verification/counterexamples.json": "b16820c8bd609391e28915b1547cd5d7c23f4352",
+    "verification/module_contracts.json": "6673206ee85e9b13aa52f9e9e1f4af9d0ca98edf",
+    "verification/receipt_schema.json": "2d4d0097ed57153c7062f512ea817a7be539da77",
+    "verification/soundness/block_schur.md": "976f6024f15984a6b5f24988a7e58f7a9e21b22c",
+    "verification/soundness/core.md": "06e85eb479b2cc99ff00008443adda88e60c4942",
+    "verification/soundness/extended_algebra.md": "4b82c452ce91015e2a18269696d4ceef98a3dd1a",
+    "verification/soundness/polynomial.md": "519b4e53d8fc2b7a3be0d5ed6febfc157eb749c6",
+    "verification/soundness/rational_certificates.md": "7b998d2a525aff6b7c37a51139799db791439f4d",
+    "verification/soundness/tree.md": "ba525593007160b6384e7f83913e8e0c21b81993",
+    "verification/theorem_map.json": "895a6e4451030282d24b9c46a631dcb923e25a3d"
+  },
+  "selected_contracts": [
+    "ctr:BLOCK-EXTRACT",
+    "ctr:CERT-INT-PD-001",
+    "ctr:CERT-INT-WITNESS",
+    "ctr:CERT-RAT-PD-001",
+    "ctr:CERT-RAT-WITNESS",
+    "ctr:ENERGY-POSITIVE",
+    "ctr:ENERGY-SQUARE",
+    "ctr:ERROR-TYPE",
+    "ctr:GRAM-CROSS",
+    "ctr:GRAM-DET",
+    "ctr:GRAM-TYPE",
+    "ctr:GRAM-WEIGHTED",
+    "ctr:INTERVAL-ADD",
+    "ctr:INTERVAL-DIV",
+    "ctr:INTERVAL-MUL",
+    "ctr:INTERVAL-SUB",
+    "ctr:INTERVAL-TYPE",
+    "ctr:MATRIX-QUAD",
+    "ctr:MATRIX-SYMMETRY",
+    "ctr:MATRIX-VIEW",
+    "ctr:NUM-ADD",
+    "ctr:NUM-DOT",
+    "ctr:NUM-MUL",
+    "ctr:NUM-SQUARE",
+    "ctr:NUM-SUB",
+    "ctr:PLANNED-BASIS",
+    "ctr:PLANNED-BLOCK",
+    "ctr:PLANNED-POLYNOMIAL",
+    "ctr:PLANNED-SCHUR",
+    "ctr:PLANNED-TREE",
+    "ctr:POLY-ADD",
+    "ctr:POLY-COORD-NORM",
+    "ctr:POLY-DEGREE",
+    "ctr:POLY-DERIV",
+    "ctr:POLY-DERIV-AT",
+    "ctr:POLY-INTERPOLATE",
+    "ctr:POLY-MUL",
+    "ctr:RAT-DOT",
+    "ctr:RAT-ENERGY-POSITIVE",
+    "ctr:RAT-ENERGY-SIGNED",
+    "ctr:RAT-ENERGY-SQUARE",
+    "ctr:RAT-GRAM-CROSS",
+    "ctr:RAT-GRAM-DET",
+    "ctr:RAT-GRAM-MINORS",
+    "ctr:RAT-GRAM-NONNEG",
+    "ctr:RAT-GRAM-TYPE",
+    "ctr:RAT-GRAM-WEIGHTED",
+    "ctr:RAT-MATRIX-MUL",
+    "ctr:RAT-MATRIX-QUAD",
+    "ctr:RAT-MATRIX-SYM",
+    "ctr:RAT-MATRIX-VIEW",
+    "ctr:RATIONAL-ADD",
+    "ctr:RATIONAL-DIV",
+    "ctr:RATIONAL-MUL",
+    "ctr:RATIONAL-NEG",
+    "ctr:RATIONAL-SUB",
+    "ctr:RATIONAL-TYPE",
+    "ctr:SCHUR-CHECK",
+    "ctr:TREE-COVER",
+    "ctr:TREE-HIGH-PATH",
+    "ctr:TREE-NODE",
+    "ctr:TREE-VALIDATE",
+    "ctr:VERDICT-TYPE"
+  ],
+  "source_pins": {
+    "src:BOUNDARY-PROJECTION": {
+      "path": "Zeta23/CCM/BoundaryFlatProjection.lean",
+      "blob_sha1": "ccad52b06c052e02e49ab220c6ea2b387c726876"
+    },
+    "src:CODIM-COMPLETION": {
+      "path": "Zeta23/CCM/CodimOneMatrixCompletion.lean",
+      "blob_sha1": "a43c36055ce25fd521c512f7d018fa1b47e5351e"
+    },
+    "src:EXACT-EXAMPLES": {
+      "path": "docs/examples/exact_examples.py",
+      "blob_sha1": "f6ad1faec35ba1a1dfb256d44d2d9ac890525dec"
+    },
+    "src:FINITE-NORM": {
+      "path": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
+      "blob_sha1": "85ff4116044517fa16079b2eb07c25f130f3fbc5"
+    },
+    "src:FINITE-POSDEF-SHIFT": {
+      "path": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
+      "blob_sha1": "85ff4116044517fa16079b2eb07c25f130f3fbc5"
+    },
+    "src:FINITE-QUAD": {
+      "path": "Zeta23/OPICARound4/ArithmeticFrontier/FiniteCertificateSoundness.lean",
+      "blob_sha1": "85ff4116044517fa16079b2eb07c25f130f3fbc5"
+    },
+    "src:FRONTIER-N03": {
+      "path": "research/RHRC/integration/opica_round4/arithmetic_frontier/BUILD_SPEC.md",
+      "blob_sha1": "2dee31af0127d3b3da2c72353d7891f7dc90d3e4"
+    },
+    "src:KERNEL-SAFE": {
+      "path": "Zeta23/OPICARound3/KernelSafeSchur.lean",
+      "blob_sha1": "47a922e36cca517f9854b5539fb793b75d3ecc7d"
+    },
+    "src:LOCAL-QUOTIENT": {
+      "path": "Zeta23/OPICA/LocalQuotients.lean",
+      "blob_sha1": "769fc63e707a460f986371cc94f0ad4efbc42617"
+    },
+    "src:MOMENT-METRIC": {
+      "path": "Zeta23/OPICARound4/ArithmeticFrontier/MomentSliceCoordinates.lean",
+      "blob_sha1": "f99044a3e42168395d13272c4a6c720044dddaa7"
+    },
+    "src:OBS-TREE-COVER": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2"
+    },
+    "src:OBS-TREE-HIGH": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2"
+    },
+    "src:OBS-TREE-NODE": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2"
+    },
+    "src:OBS-TREE-VALUE": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2"
+    },
+    "src:PAPER-BOUNDARY": {
+      "path": "papers/2026-11-21/Persistent_Finite_Detection_Off_Critical_Zeros_Weil_CCM_2026-09-03_v0_2.pdf",
+      "blob_sha1": "28d9b8c56b728f16a640e92a7de87135f88c1162"
+    },
+    "src:PAPER-DEFECT": {
+      "path": "papers/2026-11-21/Scalar_Defect_Reduction_Finite_Weil_CCM_Dictionaries_2026-08-30_v0_1_PROOFREAD.pdf",
+      "blob_sha1": "c5415765e8a657647fba9b175bad7030ca1d88eb"
+    },
+    "src:PAPER-GRAM": {
+      "path": "papers/2026-11-21/Explicit_Gram_Witnesses_Off_Critical_Pair_Blocks_2026-08-25_v1_2_PROOFREAD.pdf",
+      "blob_sha1": "3fd1a9f739d9456335d76648fce18eb0a3e708c4"
+    },
+    "src:PAPER-XIII": {
+      "path": "papers/2026-11-21/Paper_XIII_Native_Causal_Probes_Finite_Gram_Certified_Regional_Exclusion_2026-10-27_v0_2_PROOFREAD.pdf",
+      "blob_sha1": "8003e60cd6069c102696fd585892363d3528b9e6"
+    },
+    "src:PAPER-XV": {
+      "path": "papers/2026-11-21/Paper_XV_Fixed_Causal_Filter_Four_Column_Certificate_v0_2_PROOFREAD.pdf",
+      "blob_sha1": "b027e557aa2621cee13837b2496d93bfb1a5c9a0"
+    },
+    "src:PAPER-XXII": {
+      "path": "papers/2026-11-21/Paper_XXII_Exact_Ground_Arithmetic_Branch_Complete_Source_Rigidity_v0_1.pdf",
+      "blob_sha1": "215b0a375c4f352f71ac1a2c8ca51f0719cfd5b6"
+    },
+    "src:PAPER-XXIX": {
+      "path": "papers/2026-11-26/Paper_XXIX_Signed_Mobius_Survivor_Energies_Opposed_Parity_Stopping_Covers_v0_2_PROOFREAD.pdf",
+      "blob_sha1": "e215aaa56ff5a643e6ffdcf20202dc9309575496"
+    },
+    "src:PAPER-XXVIII": {
+      "path": "papers/2026-11-26/Paper_XXVIII_Exact_Moment_Slice_Parity_Sequences_Cofinal_RH_Criteria_v0_2_PROOFREAD.pdf",
+      "blob_sha1": "59bb224968252e0b572d856d713c7f6482271058"
+    },
+    "src:SIGNED-SELECTOR": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteSelectorEnergy.lean",
+      "blob_sha1": "438b9f71480b92645c66ad49f113d33b738366ae"
+    },
+    "src:STOPPING-COVER": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2"
+    },
+    "src:STOPPING-HIGH": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2"
+    },
+    "src:STOPPING-NO-COVER": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/StoppingAlgebra.lean",
+      "blob_sha1": "8cdd39daf327bf7b7e1f04df09d9c5e0c59710d2"
+    },
+    "src:WEIGHTED-CROSS": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32"
+    },
+    "src:WEIGHTED-DET-NONNEG": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32"
+    },
+    "src:WEIGHTED-ENERGY": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32"
+    },
+    "src:WEIGHTED-MINORS": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32"
+    },
+    "src:WEIGHTED-SIGNED-ENERGY": {
+      "path": "Zeta23/OPICARound6/PrimeFactorPaths/FiniteWeightedGram.lean",
+      "blob_sha1": "83dd162d601c02f73a245543f9f8a98c6c0d1d32"
+    }
+  },
+  "excluded_operations": [
+    "analytic_number_theory_and_infinite_limit_claims",
+    "source_specific_operators_and_application_adapters",
+    "automatic_solvers_and_factor_generation",
+    "interval_matrix_certificates_and_persisted_verdicts",
+    "general_constrained_optimization_and_analytic_approximation",
+    "arbitrary_precision_complex_and_float_arithmetic",
+    "optional_integer_charges_and_dag_or_adaptive_tree_extensions",
+    "operational_signal_processing_and_hardware_certification"
+  ],
+  "review_status": "INDEPENDENT_REVIEW_PENDING"
+}

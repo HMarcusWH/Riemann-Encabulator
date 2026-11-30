@@ -38,7 +38,8 @@ def main():
     lane = {"LINUX-TEST": platforms[0:1], "WINDOWS-TEST": platforms[1:2], "MACOS-TEST": platforms[2:3],
             "RUST-FIXTURES": platforms, "RUST-NEGATIVE-CONTROLS": platforms,
             "DOCS": platforms + reference, "GRAPH-VALIDATION": traceability,
-            "GRAPH-REPRODUCIBILITY": traceability}
+            "GRAPH-REPRODUCIBILITY": traceability,
+            "EXECUTION-REPLAY": platforms + reference}
     for cid in ("REFERENCE-NORMAL", "REFERENCE-OPTIMIZED", "BARE-METAL-CHECK", "MSRV-CHECK",
                 "DEPENDENCY-POLICY", "FORMAT", "CLIPPY", "PACKAGE-CHECK", "API-INVENTORY", "BENCHMARK-RECORD"):
         lane[cid] = reference

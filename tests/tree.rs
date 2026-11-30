@@ -151,16 +151,25 @@ fn value_workspace_and_deep_controls() {
     let n = nodes("F:2:1:2,L:1,L:3");
     let mut d = [77; 3];
     let mut v = [q("7"); 2];
-    assert_eq!(tree::value(&n, 0, &mut d, &mut v), Err(Error::DimensionMismatch));
+    assert_eq!(
+        tree::value(&n, 0, &mut d, &mut v),
+        Err(Error::DimensionMismatch)
+    );
     assert_eq!(d, [77; 3]);
     assert_eq!(v, [q("7"); 2]);
     let mut v = [q("7"); 3];
     let mut d = [77; 2];
-    assert_eq!(tree::value(&n, 0, &mut d, &mut v), Err(Error::DimensionMismatch));
+    assert_eq!(
+        tree::value(&n, 0, &mut d, &mut v),
+        Err(Error::DimensionMismatch)
+    );
     assert_eq!(d, [77; 2]);
     assert_eq!(v, [q("7"); 3]);
     let invalid = nodes("F:2:1:1,L:1,L:3");
-    assert_eq!(tree::value(&invalid, 0, &mut [0; 3], &mut v), Err(Error::InvalidDomain));
+    assert_eq!(
+        tree::value(&invalid, 0, &mut [0; 3], &mut v),
+        Err(Error::InvalidDomain)
+    );
     assert_eq!(v, [q("7"); 3]);
     let depth = 20_000;
     let mut deep = Vec::with_capacity(2 * depth + 1);
@@ -174,8 +183,14 @@ fn value_workspace_and_deep_controls() {
     deep.resize(2 * depth + 1, Node::Leaf(Rational::ONE));
     let mut depths = vec![0; deep.len()];
     let mut values = vec![Rational::ZERO; deep.len()];
-    assert_eq!(tree::value(&deep, 0, &mut depths, &mut values), Ok(Rational::ZERO));
-    assert_eq!(tree::value(&deep, usize::MAX, &mut depths, &mut values), Ok(Rational::ONE));
+    assert_eq!(
+        tree::value(&deep, 0, &mut depths, &mut values),
+        Ok(Rational::ZERO)
+    );
+    assert_eq!(
+        tree::value(&deep, usize::MAX, &mut depths, &mut values),
+        Ok(Rational::ONE)
+    );
     assert_eq!(depths[depth], depth);
 }
 
@@ -201,8 +216,14 @@ fn high_path_controls() {
     let n = nodes("F:-1/2:1:2,L:-1,L:1/3");
     let mut d = [0; 3];
     let mut v = [Rational::ZERO; 3];
-    assert_eq!(tree::has_high_path(&n, q("-1/2"), 0, &mut d, &mut v), Ok(false));
-    assert_eq!(tree::has_high_path(&n, q("-1/2"), 1, &mut d, &mut v), Ok(true));
+    assert_eq!(
+        tree::has_high_path(&n, q("-1/2"), 0, &mut d, &mut v),
+        Ok(false)
+    );
+    assert_eq!(
+        tree::has_high_path(&n, q("-1/2"), 1, &mut d, &mut v),
+        Ok(true)
+    );
     assert_eq!(
         tree::has_high_path(&n, Rational::ZERO, 0, &mut d, &mut []),
         Err(Error::DimensionMismatch)

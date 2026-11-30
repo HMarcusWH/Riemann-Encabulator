@@ -1,0 +1,32 @@
+# Documentation
+
+Start with the [five-minute example](../README.md#quick-start) or [Getting started](GETTING_STARTED.md). The crate is an unpublished 1.0.0-rc.1 candidate. The guides describe its existing finite mathematics, not features of an unimplemented future version.
+
+## Learn by task
+
+| Guide | Topics |
+| --- | --- |
+| [1. Arithmetic and intervals](guide/01-arithmetic-and-intervals.md) | Integer accumulators, reduced rationals, interval operations |
+| [2. Matrices](guide/02-matrices.md) | Views, shapes, transposes, products and quadratic forms |
+| [3. Gram and energy](guide/03-gram-and-energy.md) | Signed weights, ordered minors, finite energy |
+| [4. Certificates](guide/04-certificates.md) | Strict PD, witnesses, inconclusive results |
+| [5. Polynomials and coordinates](guide/05-polynomials-and-basis.md) | Coefficients, interpolation, derivatives, exact constraints and metrics |
+| [6. Blocks and Schur complements](guide/06-blocks-and-schur.md) | Assembly, extraction and supplied equations |
+| [7. Finite trees](guide/07-finite-trees.md) | Topology, delay, cover and high-path predicates |
+| [8. Errors and resources](guide/08-errors-and-resources.md) | Result states, buffer sizes, overflow and no_std integration |
+
+## Look up a detail
+
+- [Cookbook](COOKBOOK.md): complete programs and exact expected outputs, organized by task.
+- [API reference](API.md): all authored public declarations, contract IDs, and error/resource behavior.
+- [Specification](SPEC.md), [numerical model](NUMERICS.md), [limitations](LIMITATIONS.md): precise mathematical and implementation boundaries.
+- [Mathematical foundations](MATHEMATICAL_FOUNDATIONS.md) and [provenance](PROVENANCE.md): proof, definition, manuscript, local argument and exact-case navigation.
+- [Performance](PERFORMANCE.md): how to reproduce fixed host benchmarks, without interpreting a timing as mathematical correctness.
+
+For a cloned development repository, run `cargo +1.85.1 doc --offline --locked --no-deps` and open `target/doc/riemann_encabulator/index.html`. The Rustdoc pages provide the actual compiler-facing signatures. No additional documentation generator is required.
+
+## For contributors and independent reviewers
+
+The [development repository](https://github.com/HMarcusWH/Riemann-Encabulator) retains the full host-only verification tools, frozen contracts and qualification guides. A consumer package intentionally need not include all of those tools. Immutable proof links in the foundations index point to their reviewed sources.
+
+[Back to the README](../README.md)

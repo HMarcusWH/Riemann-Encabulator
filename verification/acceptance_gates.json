@@ -135,7 +135,7 @@
       "state": "implemented",
       "procedure_path": ".github/workflows/ci.yml",
       "procedure_locator": "test matrix / Docs and doctests; reference-and-portability / Local links",
-      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted."
+      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted. Also require both normal and optimized documentation coverage, proof navigation, cookbook and package-link checks and negative controls."
     },
     {
       "id": "GRAPH-VALIDATION",
@@ -159,7 +159,7 @@
       "state": "implemented",
       "procedure_path": ".github/workflows/ci.yml",
       "procedure_locator": "reference-and-portability / Package staging",
-      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted."
+      "description": "Global policy and qualification checks; no publication. Procedure only; no execution asserted. Inspect the actual local Cargo archive against the explicit consumer allowlist and tracked payload bytes, and check its library, examples/tests and doctests without publication."
     },
     {
       "id": "API-COVERAGE",
@@ -231,7 +231,7 @@
       "state": "implemented",
       "procedure_path": ".github/workflows/ci.yml",
       "procedure_locator": "consumer matrix / External package consumer and compile-fail probes",
-      "description": "Stage the listed package bytes outside the repository and execute all mapped mathematical reference/control tests and typed public-interface/privacy probes in both profiles on all three hosts."
+      "description": "Stage the listed package bytes outside the repository and execute all mapped mathematical reference/control tests and typed public-interface/privacy probes in both profiles on all three hosts. Run all 18 complete canonical documentation programs from the actual archive as separate consumer binaries in both profiles on all three hosts; compare exact stdout and record source/output digests."
     },
     {
       "id": "CLEAN-REPRODUCTION",

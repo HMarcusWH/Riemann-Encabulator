@@ -6,6 +6,8 @@ import shutil
 import tempfile
 
 import qualification_support as q
+import check_docs as documentation
+import check_policy
 import reconcile_evidence as replay
 import review_bundle as bundle
 
@@ -21,26 +23,17 @@ riemann-encabulator = { path = "../library", version = "=1.0.0-rc.1" }
 
 
 def stage(co, library, consumer):
-    listed = set(q.command(["cargo", "+1.85.1", "package", "--list", "--offline", "--locked"],
-                           env=q.local_env()).stdout.splitlines())
-    tracked = set(co.tracked)
-    source = {p for p in tracked if p.startswith("src/")}
-    tests = {p for p in tracked if p.startswith("tests/")}
-    required = source | tests | {"Cargo.toml", "Cargo.lock", "LICENSE", "NOTICE", "README.md"}
-    q.require(required <= listed, "staged package missing public source or fixture")
+    package = check_policy.stage_package(library, q.local_env())
+    tests = {p for p in co.tracked if p.startswith("tests/")}
+    q.require(tests <= set(package["paths"]), "packaged consumer test coverage")
     frozen = bundle.parse((q.ROOT / "verification/release_scope.json").read_bytes())["frozen_files"]
-    for path in sorted(listed & tracked):
-        src = co.regular(path, "consumer package source")
-        dest = library / path
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src, dest)
-        if path in frozen:
-            q.require(replay.blob_sha(dest.read_bytes()) == frozen[path], "staged blob mismatch: " + path)
+    for path in sorted(set(package["paths"]) & set(frozen)):
+        q.require(replay.blob_sha((library / path).read_bytes()) == frozen[path], "staged blob mismatch: " + path)
     for path in sorted(tests):
         dest = consumer / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(library / path, dest)
-    return sorted(p for p in tests if p.endswith(".rs")), sorted(listed & tracked)
+    return sorted(p for p in tests if p.endswith(".rs")), package
 
 
 def check_resolution(consumer, env):
@@ -108,7 +101,7 @@ def main():
         library, consumer = root / "library", root / "consumer"
         library.mkdir()
         (consumer / "src").mkdir(parents=True)
-        test_paths, package_paths = stage(co, library, consumer)
+        test_paths, package = stage(co, library, consumer)
         q.require(set(targets) <= set(test_paths), "missing mapped consumer targets")
         (consumer / "tests/api_probe.rs").write_bytes(probe)
         (consumer / "Cargo.toml").write_text(MANIFEST, encoding="utf-8")
@@ -135,13 +128,16 @@ def main():
             q.require(covered == sorted(reg.contracts), "incomplete external contract coverage")
             q.require({("tests/api_probe.rs", x) for x in ("exported_signatures", "exported_traits",
                        "exported_fields_and_variants", "non_static_borrows")} <= tests, "missing interface probe")
+            recipes = documentation.run_recipes(library, consumer, env, profile)
             profiles.append({"profile": profile, "contract_ids": covered, "reference_ids": sorted(cases),
-                             "control_ids": sorted(controls), "tests": [list(x) for x in sorted(tests)]})
+                             "control_ids": sorted(controls), "tests": [list(x) for x in sorted(tests)],
+                             "recipes": recipes})
         privacy = privacy_controls(consumer, env)
         q.require(q.sha256((consumer / "Cargo.lock").read_bytes()) == lock_hash, "consumer lock changed")
-    print(f"EXTERNAL_CONSUMER_OK: {host}; 63 contracts; 279 cases; 65 controls per profile; private access rejected")
+    print(f"EXTERNAL_CONSUMER_OK: {host}; 63 contracts; 279 cases; 65 controls and 18 documentation recipes per profile; private access rejected")
     q.save(co, ctx, "consumer-" + host, {"profiles": profiles, "rustc": rustc, "lock_sha256": lock_hash,
-          "package_paths": package_paths, "signature_probes": sorted(sigs), "trait_probes": sorted(traits),
+          "package_paths": package["paths"], "package_archive": package,
+          "signature_probes": sorted(sigs), "trait_probes": sorted(traits),
           "privacy_controls": privacy, "dependency_packages": 2})
 
 

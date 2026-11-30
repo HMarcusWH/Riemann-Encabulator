@@ -1,6 +1,6 @@
-# API and resource inventory (v0.9 candidate)
+# Public API reference and resource contracts
 
-This source-level audit covers the 14 tracked core modules and 63 implemented contracts at the reviewed v0.7 source basis, with a documentation-only crate-root update. The [machine-readable API inventory](../verification/api_inventory.json) pins exact reviewed core file bytes and lists 161 source-authored items, including module exports, the crate-root Error re-export, explicit functions/methods/constants, public fields and enum variants, and declared/derived trait implementations. Trait labels describe implementations rather than Rust path syntax. The [census checker](../verification/check_api.py) reconciles declarations and ownership with the operation registry; any changed source byte requires a new review. This is a conservative source-layout check, not a Rust compiler parser or a proof of complete compiler-generated API. Blanket and automatic traits, layout, ABI, debug text and hash digests are not separately stable wire contracts.
+This reference covers the 14 tracked core files, 12 public modules and 63 selected contracts of the 1.0.0-rc.1 candidate. The [machine-readable API inventory](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/api_inventory.json) pins exact reviewed core file bytes and lists 161 source-authored items, including module exports, the crate-root Error re-export, explicit functions/methods/constants, public fields and enum variants, and declared/derived trait implementations. Trait labels describe implementations rather than Rust path syntax. The [census checker](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/check_api.py) reconciles declarations and ownership with the operation registry; any changed source byte requires a new review. The authored census is a conservative source-layout check, distinct from the separate compiler-derived Rustdoc inspection and external typed probes. Blanket and automatic traits, layout, ABI, debug text and hash digests are not separately stable wire contracts.
 
 ## Grouped type contracts
 
@@ -43,72 +43,241 @@ The table is a review index for the existing mathematical claims. Read the compl
 
 | Contract / public symbol | Resource contract | Errors |
 | --- | --- | --- |
-| [ctr:ERROR-TYPE](../verification/soundness/core.md)<br>`Error` | O(1) fixed-width operations and storage; no allocation. | No error from enum construction or equality; formatting may return fmt::Error. |
-| [ctr:VERDICT-TYPE](../verification/soundness/core.md)<br>`certificate::Verdict` | O(1) fixed-width operations and storage; no allocation. | No failure from construction or equality. |
-| [ctr:NUM-ADD](../verification/soundness/core.md)<br>`numeric::add` | O(1) fixed-width operations and storage; no allocation. | Overflow if operation cannot be represented. |
-| [ctr:NUM-SUB](../verification/soundness/core.md)<br>`numeric::sub` | O(1) fixed-width operations and storage; no allocation. | Overflow if operation cannot be represented. |
-| [ctr:NUM-MUL](../verification/soundness/core.md)<br>`numeric::mul` | O(1) fixed-width operations and storage; no allocation. | Overflow if operation cannot be represented. |
-| [ctr:NUM-SQUARE](../verification/soundness/core.md)<br>`numeric::square` | O(1) fixed-width operations and storage; no allocation. | Overflow if operation cannot be represented. |
-| [ctr:NUM-DOT](../verification/soundness/core.md)<br>`numeric::dot` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
-| [ctr:MATRIX-VIEW](../verification/soundness/core.md)<br>`matrix::Matrix` | O(1) fixed-width operations and storage; no allocation. | DimensionMismatch, Overflow; accessors return Option. |
-| [ctr:MATRIX-SYMMETRY](../verification/soundness/core.md)<br>`matrix::Matrix::is_symmetric` | O(n^2) comparisons for n-by-n square, O(1) storage. | No error; false for nonsquare. |
-| [ctr:MATRIX-QUAD](../verification/soundness/core.md)<br>`matrix::Matrix::quadratic` | O(n^2) arithmetic, O(1) auxiliary storage. | DimensionMismatch or Overflow. |
-| [ctr:GRAM-TYPE](../verification/soundness/core.md)<br>`gram::Gram2` | O(1) fixed-width operations and storage; no allocation. | No error for construction/access. |
-| [ctr:GRAM-DET](../verification/soundness/core.md)<br>`gram::Gram2::determinant` | O(1) fixed-width operations and storage; no allocation. | Overflow may occur before cancellation. |
-| [ctr:GRAM-CROSS](../verification/soundness/core.md)<br>`gram::weighted_inner_product` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
-| [ctr:GRAM-WEIGHTED](../verification/soundness/core.md)<br>`gram::weighted_gram` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
-| [ctr:ENERGY-SQUARE](../verification/soundness/core.md)<br>`energy::weighted_square_sum` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
-| [ctr:ENERGY-POSITIVE](../verification/soundness/core.md)<br>`energy::weighted_positive_square_sum` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
-| [ctr:CERT-INT-PD-001](../verification/soundness/core.md)<br>`certificate::verify_positive_factor` | O(n^2(m+1)) arithmetic and O(1) auxiliary storage for n-by-m factor. | DimensionMismatch, InvalidDomain, Overflow. |
-| [ctr:CERT-INT-WITNESS](../verification/soundness/core.md)<br>`certificate::verify_nonpositive_witness` | O(n^2) arithmetic, O(1) auxiliary storage. | DimensionMismatch, InvalidDomain, Overflow. |
-| [ctr:RATIONAL-TYPE](../verification/soundness/core.md)<br>`rational::Rational` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | InvalidDomain for nonpositive denominator; no invalid stored state; formatting may return fmt::Error. |
-| [ctr:RATIONAL-ADD](../verification/soundness/core.md)<br>`rational::Rational::checked_add` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result. |
-| [ctr:RATIONAL-SUB](../verification/soundness/core.md)<br>`rational::Rational::checked_sub` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result. |
-| [ctr:RATIONAL-MUL](../verification/soundness/core.md)<br>`rational::Rational::checked_mul` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result. |
-| [ctr:RATIONAL-DIV](../verification/soundness/core.md)<br>`rational::Rational::checked_div` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result; InvalidDomain for zero divisor. |
-| [ctr:RATIONAL-NEG](../verification/soundness/core.md)<br>`rational::Rational::checked_neg` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result. |
-| [ctr:INTERVAL-TYPE](../verification/soundness/core.md)<br>`interval::Interval` | Constant number of bounded rational operations; fixed-width storage; no allocation. | InvalidDomain for reversed endpoints. |
-| [ctr:INTERVAL-ADD](../verification/soundness/core.md)<br>`interval::Interval::checked_add` | Constant number of bounded rational operations; fixed-width storage; no allocation. | Overflow on unrepresentable endpoint or intermediate. |
-| [ctr:INTERVAL-SUB](../verification/soundness/core.md)<br>`interval::Interval::checked_sub` | Constant number of bounded rational operations; fixed-width storage; no allocation. | Overflow on unrepresentable endpoint or intermediate. |
-| [ctr:INTERVAL-MUL](../verification/soundness/core.md)<br>`interval::Interval::checked_mul` | Constant number of bounded rational operations; fixed-width storage; no allocation. | Overflow on unrepresentable endpoint or intermediate. |
-| [ctr:INTERVAL-DIV](../verification/soundness/core.md)<br>`interval::Interval::checked_div` | Constant number of bounded rational operations; fixed-width storage; no allocation. | Overflow on unrepresentable endpoint or intermediate; InvalidDomain if divisor contains zero. |
-| [ctr:PLANNED-POLYNOMIAL](../verification/soundness/polynomial.md)<br>`polynomial::evaluate` | O(input length) checked operations; O(1) auxiliary storage. | Overflow. |
-| [ctr:PLANNED-BASIS](../verification/soundness/polynomial.md)<br>`basis::check_polynomial_constraints` | Sum of derivative evaluation costs plus linear constraint overhead; O(1) auxiliary storage. | DimensionMismatch or Overflow; false is not an arithmetic error. |
-| [ctr:PLANNED-BLOCK](../verification/soundness/block_schur.md)<br>`block::assemble` | O(1+output size) operations; O(1) auxiliary storage. | DimensionMismatch or Overflow. All shape checks precede writes. |
-| [ctr:PLANNED-SCHUR](../verification/soundness/block_schur.md)<br>`schur::check_response` | O(1+m*p*(n+1)) checked operations; O(1) storage; empty result constant. | DimensionMismatch or Overflow; no early false masking later arithmetic failure. |
-| [ctr:PLANNED-TREE](../verification/soundness/tree.md)<br>`tree::value` | O(n) work, n usize plus n Rational workspace entries, O(1) additional storage; constant stack, independent of delay. | DimensionMismatch, InvalidDomain or checked depth Overflow; no cost arithmetic overflow. |
-| [ctr:RAT-DOT](../verification/soundness/extended_algebra.md)<br>`numeric::rational_dot` | O(n) checked operations, O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
-| [ctr:RAT-MATRIX-VIEW](../verification/soundness/extended_algebra.md)<br>`matrix::RationalMatrix` | O(1) fixed-width operations and auxiliary storage. No heap allocation. | DimensionMismatch, Overflow for constructor; out-of-bounds get returns None. |
-| [ctr:RAT-MATRIX-SYM](../verification/soundness/extended_algebra.md)<br>`matrix::RationalMatrix::is_symmetric` | O(n^2) comparisons for square, O(1) otherwise; O(1) auxiliary storage. No heap allocation. | Infallible boolean on validated view. |
-| [ctr:RAT-MATRIX-QUAD](../verification/soundness/extended_algebra.md)<br>`matrix::RationalMatrix::quadratic` | O(n^2) checked operations and O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
-| [ctr:RAT-MATRIX-MUL](../verification/soundness/extended_algebra.md)<br>`matrix::RationalMatrix::mul_into` | O(m*n*k + m*n) checked operations, O(1) auxiliary storage; empty output O(1). No heap allocation. | DimensionMismatch, Overflow; validation before writes. |
-| [ctr:RAT-GRAM-TYPE](../verification/soundness/extended_algebra.md)<br>`gram::RationalGram2` | O(1) storage and access. No heap allocation. | No arithmetic errors for storing represented fields. |
-| [ctr:RAT-GRAM-DET](../verification/soundness/extended_algebra.md)<br>`gram::RationalGram2::determinant` | O(1) checked operations and auxiliary storage. No heap allocation. | Overflow. |
-| [ctr:RAT-GRAM-CROSS](../verification/soundness/extended_algebra.md)<br>`gram::rational_weighted_inner_product` | O(n) checked operations, O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
-| [ctr:RAT-GRAM-WEIGHTED](../verification/soundness/extended_algebra.md)<br>`gram::rational_weighted_gram` | O(n) checked operations, three passes, O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
-| [ctr:RAT-GRAM-MINORS](../verification/soundness/extended_algebra.md)<br>`gram::rational_ordered_minors` | O(n^2) checked operations, O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
-| [ctr:RAT-GRAM-NONNEG](../verification/soundness/extended_algebra.md)<br>`gram::rational_nonnegative_gram_determinant` | O(n) checked operations and O(1) auxiliary storage. No heap allocation. | DimensionMismatch before InvalidDomain for a negative weight; Overflow after validation. |
-| [ctr:RAT-ENERGY-SQUARE](../verification/soundness/extended_algebra.md)<br>`energy::rational_weighted_square_sum` | O(n) checked operations and O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
-| [ctr:RAT-ENERGY-POSITIVE](../verification/soundness/extended_algebra.md)<br>`energy::rational_weighted_positive_square_sum` | O(n) checked operations and O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
-| [ctr:RAT-ENERGY-SIGNED](../verification/soundness/extended_algebra.md)<br>`energy::rational_signed_energy` | O(n) checked operations, O(1) auxiliary storage; no materialized vector. No heap allocation. | DimensionMismatch, Overflow. |
-| [ctr:CERT-RAT-PD-001](../verification/soundness/rational_certificates.md)<br>`certificate::verify_rational_positive_factor` | O(n^2(m+1)) checked rational operations including validation for n-by-n A and n-by-m R; O(1) auxiliary storage, no materialized residual or Gram matrix and no allocation. | DimensionMismatch for incompatible shapes/length; InvalidDomain for failed mathematical premise; Overflow for unrepresentable intermediate. Errors never produce a verdict. |
-| [ctr:CERT-RAT-WITNESS](../verification/soundness/rational_certificates.md)<br>`certificate::verify_rational_nonpositive_witness` | O(n^2) checked rational operations including symmetry and nonzero-vector validation; O(1) auxiliary storage, no allocation. | DimensionMismatch for incompatible shapes/length; InvalidDomain for failed mathematical premise; Overflow for unrepresentable intermediate. Errors never produce a verdict. |
-| [ctr:POLY-DEGREE](../verification/soundness/polynomial.md)<br>`polynomial::degree` | O(input length) comparisons; O(1) auxiliary storage. | No arithmetic error; returns Option<usize>. |
-| [ctr:POLY-DERIV-AT](../verification/soundness/polynomial.md)<br>`polynomial::evaluate_derivative` | O(input length + (L-k)*(k+1)) for order k<L, O(input length) otherwise; O(1) auxiliary storage. | Overflow including coefficient multiplication or checked factor conversion. |
-| [ctr:POLY-DERIV](../verification/soundness/polynomial.md)<br>`polynomial::derivative_into` | O(input length) operations; O(1) auxiliary storage excluding output. | DimensionMismatch or Overflow. |
-| [ctr:POLY-ADD](../verification/soundness/polynomial.md)<br>`polynomial::add_into` | O(sum of input lengths) operations; O(1) auxiliary storage excluding output. | DimensionMismatch or Overflow. |
-| [ctr:POLY-MUL](../verification/soundness/polynomial.md)<br>`polynomial::multiply_into` | O(sum of input lengths + product of effective lengths + output length) operations; O(1) auxiliary storage excluding output. | DimensionMismatch or Overflow including output size. |
-| [ctr:POLY-INTERPOLATE](../verification/soundness/polynomial.md)<br>`polynomial::interpolate_into` | O(n^2) operations; n caller scratch entries and n output entries; O(1) additional storage. | DimensionMismatch, InvalidDomain for duplicate nodes, Overflow for unrepresentable intermediate. |
-| [ctr:POLY-COORD-NORM](../verification/soundness/polynomial.md)<br>`basis::coordinate_norm_squared` | O(r*c+r) operations for nonempty shape; constant after validation for empty shape; O(1) auxiliary storage. | DimensionMismatch or Overflow. |
-| [ctr:BLOCK-EXTRACT](../verification/soundness/block_schur.md)<br>`block::extract_into` | O(1+output size) operations; O(1) auxiliary storage. | DimensionMismatch or Overflow. All validation precedes writes. |
-| [ctr:SCHUR-CHECK](../verification/soundness/block_schur.md)<br>`schur::check_schur_complement` | O(1+n^2+p^2+n^2*p+n*p^2) checked operations; O(1) storage. | DimensionMismatch, InvalidDomain, Overflow; both equalities evaluated on valid domains. |
-| [ctr:TREE-NODE](../verification/soundness/tree.md)<br>`tree::Node` | O(1) work and storage. | Infallible representation of supplied fields. |
-| [ctr:TREE-VALIDATE](../verification/soundness/tree.md)<br>`tree::validate` | O(n) work, n caller-owned usize entries, O(1) additional storage; constant stack. | DimensionMismatch, InvalidDomain or checked depth Overflow. |
-| [ctr:TREE-COVER](../verification/soundness/tree.md)<br>`tree::can_cover` | O(n) work and same two n-element workspaces; O(1) additional storage. | Same errors as value; invalid data never false. |
-| [ctr:TREE-HIGH-PATH](../verification/soundness/tree.md)<br>`tree::has_high_path` | O(n) work and same two n-element workspaces; O(1) additional storage. | Same errors as value; invalid data never false. |
+| [ctr:ERROR-TYPE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`Error` | O(1) fixed-width operations and storage; no allocation. | No error from enum construction or equality; formatting may return fmt::Error. |
+| [ctr:VERDICT-TYPE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`certificate::Verdict` | O(1) fixed-width operations and storage; no allocation. | No failure from construction or equality. |
+| [ctr:NUM-ADD](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`numeric::add` | O(1) fixed-width operations and storage; no allocation. | Overflow if operation cannot be represented. |
+| [ctr:NUM-SUB](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`numeric::sub` | O(1) fixed-width operations and storage; no allocation. | Overflow if operation cannot be represented. |
+| [ctr:NUM-MUL](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`numeric::mul` | O(1) fixed-width operations and storage; no allocation. | Overflow if operation cannot be represented. |
+| [ctr:NUM-SQUARE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`numeric::square` | O(1) fixed-width operations and storage; no allocation. | Overflow if operation cannot be represented. |
+| [ctr:NUM-DOT](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`numeric::dot` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
+| [ctr:MATRIX-VIEW](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`matrix::Matrix` | O(1) fixed-width operations and storage; no allocation. | DimensionMismatch, Overflow; accessors return Option. |
+| [ctr:MATRIX-SYMMETRY](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`matrix::Matrix::is_symmetric` | O(n^2) comparisons for n-by-n square, O(1) storage. | No error; false for nonsquare. |
+| [ctr:MATRIX-QUAD](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`matrix::Matrix::quadratic` | O(n^2) arithmetic, O(1) auxiliary storage. | DimensionMismatch or Overflow. |
+| [ctr:GRAM-TYPE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`gram::Gram2` | O(1) fixed-width operations and storage; no allocation. | No error for construction/access. |
+| [ctr:GRAM-DET](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`gram::Gram2::determinant` | O(1) fixed-width operations and storage; no allocation. | Overflow may occur before cancellation. |
+| [ctr:GRAM-CROSS](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`gram::weighted_inner_product` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
+| [ctr:GRAM-WEIGHTED](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`gram::weighted_gram` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
+| [ctr:ENERGY-SQUARE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`energy::weighted_square_sum` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
+| [ctr:ENERGY-POSITIVE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`energy::weighted_positive_square_sum` | O(n) checked operations, O(1) auxiliary storage, no allocation. | DimensionMismatch or Overflow. |
+| [ctr:CERT-INT-PD-001](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`certificate::verify_positive_factor` | O(n^2(m+1)) arithmetic and O(1) auxiliary storage for n-by-m factor. | DimensionMismatch, InvalidDomain, Overflow. |
+| [ctr:CERT-INT-WITNESS](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`certificate::verify_nonpositive_witness` | O(n^2) arithmetic, O(1) auxiliary storage. | DimensionMismatch, InvalidDomain, Overflow. |
+| [ctr:RATIONAL-TYPE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`rational::Rational` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | InvalidDomain for nonpositive denominator; no invalid stored state; formatting may return fmt::Error. |
+| [ctr:RATIONAL-ADD](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`rational::Rational::checked_add` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result. |
+| [ctr:RATIONAL-SUB](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`rational::Rational::checked_sub` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result. |
+| [ctr:RATIONAL-MUL](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`rational::Rational::checked_mul` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result. |
+| [ctr:RATIONAL-DIV](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`rational::Rational::checked_div` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result; InvalidDomain for zero divisor. |
+| [ctr:RATIONAL-NEG](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`rational::Rational::checked_neg` | O(log B) Euclidean normalization steps for component magnitude B, fixed-width storage; no allocation. | Overflow on unrepresentable result. |
+| [ctr:INTERVAL-TYPE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`interval::Interval` | Constant number of bounded rational operations; fixed-width storage; no allocation. | InvalidDomain for reversed endpoints. |
+| [ctr:INTERVAL-ADD](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`interval::Interval::checked_add` | Constant number of bounded rational operations; fixed-width storage; no allocation. | Overflow on unrepresentable endpoint or intermediate. |
+| [ctr:INTERVAL-SUB](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`interval::Interval::checked_sub` | Constant number of bounded rational operations; fixed-width storage; no allocation. | Overflow on unrepresentable endpoint or intermediate. |
+| [ctr:INTERVAL-MUL](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`interval::Interval::checked_mul` | Constant number of bounded rational operations; fixed-width storage; no allocation. | Overflow on unrepresentable endpoint or intermediate. |
+| [ctr:INTERVAL-DIV](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/core.md)<br>`interval::Interval::checked_div` | Constant number of bounded rational operations; fixed-width storage; no allocation. | Overflow on unrepresentable endpoint or intermediate; InvalidDomain if divisor contains zero. |
+| [ctr:PLANNED-POLYNOMIAL](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/polynomial.md)<br>`polynomial::evaluate` | O(input length) checked operations; O(1) auxiliary storage. | Overflow. |
+| [ctr:PLANNED-BASIS](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/polynomial.md)<br>`basis::check_polynomial_constraints` | Sum of derivative evaluation costs plus linear constraint overhead; O(1) auxiliary storage. | DimensionMismatch or Overflow; false is not an arithmetic error. |
+| [ctr:PLANNED-BLOCK](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/block_schur.md)<br>`block::assemble` | O(1+output size) operations; O(1) auxiliary storage. | DimensionMismatch or Overflow. All shape checks precede writes. |
+| [ctr:PLANNED-SCHUR](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/block_schur.md)<br>`schur::check_response` | O(1+m*p*(n+1)) checked operations; O(1) storage; empty result constant. | DimensionMismatch or Overflow; no early false masking later arithmetic failure. |
+| [ctr:PLANNED-TREE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/tree.md)<br>`tree::value` | O(n) work, n usize plus n Rational workspace entries, O(1) additional storage; constant stack, independent of delay. | DimensionMismatch, InvalidDomain or checked depth Overflow; no cost arithmetic overflow. |
+| [ctr:RAT-DOT](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`numeric::rational_dot` | O(n) checked operations, O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
+| [ctr:RAT-MATRIX-VIEW](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`matrix::RationalMatrix` | O(1) fixed-width operations and auxiliary storage. No heap allocation. | DimensionMismatch, Overflow for constructor; out-of-bounds get returns None. |
+| [ctr:RAT-MATRIX-SYM](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`matrix::RationalMatrix::is_symmetric` | O(n^2) comparisons for square, O(1) otherwise; O(1) auxiliary storage. No heap allocation. | Infallible boolean on validated view. |
+| [ctr:RAT-MATRIX-QUAD](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`matrix::RationalMatrix::quadratic` | O(n^2) checked operations and O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
+| [ctr:RAT-MATRIX-MUL](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`matrix::RationalMatrix::mul_into` | O(m*n*k + m*n) checked operations, O(1) auxiliary storage; empty output O(1). No heap allocation. | DimensionMismatch, Overflow; validation before writes. |
+| [ctr:RAT-GRAM-TYPE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`gram::RationalGram2` | O(1) storage and access. No heap allocation. | No arithmetic errors for storing represented fields. |
+| [ctr:RAT-GRAM-DET](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`gram::RationalGram2::determinant` | O(1) checked operations and auxiliary storage. No heap allocation. | Overflow. |
+| [ctr:RAT-GRAM-CROSS](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`gram::rational_weighted_inner_product` | O(n) checked operations, O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
+| [ctr:RAT-GRAM-WEIGHTED](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`gram::rational_weighted_gram` | O(n) checked operations, three passes, O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
+| [ctr:RAT-GRAM-MINORS](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`gram::rational_ordered_minors` | O(n^2) checked operations, O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
+| [ctr:RAT-GRAM-NONNEG](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`gram::rational_nonnegative_gram_determinant` | O(n) checked operations and O(1) auxiliary storage. No heap allocation. | DimensionMismatch before InvalidDomain for a negative weight; Overflow after validation. |
+| [ctr:RAT-ENERGY-SQUARE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`energy::rational_weighted_square_sum` | O(n) checked operations and O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
+| [ctr:RAT-ENERGY-POSITIVE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`energy::rational_weighted_positive_square_sum` | O(n) checked operations and O(1) auxiliary storage. No heap allocation. | DimensionMismatch, Overflow. |
+| [ctr:RAT-ENERGY-SIGNED](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/extended_algebra.md)<br>`energy::rational_signed_energy` | O(n) checked operations, O(1) auxiliary storage; no materialized vector. No heap allocation. | DimensionMismatch, Overflow. |
+| [ctr:CERT-RAT-PD-001](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/rational_certificates.md)<br>`certificate::verify_rational_positive_factor` | O(n^2(m+1)) checked rational operations including validation for n-by-n A and n-by-m R; O(1) auxiliary storage, no materialized residual or Gram matrix and no allocation. | DimensionMismatch for incompatible shapes/length; InvalidDomain for failed mathematical premise; Overflow for unrepresentable intermediate. Errors never produce a verdict. |
+| [ctr:CERT-RAT-WITNESS](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/rational_certificates.md)<br>`certificate::verify_rational_nonpositive_witness` | O(n^2) checked rational operations including symmetry and nonzero-vector validation; O(1) auxiliary storage, no allocation. | DimensionMismatch for incompatible shapes/length; InvalidDomain for failed mathematical premise; Overflow for unrepresentable intermediate. Errors never produce a verdict. |
+| [ctr:POLY-DEGREE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/polynomial.md)<br>`polynomial::degree` | O(input length) comparisons; O(1) auxiliary storage. | No arithmetic error; returns Option<usize>. |
+| [ctr:POLY-DERIV-AT](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/polynomial.md)<br>`polynomial::evaluate_derivative` | O(input length + (L-k)*(k+1)) for order k<L, O(input length) otherwise; O(1) auxiliary storage. | Overflow including coefficient multiplication or checked factor conversion. |
+| [ctr:POLY-DERIV](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/polynomial.md)<br>`polynomial::derivative_into` | O(input length) operations; O(1) auxiliary storage excluding output. | DimensionMismatch or Overflow. |
+| [ctr:POLY-ADD](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/polynomial.md)<br>`polynomial::add_into` | O(sum of input lengths) operations; O(1) auxiliary storage excluding output. | DimensionMismatch or Overflow. |
+| [ctr:POLY-MUL](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/polynomial.md)<br>`polynomial::multiply_into` | O(sum of input lengths + product of effective lengths + output length) operations; O(1) auxiliary storage excluding output. | DimensionMismatch or Overflow including output size. |
+| [ctr:POLY-INTERPOLATE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/polynomial.md)<br>`polynomial::interpolate_into` | O(n^2) operations; n caller scratch entries and n output entries; O(1) additional storage. | DimensionMismatch, InvalidDomain for duplicate nodes, Overflow for unrepresentable intermediate. |
+| [ctr:POLY-COORD-NORM](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/polynomial.md)<br>`basis::coordinate_norm_squared` | O(r*c+r) operations for nonempty shape; constant after validation for empty shape; O(1) auxiliary storage. | DimensionMismatch or Overflow. |
+| [ctr:BLOCK-EXTRACT](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/block_schur.md)<br>`block::extract_into` | O(1+output size) operations; O(1) auxiliary storage. | DimensionMismatch or Overflow. All validation precedes writes. |
+| [ctr:SCHUR-CHECK](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/block_schur.md)<br>`schur::check_schur_complement` | O(1+n^2+p^2+n^2*p+n*p^2) checked operations; O(1) storage. | DimensionMismatch, InvalidDomain, Overflow; both equalities evaluated on valid domains. |
+| [ctr:TREE-NODE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/tree.md)<br>`tree::Node` | O(1) work and storage. | Infallible representation of supplied fields. |
+| [ctr:TREE-VALIDATE](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/tree.md)<br>`tree::validate` | O(n) work, n caller-owned usize entries, O(1) additional storage; constant stack. | DimensionMismatch, InvalidDomain or checked depth Overflow. |
+| [ctr:TREE-COVER](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/tree.md)<br>`tree::can_cover` | O(n) work and same two n-element workspaces; O(1) additional storage. | Same errors as value; invalid data never false. |
+| [ctr:TREE-HIGH-PATH](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/soundness/tree.md)<br>`tree::has_high_path` | O(n) work and same two n-element workspaces; O(1) additional storage. | Same errors as value; invalid data never false. |
 
-All selected contracts and type members remain pre-release; this inventory is a candidate review packet, not an independent API-stability decision. See [release qualification](RELEASE_QUALIFICATION.md).
+All selected contracts and type members remain pre-release; the index is not an independent API-stability decision. See [release qualification](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/docs/RELEASE_QUALIFICATION.md).
 
-## Release-candidate freeze
 
-The 1.0.0-rc.1 candidate retains all 14 exact core module blobs and 161 source-authored API census entries, together with all 63 operation contracts. See [release_scope.json](../verification/release_scope.json) and [release admission](RELEASE_CHECKLIST.md). No source signature, representation or arithmetic body changed from the v0.9 basis. The API inventory is proposed stable scope only, not a guarantee of ABI, layout, debug formatting, hash digest, or independent admission. The final review must inspect the actual exported interface and preserve every documented error and workspace obligation.
+## Complete public declaration index
+
+For actual compiler-facing signatures, generate Rustdoc with `cargo +1.85.1 doc --offline --locked --no-deps`. Open `target/doc/riemann_encabulator/index.html`. Each listed item also links to the actual included source file. Function and method names denote 73 callables; traits, fields, variants, constants, types, module declarations and the root re-export are separate entries. Trait rows are implementation labels, not callable Rust syntax. Contract IDs refer to the operation contracts above and the [mathematical foundations index](MATHEMATICAL_FOUNDATIONS.md). `PLANNED-*` identifiers retained by the registry are implemented contracts, not feature promises.
+
+<!-- api-index: begin -->
+| Kind | Public symbol | Contract | Source |
+| --- | --- | --- | --- |
+| `function` | `riemann_encabulator::basis::check_polynomial_constraints` | `ctr:PLANNED-BASIS` | [src/basis.rs](../src/basis.rs) |
+| `function` | `riemann_encabulator::basis::coordinate_norm_squared` | `ctr:POLY-COORD-NORM` | [src/basis.rs](../src/basis.rs) |
+| `function` | `riemann_encabulator::block::assemble` | `ctr:PLANNED-BLOCK` | [src/block.rs](../src/block.rs) |
+| `function` | `riemann_encabulator::block::extract_into` | `ctr:BLOCK-EXTRACT` | [src/block.rs](../src/block.rs) |
+| `enum` | `riemann_encabulator::certificate::Verdict` | `ctr:VERDICT-TYPE` | [src/certificate.rs](../src/certificate.rs) |
+| `function` | `riemann_encabulator::certificate::verify_nonpositive_witness` | `ctr:CERT-INT-WITNESS` | [src/certificate.rs](../src/certificate.rs) |
+| `function` | `riemann_encabulator::certificate::verify_positive_factor` | `ctr:CERT-INT-PD-001` | [src/certificate.rs](../src/certificate.rs) |
+| `function` | `riemann_encabulator::certificate::verify_rational_nonpositive_witness` | `ctr:CERT-RAT-WITNESS` | [src/certificate.rs](../src/certificate.rs) |
+| `function` | `riemann_encabulator::certificate::verify_rational_positive_factor` | `ctr:CERT-RAT-PD-001` | [src/certificate.rs](../src/certificate.rs) |
+| `trait` | `riemann_encabulator::certificate::Verdict [Clone]` | `ctr:VERDICT-TYPE` | [src/certificate.rs](../src/certificate.rs) |
+| `trait` | `riemann_encabulator::certificate::Verdict [Copy]` | `ctr:VERDICT-TYPE` | [src/certificate.rs](../src/certificate.rs) |
+| `trait` | `riemann_encabulator::certificate::Verdict [Debug]` | `ctr:VERDICT-TYPE` | [src/certificate.rs](../src/certificate.rs) |
+| `trait` | `riemann_encabulator::certificate::Verdict [Eq]` | `ctr:VERDICT-TYPE` | [src/certificate.rs](../src/certificate.rs) |
+| `trait` | `riemann_encabulator::certificate::Verdict [PartialEq]` | `ctr:VERDICT-TYPE` | [src/certificate.rs](../src/certificate.rs) |
+| `variant` | `riemann_encabulator::certificate::Verdict::Certified` | `ctr:VERDICT-TYPE` | [src/certificate.rs](../src/certificate.rs) |
+| `variant` | `riemann_encabulator::certificate::Verdict::Inconclusive` | `ctr:VERDICT-TYPE` | [src/certificate.rs](../src/certificate.rs) |
+| `variant` | `riemann_encabulator::certificate::Verdict::Refuted` | `ctr:VERDICT-TYPE` | [src/certificate.rs](../src/certificate.rs) |
+| `function` | `riemann_encabulator::energy::rational_signed_energy` | `ctr:RAT-ENERGY-SIGNED` | [src/energy.rs](../src/energy.rs) |
+| `function` | `riemann_encabulator::energy::rational_weighted_positive_square_sum` | `ctr:RAT-ENERGY-POSITIVE` | [src/energy.rs](../src/energy.rs) |
+| `function` | `riemann_encabulator::energy::rational_weighted_square_sum` | `ctr:RAT-ENERGY-SQUARE` | [src/energy.rs](../src/energy.rs) |
+| `function` | `riemann_encabulator::energy::weighted_positive_square_sum` | `ctr:ENERGY-POSITIVE` | [src/energy.rs](../src/energy.rs) |
+| `function` | `riemann_encabulator::energy::weighted_square_sum` | `ctr:ENERGY-SQUARE` | [src/energy.rs](../src/energy.rs) |
+| `enum` | `riemann_encabulator::Error` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `trait` | `riemann_encabulator::Error [Clone]` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `trait` | `riemann_encabulator::Error [Copy]` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `trait` | `riemann_encabulator::Error [core::error::Error]` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `trait` | `riemann_encabulator::Error [core::fmt::Display]` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `trait` | `riemann_encabulator::Error [Debug]` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `trait` | `riemann_encabulator::Error [Eq]` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `trait` | `riemann_encabulator::Error [PartialEq]` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `variant` | `riemann_encabulator::Error::DimensionMismatch` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `variant` | `riemann_encabulator::Error::InvalidDomain` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `variant` | `riemann_encabulator::Error::Overflow` | `ctr:ERROR-TYPE` | [src/error.rs](../src/error.rs) |
+| `field` | `riemann_encabulator::gram::Gram2::aa` | `ctr:GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `field` | `riemann_encabulator::gram::Gram2::ab` | `ctr:GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `field` | `riemann_encabulator::gram::Gram2::bb` | `ctr:GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `field` | `riemann_encabulator::gram::RationalGram2::aa` | `ctr:RAT-GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `field` | `riemann_encabulator::gram::RationalGram2::ab` | `ctr:RAT-GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `field` | `riemann_encabulator::gram::RationalGram2::bb` | `ctr:RAT-GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `function` | `riemann_encabulator::gram::rational_nonnegative_gram_determinant` | `ctr:RAT-GRAM-NONNEG` | [src/gram.rs](../src/gram.rs) |
+| `function` | `riemann_encabulator::gram::rational_ordered_minors` | `ctr:RAT-GRAM-MINORS` | [src/gram.rs](../src/gram.rs) |
+| `function` | `riemann_encabulator::gram::rational_weighted_gram` | `ctr:RAT-GRAM-WEIGHTED` | [src/gram.rs](../src/gram.rs) |
+| `function` | `riemann_encabulator::gram::rational_weighted_inner_product` | `ctr:RAT-GRAM-CROSS` | [src/gram.rs](../src/gram.rs) |
+| `function` | `riemann_encabulator::gram::weighted_gram` | `ctr:GRAM-WEIGHTED` | [src/gram.rs](../src/gram.rs) |
+| `function` | `riemann_encabulator::gram::weighted_inner_product` | `ctr:GRAM-CROSS` | [src/gram.rs](../src/gram.rs) |
+| `method` | `riemann_encabulator::gram::Gram2::determinant` | `ctr:GRAM-DET` | [src/gram.rs](../src/gram.rs) |
+| `method` | `riemann_encabulator::gram::RationalGram2::determinant` | `ctr:RAT-GRAM-DET` | [src/gram.rs](../src/gram.rs) |
+| `struct` | `riemann_encabulator::gram::Gram2` | `ctr:GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `struct` | `riemann_encabulator::gram::RationalGram2` | `ctr:RAT-GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::Gram2 [Clone]` | `ctr:GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::Gram2 [Copy]` | `ctr:GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::Gram2 [Debug]` | `ctr:GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::Gram2 [Eq]` | `ctr:GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::Gram2 [PartialEq]` | `ctr:GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::RationalGram2 [Clone]` | `ctr:RAT-GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::RationalGram2 [Copy]` | `ctr:RAT-GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::RationalGram2 [Debug]` | `ctr:RAT-GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::RationalGram2 [Eq]` | `ctr:RAT-GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `trait` | `riemann_encabulator::gram::RationalGram2 [PartialEq]` | `ctr:RAT-GRAM-TYPE` | [src/gram.rs](../src/gram.rs) |
+| `method` | `riemann_encabulator::interval::Interval::checked_add` | `ctr:INTERVAL-ADD` | [src/interval.rs](../src/interval.rs) |
+| `method` | `riemann_encabulator::interval::Interval::checked_div` | `ctr:INTERVAL-DIV` | [src/interval.rs](../src/interval.rs) |
+| `method` | `riemann_encabulator::interval::Interval::checked_mul` | `ctr:INTERVAL-MUL` | [src/interval.rs](../src/interval.rs) |
+| `method` | `riemann_encabulator::interval::Interval::checked_sub` | `ctr:INTERVAL-SUB` | [src/interval.rs](../src/interval.rs) |
+| `method` | `riemann_encabulator::interval::Interval::contains` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `method` | `riemann_encabulator::interval::Interval::lower` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `method` | `riemann_encabulator::interval::Interval::new` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `method` | `riemann_encabulator::interval::Interval::point` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `method` | `riemann_encabulator::interval::Interval::upper` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `struct` | `riemann_encabulator::interval::Interval` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `trait` | `riemann_encabulator::interval::Interval [Clone]` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `trait` | `riemann_encabulator::interval::Interval [Copy]` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `trait` | `riemann_encabulator::interval::Interval [Debug]` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `trait` | `riemann_encabulator::interval::Interval [Eq]` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `trait` | `riemann_encabulator::interval::Interval [PartialEq]` | `ctr:INTERVAL-TYPE` | [src/interval.rs](../src/interval.rs) |
+| `module` | `riemann_encabulator::basis` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::block` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::certificate` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::energy` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::gram` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::interval` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::matrix` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::numeric` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::polynomial` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::rational` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::schur` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `module` | `riemann_encabulator::tree` | `module-export` | [src/lib.rs](../src/lib.rs) |
+| `reexport` | `riemann_encabulator::Error` | `ctr:ERROR-TYPE` | [src/lib.rs](../src/lib.rs) |
+| `method` | `riemann_encabulator::matrix::Matrix::cols` | `ctr:MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::Matrix::get` | `ctr:MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::Matrix::is_symmetric` | `ctr:MATRIX-SYMMETRY` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::Matrix::new` | `ctr:MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::Matrix::quadratic` | `ctr:MATRIX-QUAD` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::Matrix::row` | `ctr:MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::Matrix::rows` | `ctr:MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::RationalMatrix::cols` | `ctr:RAT-MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::RationalMatrix::get` | `ctr:RAT-MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::RationalMatrix::is_symmetric` | `ctr:RAT-MATRIX-SYM` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::RationalMatrix::mul_into` | `ctr:RAT-MATRIX-MUL` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::RationalMatrix::new` | `ctr:RAT-MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::RationalMatrix::quadratic` | `ctr:RAT-MATRIX-QUAD` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::RationalMatrix::rows` | `ctr:RAT-MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `method` | `riemann_encabulator::matrix::RationalMatrix::transpose` | `ctr:RAT-MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `struct` | `riemann_encabulator::matrix::Matrix` | `ctr:MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `struct` | `riemann_encabulator::matrix::RationalMatrix` | `ctr:RAT-MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `trait` | `riemann_encabulator::matrix::Matrix [Clone]` | `ctr:MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `trait` | `riemann_encabulator::matrix::Matrix [Copy]` | `ctr:MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `trait` | `riemann_encabulator::matrix::Matrix [Debug]` | `ctr:MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `trait` | `riemann_encabulator::matrix::RationalMatrix [Clone]` | `ctr:RAT-MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `trait` | `riemann_encabulator::matrix::RationalMatrix [Copy]` | `ctr:RAT-MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `trait` | `riemann_encabulator::matrix::RationalMatrix [Debug]` | `ctr:RAT-MATRIX-VIEW` | [src/matrix.rs](../src/matrix.rs) |
+| `function` | `riemann_encabulator::numeric::add` | `ctr:NUM-ADD` | [src/numeric.rs](../src/numeric.rs) |
+| `function` | `riemann_encabulator::numeric::dot` | `ctr:NUM-DOT` | [src/numeric.rs](../src/numeric.rs) |
+| `function` | `riemann_encabulator::numeric::mul` | `ctr:NUM-MUL` | [src/numeric.rs](../src/numeric.rs) |
+| `function` | `riemann_encabulator::numeric::rational_dot` | `ctr:RAT-DOT` | [src/numeric.rs](../src/numeric.rs) |
+| `function` | `riemann_encabulator::numeric::square` | `ctr:NUM-SQUARE` | [src/numeric.rs](../src/numeric.rs) |
+| `function` | `riemann_encabulator::numeric::sub` | `ctr:NUM-SUB` | [src/numeric.rs](../src/numeric.rs) |
+| `function` | `riemann_encabulator::polynomial::add_into` | `ctr:POLY-ADD` | [src/polynomial.rs](../src/polynomial.rs) |
+| `function` | `riemann_encabulator::polynomial::degree` | `ctr:POLY-DEGREE` | [src/polynomial.rs](../src/polynomial.rs) |
+| `function` | `riemann_encabulator::polynomial::derivative_into` | `ctr:POLY-DERIV` | [src/polynomial.rs](../src/polynomial.rs) |
+| `function` | `riemann_encabulator::polynomial::evaluate` | `ctr:PLANNED-POLYNOMIAL` | [src/polynomial.rs](../src/polynomial.rs) |
+| `function` | `riemann_encabulator::polynomial::evaluate_derivative` | `ctr:POLY-DERIV-AT` | [src/polynomial.rs](../src/polynomial.rs) |
+| `function` | `riemann_encabulator::polynomial::interpolate_into` | `ctr:POLY-INTERPOLATE` | [src/polynomial.rs](../src/polynomial.rs) |
+| `function` | `riemann_encabulator::polynomial::multiply_into` | `ctr:POLY-MUL` | [src/polynomial.rs](../src/polynomial.rs) |
+| `constant` | `riemann_encabulator::rational::Rational::ONE` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `constant` | `riemann_encabulator::rational::Rational::ZERO` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `method` | `riemann_encabulator::rational::Rational::checked_add` | `ctr:RATIONAL-ADD` | [src/rational.rs](../src/rational.rs) |
+| `method` | `riemann_encabulator::rational::Rational::checked_div` | `ctr:RATIONAL-DIV` | [src/rational.rs](../src/rational.rs) |
+| `method` | `riemann_encabulator::rational::Rational::checked_mul` | `ctr:RATIONAL-MUL` | [src/rational.rs](../src/rational.rs) |
+| `method` | `riemann_encabulator::rational::Rational::checked_neg` | `ctr:RATIONAL-NEG` | [src/rational.rs](../src/rational.rs) |
+| `method` | `riemann_encabulator::rational::Rational::checked_sub` | `ctr:RATIONAL-SUB` | [src/rational.rs](../src/rational.rs) |
+| `method` | `riemann_encabulator::rational::Rational::denominator` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `method` | `riemann_encabulator::rational::Rational::from_integer` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `method` | `riemann_encabulator::rational::Rational::new` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `method` | `riemann_encabulator::rational::Rational::numerator` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `struct` | `riemann_encabulator::rational::Rational` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `trait` | `riemann_encabulator::rational::Rational [Clone]` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `trait` | `riemann_encabulator::rational::Rational [Copy]` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `trait` | `riemann_encabulator::rational::Rational [core::fmt::Display]` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `trait` | `riemann_encabulator::rational::Rational [Debug]` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `trait` | `riemann_encabulator::rational::Rational [Eq]` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `trait` | `riemann_encabulator::rational::Rational [Hash]` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `trait` | `riemann_encabulator::rational::Rational [Ord]` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `trait` | `riemann_encabulator::rational::Rational [PartialEq]` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `trait` | `riemann_encabulator::rational::Rational [PartialOrd]` | `ctr:RATIONAL-TYPE` | [src/rational.rs](../src/rational.rs) |
+| `function` | `riemann_encabulator::schur::check_response` | `ctr:PLANNED-SCHUR` | [src/schur.rs](../src/schur.rs) |
+| `function` | `riemann_encabulator::schur::check_schur_complement` | `ctr:SCHUR-CHECK` | [src/schur.rs](../src/schur.rs) |
+| `enum` | `riemann_encabulator::tree::Node` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `field` | `riemann_encabulator::tree::Node::Fork::cost` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `field` | `riemann_encabulator::tree::Node::Fork::left` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `field` | `riemann_encabulator::tree::Node::Fork::right` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `function` | `riemann_encabulator::tree::can_cover` | `ctr:TREE-COVER` | [src/tree.rs](../src/tree.rs) |
+| `function` | `riemann_encabulator::tree::has_high_path` | `ctr:TREE-HIGH-PATH` | [src/tree.rs](../src/tree.rs) |
+| `function` | `riemann_encabulator::tree::validate` | `ctr:TREE-VALIDATE` | [src/tree.rs](../src/tree.rs) |
+| `function` | `riemann_encabulator::tree::value` | `ctr:PLANNED-TREE` | [src/tree.rs](../src/tree.rs) |
+| `trait` | `riemann_encabulator::tree::Node [Clone]` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `trait` | `riemann_encabulator::tree::Node [Copy]` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `trait` | `riemann_encabulator::tree::Node [Debug]` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `trait` | `riemann_encabulator::tree::Node [Eq]` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `trait` | `riemann_encabulator::tree::Node [PartialEq]` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `variant` | `riemann_encabulator::tree::Node::Fork` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+| `variant` | `riemann_encabulator::tree::Node::Leaf` | `ctr:TREE-NODE` | [src/tree.rs](../src/tree.rs) |
+<!-- api-index: end -->
+
+Use the [cookbook](COOKBOOK.md) for executable examples and the [workspace guide](guide/08-errors-and-resources.md) before allocating buffers. No ABI, layout, debug text, hash digest or stable admission is promised by this candidate.

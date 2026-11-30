@@ -23,3 +23,7 @@ No checkbox in an authored document or structurally reconciled record counts as 
 ## Additional mandatory technical checks
 
 The four additional E5 checks are described in [complete qualification](COMPLETE_QUALIFICATION.md). Require actual successful archive reconciliation (both Python modes), compiler-derived public API audit, external consumer debug/release execution on all three platforms, and isolated reproduction, plus actual completion of the final technical reporter. Do not treat an intermediate DOWNSTREAM_PENDING entry as a completed check. All independent review and authorization requirements above remain unchanged.
+
+## Consumer package and documentation acceptance
+
+Require the exact allowlisted local Cargo archive, safe inspection of actual members and payload bytes, packaged links, 18 canonical complete recipe programs on all three hosts and both profiles, and final reporter reconciliation of the six recipe inventories. Keep all original contract and control checks. Require the independent [cold-start usability review](INDEPENDENT_REVIEW.md#cold-start-usability-review) before final presentation acceptance. No documentation-only change inherits old candidate evidence or authorizes publication.

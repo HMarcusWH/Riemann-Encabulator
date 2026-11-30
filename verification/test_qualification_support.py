@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 import final_qualification as final
+import check_docs as documentation
 import qualification_support as q
 import reconcile_evidence as replay
 import review_bundle as bundle
@@ -94,16 +95,20 @@ class RunControls(unittest.TestCase):
                      (x["kind"], x["symbol"]) for x in inventory)], "function_shapes": spec["functions"],
                      "field_types": spec["fields"], "constant_types": spec["constants"],
                      "variant_shapes": spec["variants"], "format_version": 41, "nightly": spec["nightly"]}}
+        package_paths = sorted(documentation.package_paths(q.ROOT, documentation.inventory(q.ROOT)))
+        recipe_records = documentation.recipe_records(q.ROOT)
         hosts = {"linux": "x86_64-unknown-linux-gnu", "windows": "x86_64-pc-windows-msvc", "macos": "aarch64-apple-darwin"}
         for host, triple in hosts.items():
             details["consumer-" + host] = {
                 "rustc": f"rustc 1.85.1 (fixture)\nhost: {triple}\nrelease: 1.85.1\n",
                 "signature_probes": sorted(x["symbol"] for x in inventory if x["kind"] in {"function", "method"}),
                 "trait_probes": sorted(x["symbol"] for x in inventory if x["kind"] == "trait"),
+                "package_paths": package_paths,
+                "package_archive": {"paths": package_paths, "archive_paths": sorted(package_paths + ["Cargo.toml.orig", ".cargo_vcs_info.json"]), "sha256": "a" * 64, "size_bytes": 100},
                 "dependency_packages": 2, "privacy_controls": [
                     {"probe": "private-module", "diagnostic": "E0603"}, {"probe": "private-fields", "diagnostic": "E0451"}],
                 "profiles": [{"profile": profile, "contract_ids": sorted(reg.contracts), "reference_ids": sorted(cases),
-                              "control_ids": sorted(controls), "tests": probe_tests} for profile in ("debug", "release")]}
+                              "control_ids": sorted(controls), "tests": probe_tests, "recipes": recipe_records} for profile in ("debug", "release")]}
         details["reproduction"] = {"rustc": details["consumer-linux"]["rustc"],
             "reference_modes": ["normal", "optimized"], "graph_sha256": self.ctx["graph_sha256"],
             "checks": ["api", "graph", "source", "package", "library", "doctests"],
@@ -116,6 +121,9 @@ class RunControls(unittest.TestCase):
             lambda d: d["consumer-windows"]["profiles"].pop(),
             lambda d: d["consumer-linux"]["profiles"][0]["contract_ids"].pop(),
             lambda d: d["consumer-macos"].update(privacy_controls=[]),
+            lambda d: d["consumer-linux"]["profiles"][0]["recipes"].pop(),
+            lambda d: d["consumer-windows"]["package_archive"]["archive_paths"].append("verification/internal.py"),
+            lambda d: d["consumer-macos"]["profiles"][1]["recipes"][0].update(stdout_sha256="b" * 64),
             lambda d: d["reproduction"].update(graph_sha256="0" * 64),
         ):
             bad = copy.deepcopy(details)

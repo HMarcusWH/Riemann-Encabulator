@@ -1,0 +1,81 @@
+# 8. Errors, resources and integration
+
+[Documentation home](../README.md) · [API](../API.md) · [Mathematical foundations](../MATHEMATICAL_FOUNDATIONS.md)
+
+## Read the result before using the value
+
+The crate-root Error enum has three variants. It implements Display and core::error::Error, and is re-exported as `riemann_encabulator::Error`; the defining error module is private.
+
+| Outcome | Meaning |
+| --- | --- |
+| Err(Error::DimensionMismatch) | Incompatible dimensions or exact buffer lengths |
+| Err(Error::InvalidDomain) | A required mathematical premise is false |
+| Err(Error::Overflow) | A required bounded arithmetic value, conversion or shape computation cannot be represented |
+| None | Access outside a validated matrix, or the absence of polynomial degree for zero |
+| Ok(false) | The checked supplied equality, constraint or threshold is false |
+| Ok(Verdict::Inconclusive) | The supplied factor/witness did not establish the target conclusion |
+
+A successful checked arithmetic result is exact for its represented finite input. Overflow is not a numerical result; a representable final answer can still require an unrepresentable intermediate.
+
+### Handle invalid buffers and bounded arithmetic
+
+This example checks two common failures without treating them as approximate answers. It also shows an intentional interval reciprocal limitation.
+
+<!-- recipe: error-and-workspace -->
+```rust
+use riemann_encabulator::{interval::Interval, matrix::RationalMatrix,
+    rational::Rational as Q, Error};
+
+fn main() -> Result<(), Error> {
+    let a_data = [Q::ONE];
+    let a = RationalMatrix::new(1, 1, &a_data)?;
+    let mut wrong = [Q::ONE; 2];
+    let shape_error = a.mul_into(a, &mut wrong);
+    assert_eq!(shape_error, Err(Error::DimensionMismatch));
+    assert_eq!(wrong, [Q::ONE; 2]);
+    let min = Q::from_integer(i64::MIN);
+    assert_eq!(min.checked_div(min)?, Q::ONE);
+    let range = Interval::point(min);
+    assert_eq!(range.checked_div(range), Err(Error::Overflow));
+    println!("wrong output shape: {}", shape_error.unwrap_err());
+    println!("interval reciprocal: {}", Error::Overflow);
+    Ok(())
+}
+```
+
+Expected output:
+
+```text
+wrong output shape: dimension mismatch
+interval reciprocal: arithmetic overflow
+```
+
+The scalar quotient MIN/MIN is representable. The interval algorithm first constructs a reciprocal, whose denominator 2^63 cannot be stored. Do not retry by weakening the exact representation or ignoring the error.
+
+## Allocate exactly what the operation needs
+
+Let L(a) denote the effective coefficient length of polynomial a, ignoring trailing zeros. For a zero polynomial, L=0. All dimensions below describe counts of entries, not bytes.
+
+| Operation | Exact output | Scratch or other workspace |
+| --- | --- | --- |
+| RationalMatrix::mul_into | m*n for m-by-k and k-by-n | None |
+| polynomial::derivative_into | max(L(a)-1,0) | None |
+| polynomial::add_into | max(L(a),L(b)) | None |
+| polynomial::multiply_into | 0 if either L=0, otherwise L(a)+L(b)-1 | None |
+| polynomial::interpolate_into | n Rational | n Rational |
+| block::assemble | (a.rows+c.rows)*(a.cols+b.cols) Rational | None |
+| block::extract_into | rows*cols Rational | None |
+| tree::validate | n usize depths | None beyond depths |
+| tree::value / can_cover / has_high_path | n Rational values | n usize depths |
+
+For dynamic sizes, check the size arithmetic in the consumer as well. If the application has a heap, it can allocate a Vec and pass its mutable slice; the library itself requires no heap. Fixed arrays work on the stack when their size is appropriate.
+
+Shape and length failures leave buffers unchanged where specified. Polynomial duplicate-node validation leaves both buffers unchanged. An arithmetic failure during matrix multiplication or polynomial writing can leave partial output: discard the entire result, and interpolation scratch as well. Tree topology failure can modify depths; neither workspace is accepted on failure. Block copying has all shape and bounds checks before writes.
+
+## no_std and portability
+
+The library does not use std or require an allocator. Borrow existing exact data and provide your own fixed-size or application-owned storage. The printing examples use a normal std binary; println! is not a core API requirement. In an embedded no_std library, the same computation can be exposed as a function returning Result, with the caller providing storage, error reporting and any necessary platform support.
+
+The development workflow tests hosted Linux, Windows and macOS and separately compiles the core for thumbv7em-none-eabi. A successful cross-compile does not establish execution on real hardware. Rust 1.85.0 is the minimum declared version; 1.85.1 is the pinned development compiler. The inspection-only nightly used in qualification is not required by consumers.
+
+O(1) auxiliary storage does not mean O(1) total storage; caller inputs and output buffers are separate. Fixed-width rational normalization takes a magnitude-dependent number of Euclidean steps. See [numerical contracts](../NUMERICS.md), [API resources](../API.md#resource-and-error-review), and [performance](../PERFORMANCE.md).

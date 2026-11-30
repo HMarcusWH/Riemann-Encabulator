@@ -10,9 +10,9 @@ The original three platform jobs, reference-and-portability, traceability and Ev
 | --- | --- |
 | Archive reconciliation | The original seven completed provider ZIPs; SHA-256, exact identity and complete historical-checkout review in normal and optimized Python; corruption, missing, digest and attempt controls |
 | Compiler API audit | Dated inspection-only nightly 2025-03-20, Rustdoc JSON format 41; exact public paths, nominal function/method type shapes, const/unsafe/async/ABI headers, fields, constants, variants and authored trait set; synthetic and blanket traits separated |
-| consumer (three hosts) | Separate Cargo package outside the checkout; staged tracked bytes from Cargo package list; exact version path dependency and only two resolved local packages; debug/release external executions of all frozen integration tests plus typed public-interface probes and expected privacy diagnostics |
+| consumer (three hosts) | Separate Cargo package outside the checkout; actual locally generated, inspected Cargo archive; exact version path dependency and only two resolved local packages; debug/release external executions of all frozen integration tests plus typed public-interface probes, expected privacy diagnostics and 18 executable guide programs per profile |
 | Clean reproduction | Fresh hosted runner and checkout, empty independent target and Cargo home, offline stable build/test; exact reference/control/test sets, normal/optimized references and graph/API validation, package/source policy and doctests; deterministic graph digest compared |
-| Final technical qualification | Twelve preceding jobs' actual provider results and all thirteen input ZIP identities; verifies six downstream record archives, matches original seven ZIP digests against the archive reconciliation record, compares scope and identities and publishes a distinct final record |
+| Final technical qualification | Twelve preceding jobs' actual provider results and all thirteen input ZIP identities; verifies six downstream record archives, matches original seven ZIP digests against the archive reconciliation record, compares scope, consumer archive and recipe evidence and identities, and writes a distinct final record |
 
 There are thirteen job instances, including the final reporter. Final output is a fourteenth artifact, not an input to its own verification. A downstream job never relies on an attestation of itself. The final job's actual conclusion and artifact receipt must be inspected separately.
 
@@ -26,4 +26,24 @@ The read-only Actions token is confined to the archive and final reporters. Arti
 
 After a successful run, inspect each job's actual results, the seven original ZIPs, the six downstream ZIPs and the final ZIP. The final record uses TECHNICALLY_QUALIFIED for successful technical checks only, and always retains BLOCKED / NOT_AUTHENTICATED and publication_authorized=false. If any gate fails, no successful final record is produced. Run a fresh full workflow if an attempt's original artifacts cannot be distinguished without mixing attempts.
 
-For a separate independent reproduction, select the exact tested commit and run the complete workflow on the supported runners, retain provider metadata and independently obtained original archive bytes, and follow [the review procedure](INDEPENDENT_REVIEW.md). The [release checklist](RELEASE_CHECKLIST.md) still requires independent contract dispositions, ownership, notice and licensing confirmation, registry name availability and explicit owner authorization. A stable version change requires fresh evidence.
+For a separate independent reproduction, select the exact tested commit and run the complete workflow on the supported runners, retain provider metadata and independently obtained original archive bytes, and follow [the review procedure](INDEPENDENT_REVIEW.md). The [release checklist](RELEASE_CHECKLIST.md) still requires independent contract dispositions, ownership, notice and licensing confirmation, registry name availability and explicit owner authorization. A stable version change requires fresh evidence.## Consumer package and docs
+
+The current consumer package uses an explicit Cargo include allowlist. It contains the library, ordinary examples, all frozen integration tests and fixtures, consumer guides/API/specification/proof index, notices and citation. Host verification scripts, registry data, historical build plans and reviewer documents are not distributed by default; their frozen contents remain available in Git by immutable links. The [documentation checker](../verification/check_docs.py) compares all 161 authored API entries, 63 contract rows, 31 source rows, their registered roles and source links, 21 located Lean declarations and the three updated manuscript archives. It also checks the exact 18 recipe IDs, cookbook links and local heading anchors.
+
+From a clean full development checkout with Python 3.12+ and the pinned Rust compiler:
+
+```sh
+python3 -B verification/check_docs.py
+python3 -B -O verification/check_docs.py
+python3 -B verification/test_docs.py
+python3 -B -O verification/test_docs.py
+cargo +1.85.1 package --list --offline --locked
+python3 -B verification/check_policy.py package
+```
+
+The package check invokes local Cargo packaging without uploading or enabling publication. It validates the allowlisted files, generated manifest/lockfile policy, original manifest, VCS identity when emitted, raw payload bytes and safe archive member inventory, extracts to an isolated directory and checks library, all targets and doctests there. The separate consumer matrix imports the inspected archive's unpacked source through a path dependency and uses a fresh offline lockfile/target directory. It extracts the 18 complete marked Markdown Rust programs from that package and compiles/runs each as a separate consumer binary in debug and release. Assertions and exact stdout must succeed. This is 108 intended recipe executions across the six consumer host/profile combinations. All original mathematical replay, signature/trait probes and compile-fail privacy checks remain required.
+
+The final reporter checks the exact expected package inventory and recipe source/output digest rows for each consumer profile, together with the original mathematical coverage. It does not claim that compressed archive bytes or timings must match between hosts. The archive SHA-256 and actual size are recorded as technical context for the inspected local file. No archive is uploaded to a crate registry. If local Cargo packaging fails, the technical gate fails; do not weaken the allowlist or publication restriction to bypass it.
+
+The repository links and consumer-package links are separate checks. Frozen soundness documents, source registries and research history remain unchanged, and consumer links to omitted authorities use immutable repository URLs. Independent review must still confirm provenance and usability, including the [cold-start procedure](INDEPENDENT_REVIEW.md#cold-start-usability-review).
+

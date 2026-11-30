@@ -1,8 +1,26 @@
 # Architecture — bounded finite mathematics and REKG-Lite
 
-The v0.2 crate remains independent of Lean at runtime. The nine source files implement bounded integer and rational operations, borrowed finite matrices, finite algebra, exact-data certificate checks, and rational intervals. The current certificate domain remains exact integer matrices. The [mathematical specification](SPEC.md), [numerical contracts](NUMERICS.md), and [operation-level argument](../verification/soundness/core.md) explain the limits.
+[Documentation home](README.md) · [Contributor guide](../CONTRIBUTING.md) · [Qualification](COMPLETE_QUALIFICATION.md)
 
-REKG-Lite implements the host-only traceability view specified in [BUILD_PLAN v1.3](BUILD_PLAN.md), §6.1. The four authored JSON registries are the sole structural input authority; the receipt schema documents the separate evidence format. The validator reads tracked source and registry identities, not a compiler call graph. Dependencies are conservative review links. A `DIRECT` anchor is a specialization candidate, not a formal Rust proof. Planned or deferred entries are not exported features.
+## Runtime library
+
+The single Rust library crate has 14 core source files. Twelve modules are public; lib.rs is the facade and error.rs defines the private module whose Error type is re-exported at the crate root.
+
+| Layer | Modules | Responsibilities |
+| --- | --- | --- |
+| Representation | numeric, rational, interval, matrix | Checked scalar arithmetic, canonical exact values, scalar bounds, borrowed finite matrix views |
+| Finite algebra | gram, energy, polynomial, basis | Weighted forms, polynomial expressions and coefficient-space constraints |
+| Exact verification | certificate, block, schur | Supplied-data positivity and nonpositive witnesses, block copies, supplied matrix identities |
+| Finite discrete mathematics | tree | Flat topology, delay, scalar recurrence and threshold predicates |
+| Facade and errors | lib.rs, error.rs | Public imports, Result/Option/verdict boundaries |
+
+The core has zero external Rust dependencies, no_std, forbidden unsafe code and no required heap allocation. Input views borrow caller-owned data; mutable output and scratch are supplied explicitly. See [API](API.md), [numerics](NUMERICS.md) and [errors and resources](guide/08-errors-and-resources.md). The library does not contain a Lean runtime, Python process, network access, generalized solver or full RH research engine.
+
+## Host-only tooling
+
+REKG-Lite is the structural traceability view specified by the immutable [audited build plan](BUILD_PLAN.md). Its registries bind source declarations, operation contracts, controls, API items and review gates. The validator reads tracked identities, not a compiler call graph. A DIRECT source anchor is mathematical correspondence, not formal verification of Rust.
+
+From a clean development checkout with Python 3.12 or newer:
 
 ```sh
 python3 -B verification/check_graph.py validate
@@ -13,6 +31,10 @@ python3 -B verification/check_graph.py status --out target/traceability
 python3 -B verification/test_graph.py
 ```
 
-Use Python 3.12+ from the repository root. Generated products are disposable, ignored files under `target/traceability/`. The completion marker binds canonical graph and summary bytes. A clean checkout binds the committed raw bytes of the six specified graph inputs. Dirty graphs are for navigation only. Explicitly staged, selected receipt JSON under ignored `target/receipts/` can be supplied with `status --receipts target/receipts`; do not mix competing current receipts. Read the [qualification procedure](FOUNDATION_QUALIFICATION.md) first. A well-shaped claimed PASS remains UNVERIFIED offline; missing and stale evidence remain separate. Never treat the exit code of a structurally successful report as release admission.
+Generated output is ignored under target/. Structural graph, primary run evidence, actual ZIP reconciliation, compiler inspection, external consumer replay, documentation recipe execution and clean reproduction are distinct checks. The final technical reporter joins completed preceding job outcomes without self-attestation. See [complete qualification](COMPLETE_QUALIFICATION.md).
 
-The graph assumes a trusted local working directory with no concurrent malicious filesystem changes. It rejects symlink paths, tracked output and unsafe destinations, and uses an exclusive writer lock and atomic product replacement. If a process crashes with a lock remaining, inspect the named generated directory and remove the stale lock only after confirming that no writer is active; rebuild before consuming products. It is not a security sandbox, a proof layer, a signal-processing engine, or a research routing system. No generated graph or receipt is part of the Rust runtime.
+The graph assumes a trusted local working directory without concurrent malicious filesystem changes. It rejects unsafe paths, symlinks and tracked output, with writer locks and atomic replacement. If a stale lock remains after a crash, confirm the absence of a writer before removing it and rebuilding. A structurally valid claimed receipt remains unauthenticated offline. Do not equate graph validity with independent review or release admission.
+
+## Distribution boundary
+
+The consumer crate ships source, examples, tests/fixtures, consumer documentation and notices. Host scripts, registries, build plans, historical review records and workflows remain in the development repository. Frozen proof and source files remain available by immutable links. See [consumer package policy](COMPLETE_QUALIFICATION.md) and [development history](HISTORY.md).

@@ -31,4 +31,25 @@ The owner must separately confirm release authorization, crate-name availability
 
 ## Expanded technical reproduction
 
-The [complete qualification workflow](COMPLETE_QUALIFICATION.md) automates the technical portion of reproduction. Independently obtain all fourteen output ZIPs for the chosen successful full run and verify the actual thirteen job conclusions, including the final reporter. Inspect compiler-derived signature/lifetime metadata, the external consumer probes, deterministic replay and source identities. A provider-confirmed technical report is not a substitute for the independent review record above.
+The [complete qualification workflow](COMPLETE_QUALIFICATION.md) automates the technical portion of reproduction. Independently obtain all fourteen output ZIPs for the chosen successful full run and verify the actual thirteen job conclusions, including the final reporter. Inspect compiler-derived signature/lifetime metadata, the external consumer probes, deterministic replay and source identities. A provider-confirmed technical report is not a substitute for the independent review record above.## Cold-start usability review
+
+Ask a reader unfamiliar with the research and internal qualification workflow to follow the exact candidate's consumer documentation, without author guidance. Record the actual platform, package/source identity, Rust version, time and difficulties. The reader should:
+
+1. Identify the library's purpose and current release status, acquire the exact source/package, create a separate Cargo consumer and obtain the exact fraction result 5/6.
+2. Find and run a rational matrix or certificate recipe, interpret the result, and correctly distinguish an inconclusive certificate from a refutation.
+3. Identify the exact caller-owned workspace and rejection semantics, then deliberately trigger a documented invalid input without treating the error as a mathematical value.
+4. Locate the API declaration, mathematical contract and appropriate pinned Lean declaration or independent local justification for the chosen operation.
+5. Find the license, attribution and numerical limitations.
+
+| Field | Reviewer record |
+| --- | --- |
+| Reader, date and independence from document author | Pending |
+| Source/package and exact toolchain identity | Pending |
+| Completion of first program and observed output | Pending |
+| Second recipe, result and error interpretation | Pending |
+| Workspace and proof-navigation observations | Pending |
+| Broken or ambiguous steps and remediation | Pending |
+| Usability disposition and attributable review reference | Pending |
+
+Automated compilation of the canonical snippets is not a substitute for this human navigation test, and this test is not a substitute for E0–E6 mathematical and implementation review.
+

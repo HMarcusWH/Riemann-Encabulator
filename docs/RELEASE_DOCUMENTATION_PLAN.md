@@ -1,6 +1,6 @@
 # Release documentation and consumer usability plan
 
-**Planning status:** proposed PR #14; not a completed documentation implementation, release decision, or fresh qualification receipt.
+**Implementation candidate:** stacked documentation branch for PR #14. The plan below records the design; the new guide, package and verification implementation requires hosted qualification and independent usability review. No release decision or fresh passing receipt is asserted.
 
 **Inspected baseline:** PR #13 head `5715232642c58e092aec90460bb92dbabf36b60d`, tree `4f9aea1c43a04907f253b5c46674c0dc809521b5`. The current documentation branch also contains the [mathematical foundations index](MATHEMATICAL_FOUNDATIONS.md) introduced by commit `f26cd7802b57a187f8a288c2a2bbb25b918aff98`. Integrate this documentation work only against the actual merged and qualified PR #13 tree. If PR #13 is repaired, reconcile the branch against its final merge; do not carry stale verification scripts forward.
 
@@ -127,4 +127,8 @@ Separate the current repository qualification policy (which needs all host scrip
 
 ## Audit boundaries
 
-This plan comes from the actual core source bodies, Cargo manifest/toolchain, public inventory, six examples, eight integration-test target inventories, current API and mathematical documents, package staging scripts, proof-index and repository tree. It is not a new local Rust build or a human usability test. PR #13's final hosted results must be checked before implementation/merge; the documentation branch is a planning branch, not yet a qualified release candidate. No runtime semantics, frozen file identities or publication policy are changed by this plan.
+This plan comes from the actual core source bodies, Cargo manifest/toolchain, public inventory, six examples, eight integration-test target inventories, current API and mathematical documents, package staging scripts, proof-index and repository tree. It is not a new local Rust build or a human usability test. The implementation can be prepared on a stacked draft while PR #13 is open; its final qualified integrated tree must be reconciled before merging. This documentation candidate is not yet a qualified release. No runtime semantics, frozen file identities or publication policy are changed by this plan.
+
+## Implementation disposition
+
+The consumer-facing README, documentation home, getting-started page, eight guide chapters, cookbook, complete 161-entry declaration index, updated mathematical foundations bibliography, current architecture, contributor guide, scope/limitation documentation and concise historical changelog are implemented in this branch. Eighteen canonical programs cover the 12 public modules and error handling. The package plan uses a local actual Cargo archive rather than only copying tracked listed bytes; `publish = false` is unchanged. Consumer recipe evidence is joined by the existing final reporter, retaining the 13-job and 14-output-artifact architecture. The original README and milestone records are accessible through immutable links; the frozen source and soundness file paths are not moved. Hosted execution, final PR #13 integration, post-retarget fresh CI, independent review and the human usability test remain separate. No local Rust compilation or actual hosted pass is claimed by this document.

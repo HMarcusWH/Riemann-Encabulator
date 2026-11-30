@@ -1,5 +1,8 @@
 """Join the primary and downstream technical evidence; never authorize release."""
 import os
+import re
+
+import check_docs as documentation
 
 import qualification_support as q
 import reconcile_evidence as replay
@@ -38,15 +41,23 @@ def verify_details(details, ctx, reg, plan, primary_rows):
               and compiler["nightly"] == spec["nightly"], "compiler API scope")
     signatures = sorted(x["symbol"] for x in inventory if x["kind"] in {"function", "method"})
     traits = sorted(x["symbol"] for x in inventory if x["kind"] == "trait")
+    expected_package = documentation.package_paths(q.ROOT, documentation.inventory(q.ROOT))
+    expected_recipes = documentation.recipe_records(q.ROOT)
     for host in ("linux", "windows", "macos"):
         c = details["consumer-" + host]
         replay.validate_toolchain(c["rustc"], host + "-debug")
+        package = c["package_archive"]
+        q.require(c["package_paths"] == package["paths"] == sorted(expected_package)
+                  and type(package["size_bytes"]) is int and 0 < package["size_bytes"] <= 16 * 1024 * 1024
+                  and re.fullmatch(r"[0-9a-f]{64}", package["sha256"]), "consumer package evidence")
+        documentation.check_package_list(package["archive_paths"], expected_package)
         q.require(c["signature_probes"] == signatures and c["trait_probes"] == traits
                   and c["dependency_packages"] == 2
                   and c["privacy_controls"] == [{"probe": "private-module", "diagnostic": "E0603"},
                                                 {"probe": "private-fields", "diagnostic": "E0451"}], "consumer API or privacy coverage")
         q.require([x["profile"] for x in c["profiles"]] == ["debug", "release"], "consumer profiles")
         for p in c["profiles"]:
+            q.require(p["recipes"] == expected_recipes, "consumer documentation recipe evidence differs")
             q.require(p["contract_ids"] == sorted(reg.contracts) and len(p["contract_ids"]) == 63
                       and p["reference_ids"] == sorted(cases) and p["control_ids"] == sorted(controls),
                       "consumer case/contract coverage")

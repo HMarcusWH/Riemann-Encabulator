@@ -155,6 +155,24 @@ def commands_for(lane, plan):
                     "--", "--nocapture", "--test-threads=1"]) for path in sorted(targets)]
 
 
+def validate_toolchain(toolchain, lane):
+    require(isinstance(toolchain, str), "missing toolchain")
+    if lane in PY_LANES:
+        version = re.fullmatch(r"Python 3\.(\d+)\.\d+\s*", toolchain)
+        require(version is not None and int(version[1]) >= 12, "wrong Python toolchain")
+        return
+    require(toolchain.startswith("rustc 1.85.1 "), "wrong Rust toolchain")
+    hosts = re.findall(r"^host: (\S+)$", toolchain, flags=re.MULTILINE)
+    releases = re.findall(r"^release: (\S+)$", toolchain, flags=re.MULTILINE)
+    allowed = {
+        "linux": {"x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"},
+        "windows": {"x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc"},
+        "macos": {"x86_64-apple-darwin", "aarch64-apple-darwin"},
+    }
+    require(len(hosts) == 1 and hosts[0] in allowed[lane.split("-")[0]], "wrong or ambiguous Rust host")
+    require(releases == ["1.85.1"], "wrong or ambiguous Rust release")
+
+
 def validate_capture(record, lane, identity, run_id, attempt, plan):
     exact_keys(record, "schema_version source graph_sha256 run_id run_attempt lane job_name toolchain commands", "capture")
     source, graph = identity
@@ -162,8 +180,7 @@ def validate_capture(record, lane, identity, run_id, attempt, plan):
     require(record["source"] == source and record["graph_sha256"] == graph, "stale capture identity")
     require(type(record["run_id"]) is int and record["run_id"] == run_id and type(record["run_attempt"]) is int and record["run_attempt"] == attempt, "cross-run or cross-attempt capture")
     require(record["lane"] == lane and record["job_name"] == lane_job(lane), "wrong capture lane")
-    require(isinstance(record["toolchain"], str) and record["toolchain"], "missing toolchain")
-    require(record["toolchain"].startswith("Python 3.") if lane in PY_LANES else record["toolchain"].startswith("rustc 1.85.1 "), "wrong toolchain")
+    validate_toolchain(record["toolchain"], lane)
     cases, controls, targets = plan
     expected = commands_for(lane, plan)
     require(isinstance(record["commands"], list) and len(record["commands"]) == len(expected), "incomplete command inventory")

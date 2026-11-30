@@ -106,6 +106,7 @@ def package():
         "docs/RELEASE_CHECKLIST.md", "docs/DEFERRED_OPERATIONS.md",
         "docs/INDEPENDENT_REVIEW.md", "verification/release_scope.json",
         "verification/reconcile_evidence.py", "verification/test_evidence.py",
+        "verification/review_bundle.py", "docs/ADVERSARIAL_AUDIT.md",
     }
     require(required <= listed, "package list omitted required source/notice")
     require(not any(p.startswith("target/") or p.startswith(".git/") for p in listed), "generated/internal package path")

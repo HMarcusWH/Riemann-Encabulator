@@ -5,6 +5,7 @@ import re
 import check_docs as documentation
 
 import qualification_support as q
+import check_compiler_api as api
 import reconcile_evidence as replay
 import review_bundle as bundle
 
@@ -34,10 +35,11 @@ def verify_details(details, ctx, reg, plan, primary_rows):
     spec = bundle.parse((q.ROOT / "verification/compiler_api_contract.json").read_bytes())
     expected_api = sorted((x["kind"], x["symbol"]) for x in inventory)
     compiler = details["compiler-api"]
+    api.validate_evidence_identity(compiler, spec)
     q.require([(x["kind"], x["symbol"]) for x in compiler["entries"]] == expected_api
               and len(expected_api) == 161 and compiler["function_shapes"] == spec["functions"]
               and compiler["field_types"] == spec["fields"] and compiler["constant_types"] == spec["constants"]
-              and compiler["variant_shapes"] == spec["variants"] and compiler["format_version"] == 41
+              and compiler["variant_shapes"] == spec["variants"] and compiler["format_version"] == spec["rustdoc_format_version"]
               and compiler["nightly"] == spec["nightly"], "compiler API scope")
     signatures = sorted(x["symbol"] for x in inventory if x["kind"] in {"function", "method"})
     traits = sorted(x["symbol"] for x in inventory if x["kind"] == "trait")
@@ -93,6 +95,11 @@ def main():
         obj = q.read_single(by_name[name], downstream[name])
         records[kind] = q.validate_record(obj, ctx, kind)
     verify_details(records, ctx, reg, plan, primary_rows)
+    # Bind the derived API rows to the actual compiler JSON carried in the
+    # compiler record, not just a separately asserted digest or inventory.
+    api.verify_raw_evidence(records["compiler-api"],
+                            bundle.parse((q.ROOT / "verification/api_inventory.json").read_bytes()),
+                            bundle.parse((q.ROOT / "verification/compiler_api_contract.json").read_bytes()))
     # Verify the original report's job IDs against provider results, not just
     # aggregate status. The final job does not attest its own completion.
     for row in records["archive"]["review"]["reconciliation"]["job_context"]:

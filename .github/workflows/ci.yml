@@ -151,6 +151,21 @@ jobs:
           name: rustfmt-review-${{ github.run_id }}-${{ github.run_attempt }}
           path: target/format-review/rustfmt.patch
           if-no-files-found: error
+      - name: Compiler inspection preflight
+        id: compiler-preflight
+        run: |
+          rustup toolchain install nightly-2025-03-20 --profile minimal
+          python3 -B verification/test_compiler_api.py
+          python3 -B -O verification/test_compiler_api.py
+          python3 -B verification/compiler_preflight.py
+          python3 -B -O verification/compiler_preflight.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ failure() && steps.compiler-preflight.outcome == 'failure' }}
+        with:
+          name: diagnostic-rustdoc-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/compiler-diagnostics/*.json
+          if-no-files-found: warn
+
   traceability:
     runs-on: ubuntu-latest
     outputs:
@@ -257,10 +272,18 @@ jobs:
           python3 -B verification/test_qualification_support.py
           python3 -B -O verification/test_qualification_support.py
       - name: Materialize compiler-derived public interface
+        id: compiler-audit
         run: |
           rustc +nightly-2025-03-20 -vV
+          rustdoc +nightly-2025-03-20 -vV
           cargo +nightly-2025-03-20 rustdoc --offline --locked --lib -- -Z unstable-options --output-format json
           python3 -B verification/check_compiler_api.py --rustdoc target/doc/riemann_encabulator.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ failure() && steps.compiler-audit.outcome == 'failure' }}
+        with:
+          name: diagnostic-rustdoc-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/doc/riemann_encabulator.json
+          if-no-files-found: warn
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: qualification-compiler-api-${{ github.run_id }}-${{ github.run_attempt }}

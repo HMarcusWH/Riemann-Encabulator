@@ -1,0 +1,128 @@
+"""Synthetic negative controls for exact-run transport and downstream joining."""
+import copy
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import final_qualification as final
+import qualification_support as q
+import reconcile_evidence as replay
+import review_bundle as bundle
+
+
+class RunControls(unittest.TestCase):
+    def setUp(self):
+        self.ctx = {"source": {"repo": "HMarcusWH/Riemann-Encabulator", "checked_commit": "a" * 40,
+                               "checked_tree": "b" * 40, "dirty": False},
+                    "graph_sha256": "c" * 64, "run_id": 12, "run_attempt": 2, "head_sha": "d" * 40}
+        self.names = bundle.expected_members(12, 2)
+        self.artifacts = {"total_count": len(self.names), "artifacts": [
+            {"id": i + 1, "name": name, "expired": False, "digest": "sha256:" + "e" * 64,
+             "workflow_run": {"id": 12, "head_sha": self.ctx["head_sha"]}}
+            for i, name in enumerate(sorted(self.names))]}
+        self.expected_jobs = q.PRIMARY | {q.REPORT_JOB} | set(q.DOWNSTREAM)
+        self.jobs = {"total_count": len(self.expected_jobs) + 1, "jobs": [
+            {"name": name, "id": i + 1, "status": "in_progress" if name == q.FINAL_JOB else "completed",
+             "conclusion": None if name == q.FINAL_JOB else "success",
+             "run_id": 12, "run_attempt": 2, "head_sha": self.ctx["head_sha"]}
+            for i, name in enumerate(sorted(self.expected_jobs | {q.FINAL_JOB}))]}
+
+    def test_artifact_inventory(self):
+        with patch.object(q, "api_request", return_value=q.canonical(self.artifacts)):
+            self.assertEqual(q.metadata(self.ctx, self.names), self.artifacts)
+        for mutate in (
+            lambda d: d["artifacts"].pop(),
+            lambda d: d["artifacts"][0].update(expired=True),
+            lambda d: d["artifacts"][0].update(digest="sha256:" + "x" * 64),
+            lambda d: d["artifacts"][0]["workflow_run"].update(id=13),
+            lambda d: d["artifacts"][0]["workflow_run"].update(head_sha="f" * 40),
+            lambda d: d["artifacts"][0].update(id=d["artifacts"][1]["id"]),
+            lambda d: d["artifacts"][0].update(name=d["artifacts"][1]["name"]),
+            lambda d: d["artifacts"][0].update(name=d["artifacts"][0]["name"][:-1] + "1"),
+        ):
+            d = copy.deepcopy(self.artifacts)
+            mutate(d)
+            with patch.object(q, "api_request", return_value=q.canonical(d)), self.assertRaises(ValueError):
+                q.metadata(self.ctx, self.names)
+
+    def test_completed_job_inventory(self):
+        with patch.object(q, "api_request", return_value=q.canonical(self.jobs)):
+            self.assertEqual(set(q.provider_jobs(self.ctx, self.expected_jobs)), self.expected_jobs)
+        for change in ({"conclusion": "failure"}, {"status": "in_progress"}, {"run_attempt": 1},
+                       {"run_id": 99}, {"head_sha": "f" * 40}):
+            d = copy.deepcopy(self.jobs)
+            first = next(j for j in d["jobs"] if j["name"] != q.FINAL_JOB)
+            first.update(change)
+            with patch.object(q, "api_request", return_value=q.canonical(d)), self.assertRaises(ValueError):
+                q.provider_jobs(self.ctx, self.expected_jobs)
+
+    def test_record_identity_and_authority(self):
+        valid = q.record(self.ctx, "archive", {"ok": True})
+        self.assertEqual(q.validate_record(valid, self.ctx, "archive"), {"ok": True})
+        for change in ({"run_attempt": 1}, {"graph_sha256": "f" * 64}, {"kind": "consumer-linux"},
+                       {"authentication": "AUTHENTICATED"}, {"release_state": "ADMITTED"},
+                       {"publication_authorized": True}, {"extra": True}):
+            with self.assertRaises(ValueError):
+                q.validate_record({**valid, **change}, self.ctx, "archive")
+
+    def test_final_join_rejects_missing_or_mismatched_evidence(self):
+        registry = bundle.parse((q.ROOT / "verification/module_contracts.json").read_bytes())
+        negative = bundle.parse((q.ROOT / "verification/counterexamples.json").read_bytes())
+        inventory = bundle.parse((q.ROOT / "verification/api_inventory.json").read_bytes())["items"]
+        spec = bundle.parse((q.ROOT / "verification/compiler_api_contract.json").read_bytes())
+        reg = SimpleNamespace(contracts={c["id"]: c for c in registry["contracts"]})
+        plan = replay.expected_plan(reg.contracts.values(), negative["controls"])
+        cases, controls, _ = plan
+        tests = [list(t) for t in sorted(set(cases.values()) | set(controls.values()))]
+        probe_tests = [list(t) for t in sorted({tuple(t) for t in tests} |
+            {("tests/api_probe.rs", name) for name in ("exported_signatures", "exported_traits",
+             "exported_fields_and_variants", "non_static_borrows")})]
+        rows = {name: {"artifact_id": i + 1, "sha256": "a" * 64} for i, name in enumerate(sorted(self.names))}
+        lanes = [{"lane": lane, "reference_ids": sorted(cases),
+                  "control_ids": sorted(controls) if lane in replay.RUST_LANES else [],
+                  "executed_tests": tests if lane in replay.RUST_LANES else []} for lane in replay.LANES]
+        result = {"source": self.ctx["source"], "graph_sha256": self.ctx["graph_sha256"],
+                  "run_id": 12, "run_attempt": 2, "coverage": "STRUCTURALLY_RECONCILED",
+                  "reference_case_count": len(cases), "negative_control_count": len(controls),
+                  "authentication": "NOT_AUTHENTICATED", "release_state": "BLOCKED",
+                  "publication_authorized": False, "lanes": lanes}
+        details = {"archive": {"python_modes": ["normal", "optimized"],
+                   "negative_controls": ["digest", "missing", "attempt", "corrupt-bytes"],
+                   "review": {"reconciliation": result, "archive_digests": rows, "benchmark_batches": 30,
+                   "authentication": "NOT_AUTHENTICATED", "release_state": "BLOCKED", "publication_authorized": False}},
+                   "compiler-api": {"entries": [{"kind": k, "symbol": s} for k, s in sorted(
+                     (x["kind"], x["symbol"]) for x in inventory)], "function_shapes": spec["functions"],
+                     "field_types": spec["fields"], "constant_types": spec["constants"],
+                     "variant_shapes": spec["variants"], "format_version": 41, "nightly": spec["nightly"]}}
+        hosts = {"linux": "x86_64-unknown-linux-gnu", "windows": "x86_64-pc-windows-msvc", "macos": "aarch64-apple-darwin"}
+        for host, triple in hosts.items():
+            details["consumer-" + host] = {
+                "rustc": f"rustc 1.85.1 (fixture)\nhost: {triple}\nrelease: 1.85.1\n",
+                "signature_probes": sorted(x["symbol"] for x in inventory if x["kind"] in {"function", "method"}),
+                "trait_probes": sorted(x["symbol"] for x in inventory if x["kind"] == "trait"),
+                "dependency_packages": 2, "privacy_controls": [
+                    {"probe": "private-module", "diagnostic": "E0603"}, {"probe": "private-fields", "diagnostic": "E0451"}],
+                "profiles": [{"profile": profile, "contract_ids": sorted(reg.contracts), "reference_ids": sorted(cases),
+                              "control_ids": sorted(controls), "tests": probe_tests} for profile in ("debug", "release")]}
+        details["reproduction"] = {"rustc": details["consumer-linux"]["rustc"],
+            "reference_modes": ["normal", "optimized"], "graph_sha256": self.ctx["graph_sha256"],
+            "checks": ["api", "graph", "source", "package", "library", "doctests"],
+            "profiles": [{"profile": profile, "cases": sorted(cases), "controls": sorted(controls),
+                          "tests": tests} for profile in ("debug", "release")]}
+        final.verify_details(details, self.ctx, reg, plan, rows)
+        for mutate in (
+            lambda d: d["archive"]["review"]["reconciliation"]["lanes"].pop(),
+            lambda d: d["compiler-api"]["entries"].pop(),
+            lambda d: d["consumer-windows"]["profiles"].pop(),
+            lambda d: d["consumer-linux"]["profiles"][0]["contract_ids"].pop(),
+            lambda d: d["consumer-macos"].update(privacy_controls=[]),
+            lambda d: d["reproduction"].update(graph_sha256="0" * 64),
+        ):
+            bad = copy.deepcopy(details)
+            mutate(bad)
+            with self.assertRaises(ValueError):
+                final.verify_details(bad, self.ctx, reg, plan, rows)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -28,3 +28,7 @@
 | Final reviewer decision and attributable signed review reference | Pending |
 
 The owner must separately confirm release authorization, crate-name availability and publication eligibility. This review procedure, automated evidence capture and structural reconciliation cannot approve on their own. `publish = false` remains in force. A stable version change is a different candidate and requires fresh evidence.
+
+## Expanded technical reproduction
+
+The [complete qualification workflow](COMPLETE_QUALIFICATION.md) automates the technical portion of reproduction. Independently obtain all fourteen output ZIPs for the chosen successful full run and verify the actual thirteen job conclusions, including the final reporter. Inspect compiler-derived signature/lifetime metadata, the external consumer probes, deterministic replay and source identities. A provider-confirmed technical report is not a substitute for the independent review record above.

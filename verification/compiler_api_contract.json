@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "rustdoc_format_version": 41,
+  "nightly": "nightly-2025-03-20",
+  "functions": {
+    "riemann_encabulator::basis::check_polynomial_constraints": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]",
+        "&[usize]",
+        "&[Rational]"
+      ],
+      "output": "Result<bool,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::basis::coordinate_norm_squared": {
+      "inputs": [
+        "RationalMatrix",
+        "&[Rational]"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::block::assemble": {
+      "inputs": [
+        "RationalMatrix",
+        "RationalMatrix",
+        "RationalMatrix",
+        "RationalMatrix",
+        "&mut[Rational]"
+      ],
+      "output": "Result<(),Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::block::extract_into": {
+      "inputs": [
+        "RationalMatrix",
+        "usize",
+        "usize",
+        "usize",
+        "usize",
+        "&mut[Rational]"
+      ],
+      "output": "Result<(),Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::certificate::verify_nonpositive_witness": {
+      "inputs": [
+        "Matrix",
+        "&[i64]"
+      ],
+      "output": "Result<Verdict,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::certificate::verify_positive_factor": {
+      "inputs": [
+        "Matrix",
+        "Matrix",
+        "i64"
+      ],
+      "output": "Result<Verdict,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::certificate::verify_rational_nonpositive_witness": {
+      "inputs": [
+        "RationalMatrix",
+        "&[Rational]"
+      ],
+      "output": "Result<Verdict,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::certificate::verify_rational_positive_factor": {
+      "inputs": [
+        "RationalMatrix",
+        "RationalMatrix",
+        "Rational"
+      ],
+      "output": "Result<Verdict,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::energy::rational_signed_energy": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]",
+        "&[Rational]",
+        "Rational"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::energy::rational_weighted_positive_square_sum": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::energy::rational_weighted_square_sum": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::energy::weighted_positive_square_sum": {
+      "inputs": [
+        "&[i64]",
+        "&[i64]"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::energy::weighted_square_sum": {
+      "inputs": [
+        "&[i64]",
+        "&[i64]"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::gram::Gram2::determinant": {
+      "inputs": [
+        "Gram2"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::gram::RationalGram2::determinant": {
+      "inputs": [
+        "RationalGram2"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::gram::rational_nonnegative_gram_determinant": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]",
+        "&[Rational]"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::gram::rational_ordered_minors": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]",
+        "&[Rational]"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::gram::rational_weighted_gram": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]",
+        "&[Rational]"
+      ],
+      "output": "Result<RationalGram2,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::gram::rational_weighted_inner_product": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]",
+        "&[Rational]"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::gram::weighted_gram": {
+      "inputs": [
+        "&[i64]",
+        "&[i64]",
+        "&[i64]"
+      ],
+      "output": "Result<Gram2,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::gram::weighted_inner_product": {
+      "inputs": [
+        "&[i64]",
+        "&[i64]",
+        "&[i64]"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::interval::Interval::checked_add": {
+      "inputs": [
+        "Interval",
+        "Interval"
+      ],
+      "output": "Result<Interval,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::interval::Interval::checked_div": {
+      "inputs": [
+        "Interval",
+        "Interval"
+      ],
+      "output": "Result<Interval,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::interval::Interval::checked_mul": {
+      "inputs": [
+        "Interval",
+        "Interval"
+      ],
+      "output": "Result<Interval,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::interval::Interval::checked_sub": {
+      "inputs": [
+        "Interval",
+        "Interval"
+      ],
+      "output": "Result<Interval,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::interval::Interval::contains": {
+      "inputs": [
+        "Interval",
+        "Rational"
+      ],
+      "output": "bool",
+      "is_const": false
+    },
+    "riemann_encabulator::interval::Interval::lower": {
+      "inputs": [
+        "Interval"
+      ],
+      "output": "Rational",
+      "is_const": true
+    },
+    "riemann_encabulator::interval::Interval::new": {
+      "inputs": [
+        "Rational",
+        "Rational"
+      ],
+      "output": "Result<Interval,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::interval::Interval::point": {
+      "inputs": [
+        "Rational"
+      ],
+      "output": "Interval",
+      "is_const": true
+    },
+    "riemann_encabulator::interval::Interval::upper": {
+      "inputs": [
+        "Interval"
+      ],
+      "output": "Rational",
+      "is_const": true
+    },
+    "riemann_encabulator::matrix::Matrix::cols": {
+      "inputs": [
+        "Matrix"
+      ],
+      "output": "usize",
+      "is_const": true
+    },
+    "riemann_encabulator::matrix::Matrix::get": {
+      "inputs": [
+        "Matrix",
+        "usize",
+        "usize"
+      ],
+      "output": "Option<i64>",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::Matrix::is_symmetric": {
+      "inputs": [
+        "Matrix"
+      ],
+      "output": "bool",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::Matrix::new": {
+      "inputs": [
+        "usize",
+        "usize",
+        "&[i64]"
+      ],
+      "output": "Result<Matrix,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::Matrix::quadratic": {
+      "inputs": [
+        "Matrix",
+        "&[i64]"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::Matrix::row": {
+      "inputs": [
+        "Matrix",
+        "usize"
+      ],
+      "output": "Option<&[i64]>",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::Matrix::rows": {
+      "inputs": [
+        "Matrix"
+      ],
+      "output": "usize",
+      "is_const": true
+    },
+    "riemann_encabulator::matrix::RationalMatrix::cols": {
+      "inputs": [
+        "RationalMatrix"
+      ],
+      "output": "usize",
+      "is_const": true
+    },
+    "riemann_encabulator::matrix::RationalMatrix::get": {
+      "inputs": [
+        "RationalMatrix",
+        "usize",
+        "usize"
+      ],
+      "output": "Option<Rational>",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::RationalMatrix::is_symmetric": {
+      "inputs": [
+        "RationalMatrix"
+      ],
+      "output": "bool",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::RationalMatrix::mul_into": {
+      "inputs": [
+        "RationalMatrix",
+        "RationalMatrix",
+        "&mut[Rational]"
+      ],
+      "output": "Result<(),Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::RationalMatrix::new": {
+      "inputs": [
+        "usize",
+        "usize",
+        "&[Rational]"
+      ],
+      "output": "Result<RationalMatrix,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::RationalMatrix::quadratic": {
+      "inputs": [
+        "RationalMatrix",
+        "&[Rational]"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::matrix::RationalMatrix::rows": {
+      "inputs": [
+        "RationalMatrix"
+      ],
+      "output": "usize",
+      "is_const": true
+    },
+    "riemann_encabulator::matrix::RationalMatrix::transpose": {
+      "inputs": [
+        "RationalMatrix"
+      ],
+      "output": "RationalMatrix",
+      "is_const": true
+    },
+    "riemann_encabulator::numeric::add": {
+      "inputs": [
+        "i128",
+        "i128"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::numeric::dot": {
+      "inputs": [
+        "&[i64]",
+        "&[i64]"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::numeric::mul": {
+      "inputs": [
+        "i128",
+        "i128"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::numeric::rational_dot": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::numeric::square": {
+      "inputs": [
+        "i128"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::numeric::sub": {
+      "inputs": [
+        "i128",
+        "i128"
+      ],
+      "output": "Result<i128,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::polynomial::add_into": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]",
+        "&mut[Rational]"
+      ],
+      "output": "Result<(),Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::polynomial::degree": {
+      "inputs": [
+        "&[Rational]"
+      ],
+      "output": "Option<usize>",
+      "is_const": false
+    },
+    "riemann_encabulator::polynomial::derivative_into": {
+      "inputs": [
+        "&[Rational]",
+        "&mut[Rational]"
+      ],
+      "output": "Result<(),Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::polynomial::evaluate": {
+      "inputs": [
+        "&[Rational]",
+        "Rational"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::polynomial::evaluate_derivative": {
+      "inputs": [
+        "&[Rational]",
+        "usize",
+        "Rational"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::polynomial::interpolate_into": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]",
+        "&mut[Rational]",
+        "&mut[Rational]"
+      ],
+      "output": "Result<(),Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::polynomial::multiply_into": {
+      "inputs": [
+        "&[Rational]",
+        "&[Rational]",
+        "&mut[Rational]"
+      ],
+      "output": "Result<(),Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::rational::Rational::checked_add": {
+      "inputs": [
+        "Rational",
+        "Rational"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::rational::Rational::checked_div": {
+      "inputs": [
+        "Rational",
+        "Rational"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::rational::Rational::checked_mul": {
+      "inputs": [
+        "Rational",
+        "Rational"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::rational::Rational::checked_neg": {
+      "inputs": [
+        "Rational"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::rational::Rational::checked_sub": {
+      "inputs": [
+        "Rational",
+        "Rational"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::rational::Rational::denominator": {
+      "inputs": [
+        "Rational"
+      ],
+      "output": "i64",
+      "is_const": true
+    },
+    "riemann_encabulator::rational::Rational::from_integer": {
+      "inputs": [
+        "i64"
+      ],
+      "output": "Rational",
+      "is_const": true
+    },
+    "riemann_encabulator::rational::Rational::new": {
+      "inputs": [
+        "i64",
+        "i64"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::rational::Rational::numerator": {
+      "inputs": [
+        "Rational"
+      ],
+      "output": "i64",
+      "is_const": true
+    },
+    "riemann_encabulator::schur::check_response": {
+      "inputs": [
+        "RationalMatrix",
+        "RationalMatrix",
+        "RationalMatrix"
+      ],
+      "output": "Result<bool,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::schur::check_schur_complement": {
+      "inputs": [
+        "RationalMatrix",
+        "RationalMatrix",
+        "RationalMatrix",
+        "RationalMatrix",
+        "RationalMatrix"
+      ],
+      "output": "Result<bool,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::tree::can_cover": {
+      "inputs": [
+        "&[Node]",
+        "Rational",
+        "usize",
+        "&mut[usize]",
+        "&mut[Rational]"
+      ],
+      "output": "Result<bool,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::tree::has_high_path": {
+      "inputs": [
+        "&[Node]",
+        "Rational",
+        "usize",
+        "&mut[usize]",
+        "&mut[Rational]"
+      ],
+      "output": "Result<bool,Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::tree::validate": {
+      "inputs": [
+        "&[Node]",
+        "&mut[usize]"
+      ],
+      "output": "Result<(),Error>",
+      "is_const": false
+    },
+    "riemann_encabulator::tree::value": {
+      "inputs": [
+        "&[Node]",
+        "usize",
+        "&mut[usize]",
+        "&mut[Rational]"
+      ],
+      "output": "Result<Rational,Error>",
+      "is_const": false
+    }
+  },
+  "fields": {
+    "riemann_encabulator::gram::Gram2::aa": "i128",
+    "riemann_encabulator::gram::Gram2::ab": "i128",
+    "riemann_encabulator::gram::Gram2::bb": "i128",
+    "riemann_encabulator::gram::RationalGram2::aa": "Rational",
+    "riemann_encabulator::gram::RationalGram2::ab": "Rational",
+    "riemann_encabulator::gram::RationalGram2::bb": "Rational",
+    "riemann_encabulator::tree::Node::Fork::cost": "Rational",
+    "riemann_encabulator::tree::Node::Fork::left": "usize",
+    "riemann_encabulator::tree::Node::Fork::right": "usize"
+  },
+  "constants": {
+    "riemann_encabulator::rational::Rational::ONE": "Rational",
+    "riemann_encabulator::rational::Rational::ZERO": "Rational"
+  },
+  "variants": {
+    "riemann_encabulator::certificate::Verdict::Certified": "unit",
+    "riemann_encabulator::certificate::Verdict::Inconclusive": "unit",
+    "riemann_encabulator::certificate::Verdict::Refuted": "unit",
+    "riemann_encabulator::Error::DimensionMismatch": "unit",
+    "riemann_encabulator::Error::InvalidDomain": "unit",
+    "riemann_encabulator::Error::Overflow": "unit",
+    "riemann_encabulator::tree::Node::Fork": "named",
+    "riemann_encabulator::tree::Node::Leaf": [
+      "Rational"
+    ]
+  }
+}

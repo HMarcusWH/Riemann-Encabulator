@@ -11,6 +11,7 @@ import sys
 from urllib.request import Request, urlopen
 
 import check_graph as g
+import qualification_support as qualification
 
 
 def main():
@@ -44,17 +45,21 @@ def main():
             inventory = json.load(response)
         if inventory["total_count"] != len(inventory["jobs"]):
             raise ValueError("incomplete job inventory")
-        # Report all earlier jobs, excluding this reporting job (not yet complete).
+        # Keep the primary evidence bundle independent of downstream jobs.
+        # They may already be visible as queued/waiting jobs in the Actions API.
         for job in inventory["jobs"]:
-            if job["name"] == "Evidence report":
+            name = job["name"]
+            if name in {qualification.REPORT_JOB, qualification.FINAL_JOB, *qualification.DOWNSTREAM}:
                 continue
+            if name not in qualification.PRIMARY:
+                raise ValueError("unexpected job in primary report")
             if job["run_id"] != run_id or job["head_sha"] not in {env["GITHUB_SHA"], pr["head"]["sha"] if pr else env["GITHUB_SHA"]}:
                 raise ValueError("job source/run mismatch")
             if "run_attempt" in job and job["run_attempt"] != attempt:
                 raise ValueError("wrong run attempt")
             jobs.append({k: job.get(k) for k in ("id","name","status","conclusion","head_sha","html_url","run_id","run_attempt")})
-        if not jobs:
-            raise ValueError("empty preceding job inventory")
+        if len(jobs) != len(qualification.PRIMARY) or {job["name"] for job in jobs} != qualification.PRIMARY:
+            raise ValueError("incomplete or duplicate primary job inventory")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         # Never print authentication headers or exception bodies containing credentials.
         problems.append("JOB_INVENTORY_UNAVAILABLE")

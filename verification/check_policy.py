@@ -4,6 +4,8 @@ This is an inventory and execution guard, not a compiler proof of allocation,
 API completeness, mathematics or release qualification.
 """
 import argparse
+import hashlib
+import tarfile
 import json
 import os
 from pathlib import Path
@@ -14,6 +16,8 @@ import sys
 import tempfile
 import tomllib
 from urllib.parse import unquote, urlsplit
+
+import check_docs as documentation
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,6 +52,7 @@ def empty_dependencies(obj, location="Cargo.toml"):
 
 def source_policy():
     files = inventory()
+    documentation.package_paths(ROOT, files)
     require({p for p in files if p.endswith("Cargo.toml")} == {"Cargo.toml"}, "not a single manifest")
     require(not any(Path(p).name == "build.rs" for p in files), "unexpected build.rs")
     m = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))
@@ -95,42 +100,94 @@ def links():
     print(f"LINKS_OK: {count} local inline links; preserved design-plan prospective paths excluded")
 
 
+def stage_package(dst, env=None):
+    """Build and inspect the actual local Cargo archive without publication."""
+    files = inventory()
+    expected = documentation.package_paths(ROOT, files)
+    build_env = dict(os.environ if env is None else env)
+    for name in ("REKG_READ_TOKEN", "GITHUB_TOKEN", "GH_TOKEN", "CARGO_REGISTRY_TOKEN"):
+        build_env.pop(name, None)
+    build_env.update(CARGO_NET_OFFLINE="true", CARGO_TERM_COLOR="never")
+    require(dst.is_dir() and not dst.is_symlink() and not any(dst.iterdir()), "package staging directory not empty")
+    with tempfile.TemporaryDirectory(prefix="encabulator-crate-") as directory:
+        target_dir = Path(directory).resolve()
+        build_env["CARGO_TARGET_DIR"] = str(target_dir)
+        listed = command("cargo", "+1.85.1", "package", "--list", "--offline", "--locked", env=build_env).splitlines()
+        # Cargo's human-readable listing uses native Windows separators.
+        # Canonicalize at ingress only; tar members remain strict POSIX paths.
+        listed = set(documentation.check_package_list(listed, expected, windows_listing=os.name == "nt"))
+        # Cargo package is a local operation. Do not enable publish or invoke
+        # cargo publish, even in dry-run mode. Build checks occur on the
+        # inspected, separately extracted bytes below and in consumer CI.
+        command("cargo", "+1.85.1", "package", "--offline", "--locked", "--no-verify", env=build_env)
+        name = "riemann-encabulator-1.0.0-rc.1"
+        archive = target_dir / "package" / (name + ".crate")
+        require(archive.is_file() and not archive.is_symlink() and archive.stat().st_size <= 16 * 1024 * 1024,
+                "missing or oversized local Cargo archive")
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        size = archive.stat().st_size
+        seen = set()
+        directories = set()
+        total = 0
+        with tarfile.open(archive, mode="r:gz") as tar:
+            for member in tar:
+                path = documentation.archive_member_path(member.name, name, directory=member.isdir())
+                if member.isdir():
+                    require(path not in directories and path not in seen and
+                            (not path or any(p.startswith(path + "/") for p in listed)),
+                            "unexpected or duplicate archive directory")
+                    directories.add(path)
+                    continue
+                require(member.isfile() and path in listed and path not in seen and path not in directories
+                        and 0 <= member.size <= 16 * 1024 * 1024, "unexpected, duplicate or unsafe archive entry")
+                total += member.size
+                require(total <= 32 * 1024 * 1024, "oversized package contents")
+                seen.add(path)
+                f = tar.extractfile(member)
+                require(f is not None, "missing archive file data")
+                raw = f.read(member.size + 1)
+                require(len(raw) == member.size, "archive length mismatch")
+                if path == "Cargo.toml.orig":
+                    require(raw == (ROOT / "Cargo.toml").read_bytes(), "original manifest bytes changed")
+                elif path == "Cargo.toml":
+                    manifest = tomllib.loads(raw.decode("utf-8"))
+                    empty_dependencies(manifest)
+                    pkg = manifest["package"]
+                    require(pkg["name"] == "riemann-encabulator" and pkg["version"] == "1.0.0-rc.1"
+                            and pkg.get("publish") in (False, []) and pkg["license"] == "Apache-2.0"
+                            and pkg["rust-version"] == "1.85", "normalized archive manifest policy")
+                elif path == "Cargo.lock":
+                    require(tomllib.loads(raw.decode("utf-8")) == tomllib.loads((ROOT / path).read_text(encoding="utf-8")),
+                            "archive lockfile differs semantically")
+                elif path == ".cargo_vcs_info.json":
+                    info = json.loads(raw)
+                    require(info["git"]["sha1"] == command("git", "rev-parse", "HEAD").strip()
+                            and not info["git"].get("dirty", False) and info["path_in_vcs"] == "",
+                            "archive VCS identity mismatch")
+                else:
+                    source = documentation.regular(ROOT, path)
+                    require(raw == source.read_bytes(), "archive payload changed: " + path)
+                destination = dst / path
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(raw)
+        require(seen == set(listed), "archive/list inventory mismatch")
+    documentation.check_links(dst, expected)
+    require(documentation.recipe_records(dst) == documentation.recipe_records(ROOT), "packaged recipe bytes changed")
+    print(f"PACKAGE_ARCHIVE_OK: {len(expected)} intended tracked paths; {len(seen)} archive files; {size} bytes; sha256={digest}")
+    return {"paths": sorted(expected), "archive_paths": sorted(seen), "sha256": digest, "size_bytes": size}
+
+
 def package():
     source_policy()
-    files = inventory()
-    listed = set(command("cargo", "package", "--list", "--offline", "--locked").splitlines())
-    required = {p for p in files if p.startswith(("src/", "examples/"))} | {
-        "Cargo.toml", "Cargo.lock", "LICENSE", "NOTICE", "README.md",
-        "tests/fixtures/benchmark.tsv", "verification/api_inventory.json",
-        "docs/API.md", "docs/PERFORMANCE.md", "docs/RELEASE_QUALIFICATION.md",
-        "docs/RELEASE_CHECKLIST.md", "docs/DEFERRED_OPERATIONS.md",
-        "docs/INDEPENDENT_REVIEW.md", "verification/release_scope.json",
-        "verification/reconcile_evidence.py", "verification/test_evidence.py",
-        "verification/review_bundle.py", "docs/ADVERSARIAL_AUDIT.md",
-        "verification/qualification_support.py", "verification/fetch_review_bundle.py",
-        "verification/check_compiler_api.py", "verification/compiler_api_contract.json",
-        "verification/compiler_preflight.py",
-        "verification/test_compiler_api.py", "verification/test_qualification_support.py",
-        "verification/test_provider_diagnostics.py",
-        "verification/run_consumer.py", "verification/consumer/api_probe.rs",
-        "verification/reproduce.py", "verification/final_qualification.py",
-        "docs/COMPLETE_QUALIFICATION.md",
-    }
-    require(required <= listed, "package list omitted required source/notice")
-    require(not any(p.startswith("target/") or p.startswith(".git/") for p in listed), "generated/internal package path")
-    # Check a separate staging tree made from the reviewed listed, tracked bytes.
-    # cargo package --list is not publication or a claim about the final registry archive.
+    documentation.validate()
     with tempfile.TemporaryDirectory(prefix="encabulator-package-") as d:
         dst = Path(d)
-        for p in sorted(listed & files):
-            source = ROOT / p
-            require(source.is_file() and not source.is_symlink() and source.resolve().is_relative_to(ROOT), "unsafe package input: " + p)
-            target = dst / p
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-        env = dict(os.environ, CARGO_TARGET_DIR=str(dst / "target"))
-        command("cargo", "check", "--lib", "--offline", "--locked", cwd=dst, env=env)
-    print(f"PACKAGE_STAGE_OK: {len(listed)} listed paths; clean staged library check; no publication")
+        record = stage_package(dst)
+        env = dict(os.environ, CARGO_TARGET_DIR=str(dst / "target"), CARGO_NET_OFFLINE="true")
+        command("cargo", "+1.85.1", "check", "--lib", "--offline", "--locked", cwd=dst, env=env)
+        command("cargo", "+1.85.1", "check", "--all-targets", "--offline", "--locked", cwd=dst, env=env)
+        command("cargo", "+1.85.1", "test", "--doc", "--offline", "--locked", cwd=dst, env=env)
+    print(f"PACKAGE_STAGE_OK: {len(record['archive_paths'])} listed paths; inspected local archive; clean staged targets/doctests; no publication")
 
 
 def main():

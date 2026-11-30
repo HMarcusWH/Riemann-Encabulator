@@ -126,7 +126,12 @@ jobs:
         run: cargo clippy --offline --locked --all-targets -- -D warnings
       - name: Local links
         if: ${{ !cancelled() }}
-        run: python3 -B verification/check_policy.py links
+        run: |
+          python3 -B verification/check_policy.py links
+          python3 -B verification/check_docs.py
+          python3 -B -O verification/check_docs.py
+          python3 -B verification/test_docs.py
+          python3 -B -O verification/test_docs.py
       - name: Package staging
         if: ${{ !cancelled() }}
         run: python3 -B verification/check_policy.py package

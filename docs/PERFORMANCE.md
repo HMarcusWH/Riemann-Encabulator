@@ -1,10 +1,17 @@
-# Fixed mathematical benchmark protocol (v0.9 candidate)
+# Fixed mathematical benchmark protocol
 
-This host-only harness measures the library's existing ordinary finite mathematical operations. It makes no application-specific performance, superiority, hardware-certification, or asymptotic extrapolation claim. There is no optimized replacement of any core algorithm in this increment.
+This host-only harness measures the library's existing ordinary finite mathematical operations. It makes no application-specific performance, superiority, hardware-certification, or asymptotic extrapolation claim. The harness does not optimize or replace a core algorithm.
 
 ## Reproduce
 
-From a clean checkout with the pinned toolchain and Python 3.12 or newer:
+From an unpacked source package with Rust 1.85.1, the direct Rust example supports:
+
+```sh
+cargo +1.85.1 run --offline --locked --example math_benchmark -- --smoke
+cargo +1.85.1 run --offline --locked --release --example math_benchmark -- --measure
+```
+
+For the full revision-bound host JSON and independent reference checks, use a clean **development repository** checkout with the pinned toolchain and Python 3.12 or newer. The host verification scripts are intentionally not part of the consumer crate:
 
 ```sh
 python3 -B verification/benchmark_reference.py
@@ -16,7 +23,7 @@ The last command builds the release-profile example and executes the actual comp
 
 ## Correctness and measurement scope
 
-The independent [Fraction oracle](../verification/benchmark_reference.py) specifies the exact results in [supplementary fixtures](../tests/fixtures/benchmark.tsv). These ten examples are additional usability/measurement controls, not replacements for the 279 operation-level mapped reference cases. The Rust harness checks the full result against its reference before timing and checks every timed result against that preflight result. Rejection of division by zero is the expected error case; the report records accepted and rejected counts separately. The matrix, polynomial, certificate, block and static tree cases have fixed manufactured inputs. Neither timing nor a passing sample proves a general mathematical contract.
+The independent [Fraction oracle](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/benchmark_reference.py) specifies the exact results in [supplementary fixtures](../tests/fixtures/benchmark.tsv). These ten examples are additional usability/measurement controls, not replacements for the 279 operation-level mapped reference cases. The Rust harness checks the full result against its reference before timing and checks every timed result against that preflight result. Rejection of division by zero is the expected error case; the report records accepted and rejected counts separately. The matrix, polynomial, certificate, block and static tree cases have fixed manufactured inputs. Neither timing nor a passing sample proves a general mathematical contract.
 
 The elapsed value is wall-clock monotonic nanoseconds for each batch, **including invocation, `black_box`, result comparison, count updates and loop overhead**. It is not an isolated CPU-cycle estimate. Setup times describe incremental construction of inputs and caller buffers for each workload; a workload that reuses an earlier input does not charge construction twice. The Python wrapper separately records build time, not included in batch time. The preflight is outside the timed interval. No subtraction of guessed overhead, adaptive workload tuning or cross-language speed ratio is used. Zero elapsed ticks are permitted on coarse clocks and do not imply zero execution time. No fixed throughput or timing threshold is a qualification gate.
 

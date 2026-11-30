@@ -1,43 +1,17 @@
-# Roadmap and release gates
+# Roadmap
 
-0.1: establish the bounded exact finite-algebra core, review source provenance, run current-head tests and compile on named targets. Do not publish until the qualification record is complete.
+The selected finite mathematics implementation is complete for the 1.0.0-rc.1 candidate. This is not a stable release, and no publication is authorized.
 
-0.2 candidate: bounded reduced rational numbers and closed rational intervals for ordinary scientific mathematics. Require current-head CI, independent fixture checks and review of representation and containment contracts. This does not extend the integer certificate API.
+## Current release work
 
-0.3+: review additional generic algebraic results individually. A source-specific or noncomputable theorem is not an executable algorithm. Use explicit assumptions, independently stated target contracts, small exact fixtures and numerical bounds where needed.
+Finish exact-candidate automated qualification, documentation and package checks, cold-start usability review, independent mathematical/implementation review, ownership and notices, crate-name availability and explicit owner authorization. A stable version change requires its own qualification. See the [release checklist](RELEASE_CHECKLIST.md).
 
-1.0: only after API review, licensing review, dependency and allocation checks, error-path tests, independent reproduction, documented supported targets, and reproducible mathematical benchmarks.
+## Future changes
 
-No military-specific integration, operational signal-processing demonstrations, or institutional deployment requirements are part of this bootstrap.
+Any additional operation needs a separately specified mathematical domain, error and resource contract, source correspondence or independent justification, exact references and adversarial controls. Prioritize actual consumer needs, not a larger API for its own sake.
 
-## Foundation hardening sequence
+The [explicit exclusions](DEFERRED_OPERATIONS.md) are not promised features. No arbitrary-precision, floating/complex backend, automatic solver, source-specific analytic module or adaptive tree extension is scheduled by this document.
 
-PR #1 and #2 are merged; the official technical demonstration occupied PR #3. The next implementation increment is foundation hardening (actual PR #4), implementing H01–H11 and G01–G07 from the immutable audited [BUILD_PLAN v1.3](BUILD_PLAN.md). See [FOUNDATION_QUALIFICATION](FOUNDATION_QUALIFICATION.md) for the exact candidate gates and [ARCHITECTURE](ARCHITECTURE.md) for REKG-Lite. Historical CI observations and indicative PR numbers in the plan remain historical, not current execution receipts. Extended finite algebra follows only after the foundation is reviewed and qualified on its actual integrated identity. Publication remains disabled.
+## History
 
-## Extended finite algebra increment (actual PR #5)
-
-Foundation PR #4 merged at 27bbd59803b616cfb75a9c8dcfd167d427c41b90, with all six jobs in [PR run 46291598685](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46291598685) and [post-merge run 46296776433](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46296776433) successful at inspection. The latter is the integrated commit's own automated evidence, not an independent release review. The v0.3 source candidate follows the audited plan's extended finite algebra milestone; its [operation contracts](../verification/soundness/extended_algebra.md) and [reference fixtures](../tests/fixtures/extended_algebra.tsv) require fresh candidate and integrated-tree qualification. The subsequent increment adds exact rational mathematical certificates only after this candidate is reviewed and qualified. `publish = false` remains in force.
-
-## Exact rational certificate increment (actual PR #6)
-
-The v0.3 increment merged at `c467540d514cae430cf913678fd3f6464fa81185`, with all six jobs successful in [PR run 46299273873](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46299273873). The separate [post-merge run 46300651646](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46300651646) remained outstanding at inspection; complete that integrated qualification before admitting the successor. The v0.4 source candidate adds exact rational certificate operations using the same pinned finite soundness theorem and the explicitly narrower symmetric nonempty matrix domain. See [rational certificate contracts](../verification/soundness/rational_certificates.md) and [shared cases](../tests/fixtures/rational_certificates.tsv). Interval-valued certificates and persisted record formats remain deferred; neither is required for the v0.4 target. The next planned increment is ordinary polynomial mathematics and constrained approximation, after current candidate and integrated-tree acceptance. Publication remains disabled.
-
-## Ordinary polynomial increment (actual PR #7)
-
-The v0.4 increment merged at `a562f2ffc64955018d70b44dcef7547dc57223e1` after all six jobs in [PR run 46302069701](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46302069701) succeeded. The separate [post-merge run 46309043517](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46309043517) remained outstanding at inspection; complete that integrated qualification before admitting the successor. The v0.5 source candidate activates ordinary polynomial arithmetic and exact algebraic constraints, including distinct-node interpolation, with the induced coefficient metric explicitly retained. See [operation contracts](../verification/soundness/polynomial.md) and [shared cases](../tests/fixtures/polynomial.tsv). The planned IDs for polynomial evaluation and constraint checking are retained through their implemented-state transition. Source-specific Fourier operators, analytic-germ computation, general constrained optimization and approximation-error theorems remain excluded. The next increment is ordinary abstract block-matrix mathematics, after candidate and integrated qualification. Publication remains disabled.
-
-## Abstract block-matrix increment (actual PR #8)
-
-The v0.5 increment merged at `c7b48e7801ec0b963afd4d12f2b52555c93c66d2` after all six jobs in [PR run 46313200610](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46313200610) succeeded. The separate [post-merge run 46316364374](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46316364374) remained outstanding at inspection; complete that integrated qualification before admitting the successor. The v0.6 candidate activates ordinary block assembly and extraction and supplied finite identity verification. See [operation contracts](../verification/soundness/block_schur.md) and [shared cases](../tests/fixtures/block_schur.tsv). The original planned block and response IDs are retained through their lifecycle transition. Solvers, source-specific operators and analytic theorem transfer remain excluded. The next planned increment is finite discrete mathematics, after current candidate and integrated-tree acceptance. Publication remains disabled.
-
-## Finite tree increment (actual PR #9)
-
-The v0.6 increment merged at `30a761123e19e88602b7f804df0e931e0af49239` after all six jobs in [PR run 46323238778](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46323238778) succeeded. The separate [post-merge run 46329054424](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46329054424) remained outstanding at inspection; complete that integrated qualification before admitting the successor. The v0.7 candidate completes the selected mathematical module inventory, adding exact static finite tree scalar operations. See [operation contracts](../verification/soundness/tree.md) and [shared cases](../tests/fixtures/tree.tsv). The remaining planned contract ID is retained. Optional integer Charges algebra remains out of scope. The next milestone is v0.9 performance, usability and qualification, followed by v1.0 independent review and release admission. No stable release or publication is authorized.
-
-## Performance and qualification increment (actual PR #10)
-
-The v0.7 increment merged at `e246b6fb6d34f06de5397c2b226a8d67d30e94ca` after all six jobs in [PR run 46330822402](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46330822402) succeeded. Its own [post-merge run 46331379088](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46331379088) also had all six jobs successful at inspection. The v0.9 candidate preserves the mathematical implementation and prepares [API review](API.md), [host measurement](PERFORMANCE.md) and [release qualification](RELEASE_QUALIFICATION.md). Actual benchmark measurements require candidate execution; independent review and release authorization remain pending. The next milestone is v1.0 release admission, not automatic publication. The audited build plan remains unchanged.
-
-## Release admission preparation (actual PR #11)
-
-The v0.9 increment merged at `89d0620a5e47176509239c91b1a048cc924157da` after all six jobs in [PR run 46334052802](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46334052802) succeeded, including actual fixed mathematical benchmark records. The separate [post-merge run 46337088791](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46337088791) remained outstanding at inspection; finish integrated qualification before admitting the successor. The 1.0.0-rc.1 candidate adds the frozen scope, exact replay records and independent review procedures, retaining the mathematical implementation. See [release qualification](RELEASE_QUALIFICATION.md), [checklist](RELEASE_CHECKLIST.md), [explicit exclusions](DEFERRED_OPERATIONS.md) and [independent review](INDEPENDENT_REVIEW.md). A complete green RC run is not a final release. The stable 1.0.0 version and any publication are separate decisions requiring fresh evidence and explicit authorization.
+The original milestone roadmap and all dated evidence remain available in [development history](HISTORY.md). They are not current execution receipts.

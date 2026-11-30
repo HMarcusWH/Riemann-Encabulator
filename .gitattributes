@@ -6,6 +6,7 @@
 *.tsv text eol=lf
 *.md text eol=lf
 *.toml text eol=lf
+*.cff text eol=lf
 *.yml text eol=lf
 Cargo.lock text eol=lf
 /LICENSE text eol=lf

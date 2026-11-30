@@ -1,6 +1,6 @@
 # Release qualification inventory (1.0.0-rc.1 candidate)
 
-The selected finite mathematics modules are implemented in v0.7. The v0.9 increment is an interface, example, measurement and evidence-preparation increment, not an independently accepted release. The authoritative release checklist is [BUILD_PLAN v1.3](BUILD_PLAN.md), section 8.
+The selected finite mathematics implementation is frozen. The current qualification procedure covers the full technical workflow and consumer documentation/package checks; independent review and release admission are separate. The authoritative release checklist is [BUILD_PLAN v1.3](BUILD_PLAN.md), section 8.
 
 ## Current-candidate review packet
 
@@ -10,7 +10,7 @@ The selected finite mathematics modules are implemented in v0.7. The v0.9 increm
 - [Benchmark protocol](PERFORMANCE.md): supplementary independent correctness examples and actual host measurement procedure.
 - Current CI artifacts: structural graph and digest, actual job outcome inventory, benchmark record, and per-contract `qualification-inventory.json` in the outcome artifact. The latter is produced by [qualification_inventory.py](../verification/qualification_inventory.py) from the exact checked tree, graph digest and actual preceding job outcomes. It includes required review and check locators, reference IDs, negative-control records and job context for each selected contract and global gate.
 
-The generated inventory deliberately marks automated entries `UNAUTHENTICATED_JOB_CONTEXT`, human checks `REVIEW_PENDING`, and release `BLOCKED` / `NOT_AUTHENTICATED`. A job conclusion is coarse evidence, not proof that each mapped case/check has been independently reconciled. No receipt is fabricated. It is necessary to review actual logs and artifacts for the current attempt, confirm their coverage and authenticity, and obtain the independent review. The original offline receipt validator and outcome reporting remain fail-closed. A green benchmark is not release authorization.
+The generated inventory deliberately marks primary automated entries `UNAUTHENTICATED_JOB_CONTEXT`, downstream entries `DOWNSTREAM_PENDING`, human checks `REVIEW_PENDING`, and release `BLOCKED` / `NOT_AUTHENTICATED`. A job conclusion is coarse evidence, not proof that each mapped case/check has been independently reconciled. No receipt is fabricated. It is necessary to review actual logs and artifacts for the current attempt, confirm their coverage and authenticity, and obtain the independent review. The original offline receipt validator and outcome reporting remain fail-closed. A green benchmark is not release authorization.
 
 ## Admission boundaries
 
@@ -24,7 +24,7 @@ The generated inventory deliberately marks automated entries `UNAUTHENTICATED_JO
 | E5 | Current multi-platform tests and repository policy | Require current candidate and integrated run; compile-only target separately labeled |
 | E6 | Independent reproduction, API coverage, provenance/license and explicit release authorization | Not authenticated; review pending |
 
-A complete selected module inventory is not a complete scientific or release proof. The API checker is a conservative source census, pinned to exact reviewed bytes; it is not a Rust grammar parser, compiler proof of API coverage, or independent reviewer. Compiler-derived blanket/auto traits, ABI, layout, debug text and stable hash digests are not individually promised by the pre-release API. Any changes to the proposed stable scope, representation or semantics require explicit review and new evidence.
+A complete selected module inventory is not a complete scientific or release proof. The source census and the separate pinned Rustdoc JSON inspection/typed consumer probes provide different technical evidence; none is a complete compiler correctness proof or independent review. Compiler-derived blanket/auto traits, ABI, layout, debug text and stable hash digests are not individually promised by the pre-release API. Any changes to the proposed stable scope, representation or semantics require explicit review and new evidence.
 
 No optional integer Charges extension, analytic/source-specific module, interval-valued matrix certificate or general solver is admitted. Release admission must record disposition of all deferred operations in the audited plan and must verify actual provenance, license and notices, crate-name availability and owner authorization. `publish = false` is unchanged. No release tag or publication is authorized by this increment.
 
@@ -51,3 +51,7 @@ Use the [offline archive intake utility](../verification/review_bundle.py) from 
 ## Complete hosted technical qualification
 
 See [complete qualification](COMPLETE_QUALIFICATION.md) for the downstream archive-to-checkout verification, compiler-derived public interface, external consumer matrix, isolated reproduction and final evidence join. The original seven archives and five-job predecessor report remain distinct from the downstream layer. A successful final technical report is not an authenticated admission receipt.
+
+## Consumer documentation and package evidence
+
+The complete workflow includes the [consumer documentation contract](COMPLETE_QUALIFICATION.md#consumer-package-and-docs) and exact 18-recipe inventory. The original source and fixture replay remains mandatory. The final join requires each consumer profile to record the exact documentation source and stdout digests and the inspected local Cargo archive inventory. A successful package check is not a publication receipt or a human usability review.

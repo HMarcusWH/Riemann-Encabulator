@@ -8,6 +8,31 @@ description = "Checked finite mathematical operations and exact-data certificate
 repository = "https://github.com/HMarcusWH/Riemann-Encabulator"
 readme = "README.md"
 publish = false
+include = [
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE",
+    "/CITATION.cff",
+    "/CHANGELOG.md",
+    "/rust-toolchain.toml",
+    "/src/**",
+    "/examples/**",
+    "/tests/**",
+    "/docs/README.md",
+    "/docs/GETTING_STARTED.md",
+    "/docs/COOKBOOK.md",
+    "/docs/API.md",
+    "/docs/SPEC.md",
+    "/docs/NUMERICS.md",
+    "/docs/LIMITATIONS.md",
+    "/docs/PROVENANCE.md",
+    "/docs/PERFORMANCE.md",
+    "/docs/MATHEMATICAL_FOUNDATIONS.md",
+    "/docs/DEFERRED_OPERATIONS.md",
+    "/docs/guide/**",
+]
 
 [dependencies]
 

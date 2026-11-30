@@ -107,6 +107,14 @@ def package():
         "docs/INDEPENDENT_REVIEW.md", "verification/release_scope.json",
         "verification/reconcile_evidence.py", "verification/test_evidence.py",
         "verification/review_bundle.py", "docs/ADVERSARIAL_AUDIT.md",
+        "verification/qualification_support.py", "verification/fetch_review_bundle.py",
+        "verification/check_compiler_api.py", "verification/compiler_api_contract.json",
+        "verification/compiler_preflight.py",
+        "verification/test_compiler_api.py", "verification/test_qualification_support.py",
+        "verification/test_provider_diagnostics.py",
+        "verification/run_consumer.py", "verification/consumer/api_probe.rs",
+        "verification/reproduce.py", "verification/final_qualification.py",
+        "docs/COMPLETE_QUALIFICATION.md",
     }
     require(required <= listed, "package list omitted required source/notice")
     require(not any(p.startswith("target/") or p.startswith(".git/") for p in listed), "generated/internal package path")

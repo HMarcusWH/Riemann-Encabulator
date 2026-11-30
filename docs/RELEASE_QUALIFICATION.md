@@ -47,3 +47,7 @@ Use actual integer run and attempt identifiers in place of the placeholders. The
 ## Archive-level review
 
 Use the [offline archive intake utility](../verification/review_bundle.py) from the reviewed assurance revision with the exact tested checkout supplied separately. See the [adversarial audit and reproduction instructions](ADVERSARIAL_AUDIT.md). This verifies the archive bytes against independently obtained provider metadata before invoking the historical checker, rather than treating extracted JSON files alone as sufficient provenance. It does not replace independent review or generate an authenticated receipt.
+
+## Complete hosted technical qualification
+
+See [complete qualification](COMPLETE_QUALIFICATION.md) for the downstream archive-to-checkout verification, compiler-derived public interface, external consumer matrix, isolated reproduction and final evidence join. The original seven archives and five-job predecessor report remain distinct from the downstream layer. A successful final technical report is not an authenticated admission receipt.

@@ -19,3 +19,7 @@ Candidate version: `1.0.0-rc.1`. Status: **BLOCKED / NOT_AUTHENTICATED**. This i
 | Crate-name availability and publication authorization | Not confirmed; publication disabled | Fresh registry availability check and separate explicit owner authorization |
 
 No checkbox in an authored document or structurally reconciled record counts as authentication. Do not tag, publish, claim stable API admission or change `publish` based only on CI. A final version or source change requires a new exact candidate and fresh qualification.
+
+## Additional mandatory technical checks
+
+The four additional E5 checks are described in [complete qualification](COMPLETE_QUALIFICATION.md). Require actual successful archive reconciliation (both Python modes), compiler-derived public API audit, external consumer debug/release execution on all three platforms, and isolated reproduction, plus actual completion of the final technical reporter. Do not treat an intermediate DOWNSTREAM_PENDING entry as a completed check. All independent review and authorization requirements above remain unchanged.

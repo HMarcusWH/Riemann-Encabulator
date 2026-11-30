@@ -99,6 +99,8 @@ jobs:
           python3 -B -O verification/reconcile_evidence.py scope
           python3 -B verification/test_evidence.py
           python3 -B -O verification/test_evidence.py
+          python3 -B verification/test_provider_diagnostics.py
+          python3 -B -O verification/test_provider_diagnostics.py
       - name: Record mapped normal reference execution
         id: replay-reference-normal
         run: python3 -B verification/reconcile_evidence.py capture --lane reference-normal
@@ -144,6 +146,21 @@ jobs:
           name: rustfmt-review-${{ github.run_id }}-${{ github.run_attempt }}
           path: target/format-review/rustfmt.patch
           if-no-files-found: error
+      - name: Compiler inspection preflight
+        id: compiler-preflight
+        run: |
+          rustup toolchain install nightly-2025-03-20 --profile minimal
+          python3 -B verification/test_compiler_api.py
+          python3 -B -O verification/test_compiler_api.py
+          python3 -B verification/compiler_preflight.py
+          python3 -B -O verification/compiler_preflight.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ failure() && steps.compiler-preflight.outcome == 'failure' }}
+        with:
+          name: diagnostic-rustdoc-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/compiler-diagnostics/*.json
+          if-no-files-found: warn
+
   traceability:
     runs-on: ubuntu-latest
     outputs:
@@ -212,4 +229,118 @@ jobs:
           path: |
             target/traceability/evidence-report/run-outcomes.json
             target/traceability/evidence-report/qualification-inventory.json
+          if-no-files-found: error
+  archive-reconciliation:
+    name: Archive reconciliation
+    needs: [test, reference-and-portability, traceability, evidence-report]
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify actual seven primary archives and both Python modes
+        env:
+          REKG_READ_TOKEN: ${{ github.token }}
+        run: python3 -B verification/fetch_review_bundle.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualification-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/complete-qualification/${{ github.run_id }}-${{ github.run_attempt }}/archive.json
+          if-no-files-found: error
+  compiler-api:
+    name: Compiler API audit
+    needs: [archive-reconciliation]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install inspection-only pinned nightly
+        run: rustup toolchain install nightly-2025-03-20 --profile minimal
+      - name: Exercise compiler API and qualification adapter controls
+        run: |
+          python3 -B verification/test_compiler_api.py
+          python3 -B -O verification/test_compiler_api.py
+          python3 -B verification/test_qualification_support.py
+          python3 -B -O verification/test_qualification_support.py
+      - name: Materialize compiler-derived public interface
+        id: compiler-audit
+        run: |
+          rustc +nightly-2025-03-20 -vV
+          rustdoc +nightly-2025-03-20 -vV
+          cargo +nightly-2025-03-20 rustdoc --offline --locked --lib -- -Z unstable-options --output-format json
+          python3 -B verification/check_compiler_api.py --rustdoc target/doc/riemann_encabulator.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ failure() && steps.compiler-audit.outcome == 'failure' }}
+        with:
+          name: diagnostic-rustdoc-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/doc/riemann_encabulator.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualification-compiler-api-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/complete-qualification/${{ github.run_id }}-${{ github.run_attempt }}/compiler-api.json
+          if-no-files-found: error
+  consumer:
+    needs: [archive-reconciliation]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned stable compiler
+        run: rustup toolchain install 1.85.1 --profile minimal
+      - name: External package consumer and compile-fail probes
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} -B verification/run_consumer.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualification-consumer-${{ runner.os == 'Linux' && 'linux' || runner.os == 'Windows' && 'windows' || 'macos' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/complete-qualification/${{ github.run_id }}-${{ github.run_attempt }}/consumer-${{ runner.os == 'Linux' && 'linux' || runner.os == 'Windows' && 'windows' || 'macos' }}.json
+          if-no-files-found: error
+  clean-reproduction:
+    name: Clean reproduction
+    needs: [archive-reconciliation, traceability]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned stable compiler
+        run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+      - name: Reproduce with fresh offline build directories
+        env:
+          REKG_EXPECTED_GRAPH: ${{ needs.traceability.outputs.graph_sha256 }}
+        run: python3 -B verification/reproduce.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualification-reproduction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/complete-qualification/${{ github.run_id }}-${{ github.run_attempt }}/reproduction.json
+          if-no-files-found: error
+  final-qualification:
+    name: Final technical qualification
+    if: ${{ always() }}
+    needs: [test, reference-and-portability, traceability, evidence-report, archive-reconciliation, compiler-api, consumer, clean-reproduction]
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Join actual completed jobs and exact evidence records
+        env:
+          REKG_READ_TOKEN: ${{ github.token }}
+        run: python3 -B verification/final_qualification.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualification-final-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/complete-qualification/${{ github.run_id }}-${{ github.run_attempt }}/final.json
           if-no-files-found: error

@@ -208,6 +208,38 @@
       "procedure_path": ".github/workflows/ci.yml",
       "procedure_locator": "reference-and-portability / Release scope and replay controls; Record mapped normal and optimized reference execution; test matrix / Record mapped debug and release Rust execution; replay artifact uploads",
       "description": "Check frozen candidate scope and execute separately recorded exact reference/test-target replays. Structural replay records require independent authentication; no release receipt is generated."
+    },
+    {
+      "id": "ARCHIVE-RECONCILIATION",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "Archive reconciliation / Verify actual seven primary archives and both Python modes",
+      "description": "Verify exact current-run raw ZIP digests and complete archive-to-replay reconciliation in normal and optimized Python, including corruption controls."
+    },
+    {
+      "id": "COMPILER-API-AUDIT",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "Compiler API audit / Materialize compiler-derived public interface",
+      "description": "Cross-check the pinned rustdoc JSON public interface, nominal signatures, fields, variants, and explicit traits against the frozen authored inventory."
+    },
+    {
+      "id": "EXTERNAL-CONSUMER",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "consumer matrix / External package consumer and compile-fail probes",
+      "description": "Stage the listed package bytes outside the repository and execute all mapped mathematical reference/control tests and typed public-interface/privacy probes in both profiles on all three hosts."
+    },
+    {
+      "id": "CLEAN-REPRODUCTION",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "Clean reproduction / Reproduce with fresh offline build directories",
+      "description": "Repeat deterministic mathematical checks, graph, API and package policy with clean source and fresh offline build directories; compare exact case and graph results."
     }
   ],
   "gates": [
@@ -302,7 +334,11 @@
         "PACKAGE-CHECK",
         "API-INVENTORY",
         "BENCHMARK-RECORD",
-        "EXECUTION-REPLAY"
+        "EXECUTION-REPLAY",
+        "ARCHIVE-RECONCILIATION",
+        "COMPILER-API-AUDIT",
+        "EXTERNAL-CONSUMER",
+        "CLEAN-REPRODUCTION"
       ],
       "description": "Global policy and qualification checks; no publication."
     },

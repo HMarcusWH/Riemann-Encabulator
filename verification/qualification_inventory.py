@@ -5,6 +5,7 @@ import tempfile
 
 import check_api
 import check_graph as g
+import qualification_support as qualification
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,7 +44,8 @@ def main():
     for cid in ("REFERENCE-NORMAL", "REFERENCE-OPTIMIZED", "BARE-METAL-CHECK", "MSRV-CHECK",
                 "DEPENDENCY-POLICY", "FORMAT", "CLIPPY", "PACKAGE-CHECK", "API-INVENTORY", "BENCHMARK-RECORD"):
         lane[cid] = reference
-    require(set(lane) == {cid for cid, check in reg.checks.items() if check["kind"] == "automated"}, "unmapped check lane")
+    require(not (set(lane) & set(qualification.CHECK_JOBS)) and
+            set(lane) | set(qualification.CHECK_JOBS) == {cid for cid, check in reg.checks.items() if check["kind"] == "automated"}, "unmapped check lane")
     def gate_row(gid):
         gate = reg.gates[gid]
         checks = []
@@ -51,7 +53,8 @@ def main():
             check = reg.checks[cid]
             checks.append({"check_id": cid, "procedure_path": check["procedure_path"],
                            "procedure_locator": check["procedure_locator"],
-                           "state": "REVIEW_PENDING" if check["kind"] == "review" else "UNAUTHENTICATED_JOB_CONTEXT",
+                           "state": ("REVIEW_PENDING" if check["kind"] == "review" else
+                                     "DOWNSTREAM_PENDING" if cid in qualification.CHECK_JOBS else "UNAUTHENTICATED_JOB_CONTEXT"),
                            "job_context": [jobs[n] for n in lane.get(cid, [])]})
         return {"gate_id": gid, "level": gate["level"], "checks": checks}
     rows = []

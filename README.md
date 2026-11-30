@@ -272,7 +272,7 @@ These results apply to their exact historical revisions. They do not automatical
 
 ## The Rust Unit
 
-**Status: v0.7.0 candidate, pre-release development.**
+**Status: v0.9.0 candidate, pre-release development.**
 
 The present repository implements selected reusable finite-mathematical components of the original research. It does not yet implement the complete mathematical apparatus described in the technical demonstration.
 
@@ -288,7 +288,7 @@ The present repository implements selected reusable finite-mathematical componen
 | Extended finite algebra | Implemented — [PR #5](https://github.com/HMarcusWH/Riemann-Encabulator/pull/5) |
 | Ordinary polynomial mathematics and constraints | Implemented — [PR #7](https://github.com/HMarcusWH/Riemann-Encabulator/pull/7) |
 | Block-matrix mathematics | Implemented — [PR #8](https://github.com/HMarcusWH/Riemann-Encabulator/pull/8) |
-| Finite stopping-tree algebra | Implemented in the v0.7 candidate — qualification required |
+| Finite stopping-tree algebra | Implemented — [PR #9](https://github.com/HMarcusWH/Riemann-Encabulator/pull/9) |
 | REKG-Lite traceability | Implemented — [foundation PR #4](https://github.com/HMarcusWH/Riemann-Encabulator/pull/4) |
 
 The v0.3 increment added rational dot products, borrowed matrix/transpose views, caller-buffer matrix multiplication and quadratic forms, exact weighted Gram entries and ordered minors, and signed finite energy expansions. Arithmetic success gives the exact represented result; intermediate overflow may prevent a result. Matrix product output must be discarded on arithmetic failure. Nonnegative Gram determinants require explicitly nonnegative weights.
@@ -299,7 +299,9 @@ The v0.5 increment added finite exact polynomial arithmetic, formal derivative e
 
 The v0.6 increment added exact rectangular block assembly and extraction and verification of supplied finite matrix equalities. The checkers accept compatible exact rational views, distinguish incorrect supplied candidates from domain or representation errors, and make no claim of canonical solution selection, invertibility, positivity or a general solver. The block copies validate dimensions and output storage before writing.
 
-The v0.7 candidate adds static finite binary-tree topology validation and exact scalar value and threshold predicates for supplied rational costs. Root-zero, parent-before-child arrays have explicit caller-owned depth and value workspaces; leaves remain eligible at all delays, and the strict/non-strict threshold distinction is retained. All 14 selected module records are now implemented in the candidate, subject to current qualification. No generated path or cover witness, adaptive policy, application-specific construction or infinite-horizon claim is introduced. Performance, usability and release review remain separate milestones.
+The v0.7 increment added static finite binary-tree topology validation and exact scalar value and threshold predicates for supplied rational costs. Root-zero, parent-before-child arrays have explicit caller-owned depth and value workspaces; leaves remain eligible at all delays, and the strict/non-strict threshold distinction is retained. All 14 selected mathematical module records are implemented; release qualification remains separate. No generated path or cover witness, adaptive policy, application-specific construction or infinite-horizon claim is introduced. Performance, usability and release review remain separate milestones.
+
+The v0.9 candidate adds an exact-byte-bound public source API census, runnable mathematical examples, a fixed host benchmark record and a per-contract current-run evidence inventory. All mathematical operation bodies remain unchanged. All 63 contracts, 279 mapped reference cases, 65 negative-control records and 31 source records are retained. Ten supplementary benchmark reference answers are independently checked; timings are recorded only by actual host execution. No comparative performance or independent release claim is made.
 
 The core is designed around zero external crate dependencies, `no_std`, forbidden unsafe code, caller-controlled storage, checked arithmetic, and explicit mathematical domains. The Rust library is independent of Lean at runtime and does not require any particular conclusion about the Riemann Hypothesis.
 
@@ -310,10 +312,16 @@ With the pinned Rust toolchain installed:
 ```sh
 cargo test --offline --locked
 cargo run --offline --locked --example matrix_certification
-python3 verification/reference.py
+cargo run --offline --locked --example rational_arithmetic
+cargo run --offline --locked --example matrix_algebra
+cargo run --offline --locked --example polynomial_interpolation
+cargo run --offline --locked --example finite_tree
+python3 -B verification/reference.py
+python3 -B verification/check_api.py
+cargo run --offline --locked --example math_benchmark -- --smoke
 ```
 
-The current example verifies a supplied exact integer factor for a symmetric positive-definite matrix. It does not compute the factor or establish a property of a measured or approximated matrix. The rational and interval types do not enlarge the integer matrix certificate's accepted input domain. The separate rational certificate API consumes exact rational matrix views, not interval enclosures.
+The matrix certification example verifies a supplied exact integer factor for a symmetric positive-definite matrix. It does not compute the factor or establish a property of a measured or approximated matrix. The rational and interval types do not enlarge the integer matrix certificate's accepted input domain. The separate rational certificate API consumes exact rational matrix views, not interval enclosures.
 
 The implemented certificate checker is restricted to its specified input representation. It does not perform automatic factorization, arbitrary-precision arithmetic, floating-point certification, or general numerical verification of the Riemann Hypothesis.
 
@@ -337,6 +345,9 @@ Supporting documentation:
 - [Ordinary polynomial contracts](verification/soundness/polynomial.md)
 - [Abstract block-matrix contracts](verification/soundness/block_schur.md)
 - [Finite tree mathematical contracts](verification/soundness/tree.md)
+- [API and resource inventory](docs/API.md)
+- [Host benchmark protocol](docs/PERFORMANCE.md)
+- [Release qualification inventory](docs/RELEASE_QUALIFICATION.md)
 
 ## Verification and Attribution
 

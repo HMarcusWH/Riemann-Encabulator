@@ -54,7 +54,7 @@ def source_policy():
     empty_dependencies(m)
     require("workspace" not in m and "patch" not in m and "replace" not in m, "unexpected Cargo workspace/override")
     pkg = m["package"]
-    require(pkg["name"] == "riemann-encabulator" and pkg["version"] == "0.7.0", "unexpected package identity")
+    require(pkg["name"] == "riemann-encabulator" and pkg["version"] == "0.9.0", "unexpected package identity")
     require(pkg["publish"] is False and pkg["license"] == "Apache-2.0", "publication/license policy changed")
     require(pkg.get("rust-version") == "1.85", "MSRV changed")
     require(pkg.get("build", False) is False and m.get("lib", {}).get("proc-macro", False) is False, "build script or proc macro")
@@ -99,7 +99,11 @@ def package():
     source_policy()
     files = inventory()
     listed = set(command("cargo", "package", "--list", "--offline", "--locked").splitlines())
-    required = {p for p in files if p.startswith("src/")} | {"Cargo.toml", "Cargo.lock", "LICENSE", "NOTICE", "README.md"}
+    required = {p for p in files if p.startswith(("src/", "examples/"))} | {
+        "Cargo.toml", "Cargo.lock", "LICENSE", "NOTICE", "README.md",
+        "tests/fixtures/benchmark.tsv", "verification/api_inventory.json",
+        "docs/API.md", "docs/PERFORMANCE.md", "docs/RELEASE_QUALIFICATION.md",
+    }
     require(required <= listed, "package list omitted required source/notice")
     require(not any(p.startswith("target/") or p.startswith(".git/") for p in listed), "generated/internal package path")
     # Check a separate staging tree made from the reviewed listed, tracked bytes.

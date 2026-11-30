@@ -25,3 +25,7 @@ The v0.6 candidate verifies supplied ordinary finite matrix identities, not the 
 ## Finite tree boundary
 
 The v0.7 candidate evaluates exact scalar properties of supplied static finite binary trees only. It requires root-zero parent-before-child indexing and rejects shared children and disconnected topology. Boolean threshold results do not return a cover, path, or decision policy. No source-specific graph construction, optional integer Charges extension, arbitrary DAG representation, adaptive observation processing or infinite/cofinal theorem transfer is implemented. See [finite tree contracts](../verification/soundness/tree.md).
+
+## v0.9 qualification and measurement boundary
+
+The selected interface is a pre-release candidate, not a stable ABI or wire format. The API inventory is a conservative source census and reviewed-byte binding, not a complete compiler-derived API or independent review. Measurements of fixed ordinary mathematical examples include result-check overhead and do not establish a performance comparison, application-specific capability or hardware certification. Current-run job context is not an authenticated release receipt. Independent review, exact case/check reconciliation and explicit publication authorization remain outstanding. See [release qualification](RELEASE_QUALIFICATION.md).

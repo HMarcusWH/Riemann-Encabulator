@@ -4,6 +4,8 @@ The original research repository is [Zeta23](https://github.com/HMarcusWH/zeta-2
 
 The [reuse catalogue](https://github.com/HMarcusWH/zeta-23-lean/blob/d649f57310bb05a306d3d488ba019e4ab45b0b20/docs/REUSABLE_COMPONENTS.md) distinguishes portable finite algebra from source-dependent and noncomputable constructions. The machine-readable [theorem map](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/verification/theorem_map.json) identifies the exact reference files and blobs. It is a source correspondence record, not a proof of Rust correctness.
 
+The original [NOTICE](../NOTICE) is retained byte-for-byte. Its reference to `verification/theorem_map.json` identifies a development-repository path, not a required file inside the smaller consumer package. From an unpacked crate, use the immutable theorem-map link above or the included [mathematical foundations index](MATHEMATICAL_FOUNDATIONS.md) to navigate the attribution and source records.
+
 The Rust implementation is a fresh bounded finite-integer and rational implementation of the stated mathematical operations. No upstream Lean source, arithmetic proof tree, binary, or research runtime is vendored. The worked examples and formulas are credited to their source. The original project license and attribution should be consulted before copying any additional code.
 
 The existing repository's Apache-2.0 license is retained. No dual-licensing decision or third-party endorsement is implied.

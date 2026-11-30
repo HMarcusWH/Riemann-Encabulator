@@ -15,10 +15,10 @@ If you already have an application, point the path at your local Encabulator che
 An alternative is a Git dependency pinned to an exact existing revision:
 
 ```toml
-riemann-encabulator = { git = "https://github.com/HMarcusWH/Riemann-Encabulator.git", rev = "7d50b01f5583f914491d27c01332a326fcf981d8", version = "=1.0.0-rc.1" }
+riemann-encabulator = { git = "https://github.com/HMarcusWH/Riemann-Encabulator.git", rev = "449a1995eaac0a523e8fcb18494e27e827f6c554", version = "=1.0.0-rc.1" }
 ```
 
-The first fetch of a Git dependency needs network access. Generate and retain Cargo.lock, then use offline, locked builds once the toolchain and source are available. These examples intentionally use an existing merged RC revision; when selecting a different revision, check its version and qualification independently. There is no crates.io installation instruction until actual publication.
+The first fetch of a Git dependency needs network access. Generate and retain Cargo.lock, then use offline, locked builds once the toolchain and source are available. These examples intentionally use the merged PR #13 source, whose frozen library matches this guide. For a release-candidate reproduction or cold-start review, substitute the exact commit identified by the candidate's qualification record. When selecting a different revision, check its version and qualification independently. There is no crates.io installation instruction until actual publication.
 
 ## Your first program
 

@@ -8,7 +8,7 @@ import hashlib
 import tarfile
 import json
 import os
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -113,7 +113,9 @@ def stage_package(dst, env=None):
         target_dir = Path(directory).resolve()
         build_env["CARGO_TARGET_DIR"] = str(target_dir)
         listed = command("cargo", "+1.85.1", "package", "--list", "--offline", "--locked", env=build_env).splitlines()
-        documentation.check_package_list(listed, expected)
+        # Cargo's human-readable listing uses native Windows separators.
+        # Canonicalize at ingress only; tar members remain strict POSIX paths.
+        listed = set(documentation.check_package_list(listed, expected, windows_listing=os.name == "nt"))
         # Cargo package is a local operation. Do not enable publish or invoke
         # cargo publish, even in dry-run mode. Build checks occur on the
         # inspected, separately extracted bytes below and in consumer CI.
@@ -125,17 +127,18 @@ def stage_package(dst, env=None):
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
         size = archive.stat().st_size
         seen = set()
+        directories = set()
         total = 0
         with tarfile.open(archive, mode="r:gz") as tar:
             for member in tar:
-                pure = PurePosixPath(member.name)
-                require(not pure.is_absolute() and pure.parts and pure.parts[0] == name
-                        and ".." not in pure.parts and "\\" not in member.name, "unsafe package archive path")
-                path = "/".join(pure.parts[1:])
+                path = documentation.archive_member_path(member.name, name, directory=member.isdir())
                 if member.isdir():
-                    require(not path or any(p.startswith(path + "/") for p in listed), "unexpected archive directory")
+                    require(path not in directories and path not in seen and
+                            (not path or any(p.startswith(path + "/") for p in listed)),
+                            "unexpected or duplicate archive directory")
+                    directories.add(path)
                     continue
-                require(member.isfile() and path in listed and path not in seen
+                require(member.isfile() and path in listed and path not in seen and path not in directories
                         and 0 <= member.size <= 16 * 1024 * 1024, "unexpected, duplicate or unsafe archive entry")
                 total += member.size
                 require(total <= 32 * 1024 * 1024, "oversized package contents")

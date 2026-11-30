@@ -24,12 +24,12 @@
 
 ## Quick start
 
-Install Rust with rustup and Git first. For a reproducible trial, use the following existing merged RC source revision. It is an example of a source dependency, not an assertion that the final release has been admitted.
+Install Rust with rustup and Git first. For a reproducible trial, use the merged technical-qualification RC revision below. It contains the same frozen library used by this guide. The PR #13 tree passed complete automated qualification; independent admission and qualification of a later integrated candidate are separate.
 
 ```sh
 rustup toolchain install 1.85.1 --profile minimal
 git clone https://github.com/HMarcusWH/Riemann-Encabulator.git
-git -C Riemann-Encabulator checkout --detach 7d50b01f5583f914491d27c01332a326fcf981d8
+git -C Riemann-Encabulator checkout --detach 449a1995eaac0a523e8fcb18494e27e827f6c554
 cargo +1.85.1 new encabulator-demo --bin
 cd encabulator-demo
 ```
@@ -102,4 +102,4 @@ The selected mathematical results are useful independently of the scientific adm
 
 ## License and citation
 
-Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE), [citation](CITATION.cff) and [changelog](CHANGELOG.md). Cite the exact source revision.
+Apache-2.0. See [LICENSE](LICENSE), [NOTICE](NOTICE), [citation](CITATION.cff), [provenance](docs/PROVENANCE.md) and [changelog](CHANGELOG.md). Cite the exact source revision.

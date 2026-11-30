@@ -29,11 +29,68 @@ class DocsControls(unittest.TestCase):
     def test_package_list(self):
         expected = {"Cargo.toml", "README.md", "src/lib.rs"}
         valid = sorted(expected | {"Cargo.toml.orig", ".cargo_vcs_info.json"})
-        d.check_package_list(valid, expected)
+        self.assertEqual(d.check_package_list(valid, expected), valid)
+        without_vcs = [p for p in valid if p != ".cargo_vcs_info.json"]
+        self.assertEqual(d.check_package_list(without_vcs, expected), without_vcs)
         for actual in (valid + ["verification/internal.py"], valid + [valid[0]], [x for x in valid if x != "README.md"],
                        [x for x in valid if x != "Cargo.toml.orig"]):
             with self.assertRaises(ValueError):
                 d.check_package_list(actual, expected)
+
+    def test_windows_package_list(self):
+        # Exercise the entire current package, not just a one-path example.
+        expected = d.package_paths(d.ROOT, d.inventory(d.ROOT))
+        canonical = sorted(expected | {"Cargo.toml.orig", ".cargo_vcs_info.json"})
+        native = [p.replace("/", "\\") for p in canonical]
+        self.assertEqual(d.check_package_list(native, expected, windows_listing=True), canonical)
+        self.assertEqual(d.check_package_list(canonical, expected, windows_listing=True), canonical)
+        with self.assertRaisesRegex(ValueError, "duplicate Cargo package path"):
+            d.check_package_list(native + ["src/lib.rs"], expected, windows_listing=True)
+        # Native listing spellings are not accepted as canonical archive/evidence paths.
+        with self.assertRaises(ValueError):
+            d.check_package_list(native, expected)
+        with self.assertRaisesRegex(ValueError, "missing=.*src/lib.rs.*unexpected=.*src/Lib.rs"):
+            d.check_package_list([p.replace("src\\lib.rs", "src\\Lib.rs") for p in native],
+                                 expected, windows_listing=True)
+
+    def test_unsafe_package_paths(self):
+        expected = {"src/lib.rs"}
+        for path in ("", ".", "..", "/src/lib.rs", "\\src\\lib.rs", "\\\\server\\share\\lib.rs",
+                     "C:src\\lib.rs", "C:\\src\\lib.rs", "src\\lib.rs:stream",
+                     "\\\\?\\C:\\src\\lib.rs", "../src/lib.rs", "src/../lib.rs",
+                     "src\\..\\lib.rs", "src/./lib.rs", "src\\.\\lib.rs",
+                     "src//lib.rs", "src\\\\lib.rs", "src/lib.rs/", "src/lib.rs.",
+                     "src/lib.rs ", "src/lib.rs\n", "src/lib.rs\0"):
+            for windows in (False, True):
+                with self.subTest(path=path, windows=windows), self.assertRaisesRegex(
+                        ValueError, "invalid package path|unsafe or noncanonical package path"):
+                    d.check_package_list(["Cargo.toml.orig", path], expected, windows_listing=windows)
+
+    def test_archive_member_paths(self):
+        crate = "riemann-encabulator-1.0.0-rc.1"
+        self.assertEqual(d.archive_member_path(crate, crate, directory=True), "")
+        self.assertEqual(d.archive_member_path(crate + "/src/", crate, directory=True), "src")
+        self.assertEqual(d.archive_member_path(crate + "/src/lib.rs", crate), "src/lib.rs")
+        for path in (crate, crate + "/src\\lib.rs", crate + "/src//lib.rs", crate + "/src/./lib.rs",
+                     crate + "/src/../lib.rs", crate + "/src/lib.rs:stream",
+                     crate + "/src/lib.rs/", "/" + crate + "/src/lib.rs",
+                     "other/src/lib.rs", crate + "-other/src/lib.rs", "C:/" + crate + "/src/lib.rs"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                d.archive_member_path(path, crate)
+        with self.assertRaises(ValueError):
+            d.archive_member_path(crate + "/src//", crate, directory=True)
+
+    def test_review_navigation(self):
+        tracked = d.inventory(d.ROOT)
+        self.assertGreater(d.check_review_navigation(d.ROOT, tracked), 0)
+        original = d.read
+        for path, heading in (("docs/COMPLETE_QUALIFICATION.md", "## Consumer package and docs"),
+                              ("docs/INDEPENDENT_REVIEW.md", "## Cold-start usability review")):
+            def joined(root, name):
+                text = original(root, name)
+                return text.replace("\n\n" + heading, " " + heading, 1) if name == path else text
+            with self.subTest(path=path), patch.object(d, "read", side_effect=joined), self.assertRaises(ValueError):
+                d.check_review_navigation(d.ROOT, tracked)
 
     def test_local_link_and_anchor(self):
         with tempfile.TemporaryDirectory() as folder:

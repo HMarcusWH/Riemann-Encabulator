@@ -27,6 +27,9 @@ CONSUMER_DOCS = {"docs/" + p + ".md" for p in (
     "LIMITATIONS", "PROVENANCE", "PERFORMANCE", "MATHEMATICAL_FOUNDATIONS",
     "DEFERRED_OPERATIONS",
 )} | GUIDE_PATHS | {"README.md", "CHANGELOG.md"}
+REVIEW_DOCS = {"docs/COMPLETE_QUALIFICATION.md", "docs/INDEPENDENT_REVIEW.md",
+               "docs/RELEASE_CHECKLIST.md", "docs/RELEASE_QUALIFICATION.md",
+               "docs/FOUNDATION_QUALIFICATION.md", "docs/ARCHITECTURE.md"}
 ROOT_FILES = {"Cargo.toml", "Cargo.lock", "README.md", "LICENSE", "NOTICE",
               "CITATION.cff", "CHANGELOG.md", "rust-toolchain.toml"}
 INCLUDE = {"/" + p for p in ROOT_FILES | (CONSUMER_DOCS - GUIDE_PATHS)} | {
@@ -101,14 +104,43 @@ def package_paths(root, tracked):
     return ROOT_FILES | CONSUMER_DOCS | {p for p in tracked if p.startswith(("src/", "tests/", "examples/"))}
 
 
-def check_package_list(listed, expected):
-    # Cargo adds the original manifest and VCS metadata. Cargo.lock is
-    # already part of our intended tracked package inventory.
-    rows = list(listed)
+def canonical_package_path(name, *, windows_listing=False):
+    """Portable relative file name; normalize only the native Cargo listing."""
+    require(isinstance(name, str) and bool(name), "invalid package path")
+    path = name.replace("\\", "/") if windows_listing else name
+    # The reviewed package uses portable ASCII file names. Reject rather than
+    # resolve traversal, roots, drives, ADS, empty components or path aliases.
+    require(re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", path) is not None
+            and all(part not in (".", "..") and not part.endswith(".")
+                    for part in path.split("/")), "unsafe or noncanonical package path: " + repr(name))
+    return path
+
+
+def check_package_list(listed, expected, *, windows_listing=False):
+    # Cargo adds the original manifest and optional VCS metadata. Cargo.lock
+    # is already part of our intended tracked package inventory.
+    rows = [canonical_package_path(name, windows_listing=windows_listing) for name in listed]
     actual = set(rows)
-    require(len(rows) == len(actual), "duplicate Cargo package path")
-    require(expected | {"Cargo.toml.orig"} <= actual <= expected | {"Cargo.toml.orig", ".cargo_vcs_info.json"},
-            "unexpected/missing package paths: " + repr(sorted(actual ^ (expected | {"Cargo.toml.orig"}))))
+    require(len(rows) == len(actual), "duplicate Cargo package path after normalization")
+    required = set(expected) | {"Cargo.toml.orig"}
+    allowed = required | {".cargo_vcs_info.json"}
+    missing, unexpected = required - actual, actual - allowed
+    require(not missing and not unexpected,
+            "package inventory mismatch: missing=" + repr(sorted(missing)) +
+            "; unexpected=" + repr(sorted(unexpected)))
+    return sorted(actual)
+
+
+def archive_member_path(name, crate_name, *, directory=False):
+    """Archive/evidence paths must already be canonical POSIX paths."""
+    if directory and name.endswith("/"):
+        name = name[:-1]
+    path = canonical_package_path(name)
+    if path == crate_name and directory:
+        return ""
+    prefix = crate_name + "/"
+    require(path.startswith(prefix), "unexpected archive root: " + repr(name))
+    return path[len(prefix):]
 
 
 def strip_fences(text):
@@ -165,6 +197,14 @@ def check_links(root, paths, docs=CONSUMER_DOCS):
                             "unsupported local source fragment: " + raw)
             count += 1
     return count
+
+
+def check_review_navigation(root, tracked):
+    require(REVIEW_DOCS <= tracked, "missing release-review documents")
+    for path, anchor in (("docs/COMPLETE_QUALIFICATION.md", "consumer-package-and-docs"),
+                         ("docs/INDEPENDENT_REVIEW.md", "cold-start-usability-review")):
+        require(anchor in anchors(read(root, path)), "missing release-review heading: " + path + "#" + anchor)
+    return check_links(root, tracked, docs=REVIEW_DOCS)
 
 
 def parse_recipes(text, path):
@@ -284,8 +324,11 @@ def verify_indexes(root):
 
 
 def validate(root=ROOT):
-    paths = package_paths(root, inventory(root))
+    tracked = inventory(root)
+    paths = package_paths(root, tracked)
     count = check_links(root, paths)
+    review_count = check_review_navigation(root, tracked)
+    print(f"REVIEW_LINKS_OK: {review_count} local release-review links")
     check_cookbook(root, recipes(root))
     verify_indexes(root)
     require("1.0.0-rc.1" in read(root, "README.md") and "unpublished" in read(root, "README.md").lower()

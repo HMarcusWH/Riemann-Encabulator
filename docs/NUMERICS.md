@@ -27,3 +27,7 @@ The v0.5 candidate retains bounded checked Rational operations and adds no alloc
 ## Abstract block-matrix arithmetic
 
 Assembly and extraction copy exact represented values after checked shape and containment validation. There are no numerical intermediates in these copy routines. The supplied-equation checks use the same bounded rational multiplication, addition and subtraction as prior increments; even a final representable identity can return Overflow. They evaluate all entries despite an earlier inequality, so false does not conceal later arithmetic failure. No allocation, matrix inverse, approximate rank test, tolerance, or automatic coordinate transformation is introduced. See [block-matrix contracts](../verification/soundness/block_schur.md).
+
+## Finite tree resources
+
+The v0.7 candidate validates the flat topology before evaluating its finite scalar value. All lengths are checked before writes, invalid topology may modify only the depth workspace, and failed workspaces are not accepted results. Min/max operations select represented costs using exact Rational ordering, without new cost arithmetic. Validation uses n usize entries; evaluation additionally uses n Rational entries. Work is O(n), with constant auxiliary storage and stack depth; excessive delays require no delay-sized storage or iteration. The strict ordered topology is an explicit representation restriction. See [finite tree contracts](../verification/soundness/tree.md).

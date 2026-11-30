@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 0.7.0 finite tree mathematics candidate
+
+- Add flat rooted binary-tree representation, topology validation and exact finite scalar value and threshold predicates; leaves remain eligible at every delay.
+- Require parent-before-child indices, unique parenthood, full reachability and exact workspace lengths. Iterative evaluation uses O(n) caller storage and constant additional stack depth, independent of delay.
+- Activate the remaining planned contract ID and add four contracts, 50 exact shared cases, five controls and six pinned declaration records. Preserve all 229 earlier cases and original source records; 14 implemented modules and 63 contracts in the candidate.
+- Keep future lifecycle controls on isolated synthetic fixtures, without altering the graph validator. No generated witnesses, external dependencies, application-specific operations, publication or independent review claim.
+
 ## Unreleased — 0.6.0 abstract block-matrix mathematics candidate
 
 - Add checked rectangular block assembly and extraction, including logical transpose views and empty shapes.

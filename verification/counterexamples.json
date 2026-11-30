@@ -660,6 +660,61 @@
       "test_path": "tests/block_schur.rs",
       "test_name": "schur_boundary_controls",
       "fixture_paths": []
+    },
+    {
+      "id": "ev:TREE-NODE-CONTROL",
+      "contract_id": "ctr:TREE-NODE",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Rational normalization, variant distinction, child ordering, and Copy/equality behavior.",
+      "expected": "Exact fields and variant; no topology inference.",
+      "test_path": "tests/tree.rs",
+      "test_name": "node_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:TREE-VALIDATE-CONTROL",
+      "contract_id": "ctr:TREE-VALIDATE",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Empty, duplicate/shared children, backwards and out-of-range edges, unreachable nodes and wrong workspace length.",
+      "expected": "Valid depths or explicit error; no invalid topology accepted.",
+      "test_path": "tests/tree.rs",
+      "test_name": "topology_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:PLANNED-TREE-CONTROL",
+      "contract_id": "ctr:PLANNED-TREE",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Workspace lengths, invalid topology, a deep static tree, excessive delay, exact finite values.",
+      "expected": "No recursive stack or delay-sized state; exact scalar or error.",
+      "test_path": "tests/tree.rs",
+      "test_name": "value_workspace_and_deep_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:TREE-COVER-CONTROL",
+      "contract_id": "ctr:TREE-COVER",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Threshold ties, delay, negative costs, invalid topology and inadequate workspace.",
+      "expected": "Exact Boolean comparison or explicit error.",
+      "test_path": "tests/tree.rs",
+      "test_name": "cover_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:TREE-HIGH-PATH-CONTROL",
+      "contract_id": "ctr:TREE-HIGH-PATH",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Threshold ties, signed extrema, delay including usize::MAX, invalid topology and inadequate workspace.",
+      "expected": "Exact strict Boolean or explicit error.",
+      "test_path": "tests/tree.rs",
+      "test_name": "high_path_controls",
+      "fixture_paths": []
     }
   ]
 }

@@ -84,3 +84,8 @@ run_polynomial_reference(root)
 from block_reference import run as run_block_reference
 
 run_block_reference(root)
+
+# v0.7 retains all earlier exact cases and adds finite tree identities.
+from tree_reference import run as run_tree_reference
+
+run_tree_reference(root)

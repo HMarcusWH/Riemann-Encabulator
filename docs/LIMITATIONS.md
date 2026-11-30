@@ -21,3 +21,7 @@ The v0.5 candidate operates on supplied exact finite ascending-degree rational c
 ## Abstract block-matrix boundary
 
 The v0.6 candidate verifies supplied ordinary finite matrix identities, not the existence or uniqueness of an unsupplied solution. A successful equality does not establish invertibility, orthogonality, positive definiteness, or a canonical response. Failed input premises or unrepresentable intermediates are errors. There is no singular operator solver, inverse, application-specific operator, analytic theorem transfer, or continuous approximation guarantee. See [block-matrix contracts](../verification/soundness/block_schur.md).
+
+## Finite tree boundary
+
+The v0.7 candidate evaluates exact scalar properties of supplied static finite binary trees only. It requires root-zero parent-before-child indexing and rejects shared children and disconnected topology. Boolean threshold results do not return a cover, path, or decision policy. No source-specific graph construction, optional integer Charges extension, arbitrary DAG representation, adaptive observation processing or infinite/cofinal theorem transfer is implemented. See [finite tree contracts](../verification/soundness/tree.md).

@@ -17,7 +17,8 @@
         "mod:POLYNOMIAL",
         "mod:BASIS",
         "mod:BLOCK",
-        "mod:SCHUR"
+        "mod:SCHUR",
+        "mod:TREE"
       ],
       "description": "Public module facade, no_std, forbids unsafe; Error re-export."
     },
@@ -150,12 +151,12 @@
     {
       "id": "mod:TREE",
       "path": "src/tree.rs",
-      "state": "planned",
+      "state": "implemented",
       "depends_on": [
         "mod:RATIONAL",
         "mod:ERROR"
       ],
-      "description": "Proposed finite abstract cost trees."
+      "description": "Exact supplied finite static binary tree scalar mathematics and topology validation."
     }
   ],
   "contracts": [
@@ -1955,18 +1956,147 @@
       "module_id": "mod:TREE",
       "rust_symbol": "riemann_encabulator::tree::value",
       "aliases": [],
-      "state": "planned",
-      "release_scope": false,
-      "spec_path": "docs/BUILD_PLAN.md",
-      "spec_locator": "§5 PR 8 — Finite discrete mathematics",
-      "domain": "Future independently reviewed finite mathematical domain.",
-      "claim": "Abstract finite binary observation-tree recursion with eligibility delay.",
-      "representation": "To be specified in the future feature increment.",
-      "errors": "No implemented API.",
-      "resources": "Future explicit resource specification.",
-      "mutation": "Pure calculation or borrowed immutable view; no caller output is mutated.",
-      "required_gates": [],
-      "reference_cases": []
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/tree.md",
+      "spec_locator": "PLANNED-TREE",
+      "domain": "Validated finite root-zero binary tree with represented rational costs, natural delay, two exact-length caller arrays.",
+      "claim": "Exact finite source value under rational restriction; leaves eligible at every delay. Reverse traversal evaluates local min/max recursion.",
+      "representation": "Canonical bounded Rational costs and usize indices/depths. Exact ordering compares rational cross products within i128. Caller slice lengths and forward topology validated; no cost sums, floating point or allocation.",
+      "errors": "DimensionMismatch, InvalidDomain or checked depth Overflow; no cost arithmetic overflow.",
+      "resources": "O(n) work, n usize plus n Rational workspace entries, O(1) additional storage; constant stack, independent of delay.",
+      "mutation": "Length errors leave both arrays unchanged; topology failure can alter depths but not values; no accepted result on error.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-PLANNED-TREE-01",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-01",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "5/1"
+        },
+        {
+          "id": "REF-PLANNED-TREE-02",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-02",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "5/1"
+        },
+        {
+          "id": "REF-PLANNED-TREE-03",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-03",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "8/1"
+        },
+        {
+          "id": "REF-PLANNED-TREE-04",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-04",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "8/1"
+        },
+        {
+          "id": "REF-PLANNED-TREE-05",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-05",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "-4/7"
+        },
+        {
+          "id": "REF-PLANNED-TREE-06",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-06",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "-1/2"
+        },
+        {
+          "id": "REF-PLANNED-TREE-07",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-07",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "1/3"
+        },
+        {
+          "id": "REF-PLANNED-TREE-08",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-08",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "0/1"
+        },
+        {
+          "id": "REF-PLANNED-TREE-09",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-09",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "2/1"
+        },
+        {
+          "id": "REF-PLANNED-TREE-10",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-PLANNED-TREE-10",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "InvalidDomain"
+        }
+      ]
     },
     {
       "id": "ctr:RAT-DOT",
@@ -4488,6 +4618,594 @@
           "rust_test_path": "tests/block_schur.rs",
           "rust_test_name": "shared_block_schur_cases",
           "expected": "true"
+        }
+      ]
+    },
+    {
+      "id": "ctr:TREE-NODE",
+      "module_id": "mod:TREE",
+      "rust_symbol": "riemann_encabulator::tree::Node",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/tree.md",
+      "spec_locator": "TREE-NODE",
+      "domain": "A represented Rational cost and, for a fork, two usize child indices.",
+      "claim": "Fieldwise leaf or binary fork representation, Copy/Clone/Debug/PartialEq/Eq; isolated node does not assert topology.",
+      "representation": "Canonical bounded Rational costs and usize indices/depths. Exact ordering compares rational cross products within i128. Caller slice lengths and forward topology validated; no cost sums, floating point or allocation.",
+      "errors": "Infallible representation of supplied fields.",
+      "resources": "O(1) work and storage.",
+      "mutation": "Immutable value representation.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-TREE-NODE-01",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-01",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "L:0/1"
+        },
+        {
+          "id": "REF-TREE-NODE-02",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-02",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "L:1/2"
+        },
+        {
+          "id": "REF-TREE-NODE-03",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-03",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "L:-1/3"
+        },
+        {
+          "id": "REF-TREE-NODE-04",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-04",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "L:-9223372036854775808/1"
+        },
+        {
+          "id": "REF-TREE-NODE-05",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-05",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "L:9223372036854775807/1"
+        },
+        {
+          "id": "REF-TREE-NODE-06",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-06",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "F:3/1:1:2"
+        },
+        {
+          "id": "REF-TREE-NODE-07",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-07",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "F:-1/2:4:5"
+        },
+        {
+          "id": "REF-TREE-NODE-08",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-08",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "F:0/1:2:1"
+        },
+        {
+          "id": "REF-TREE-NODE-09",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-09",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "F:3/4:1:1"
+        },
+        {
+          "id": "REF-TREE-NODE-10",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-NODE-10",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "F:1/1:0:0"
+        }
+      ]
+    },
+    {
+      "id": "ctr:TREE-VALIDATE",
+      "module_id": "mod:TREE",
+      "rust_symbol": "riemann_encabulator::tree::validate",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/tree.md",
+      "spec_locator": "TREE-VALIDATE",
+      "domain": "Nonempty flat root-zero binary tree in strict parent-before-child order, exactly n usize workspace entries.",
+      "claim": "Success iff topology is valid and workspace holds exact node depths. No cycles, repeated/shared children, invalid indices or unreachable nodes.",
+      "representation": "Canonical bounded Rational costs and usize indices/depths. Exact ordering compares rational cross products within i128. Caller slice lengths and forward topology validated; no cost sums, floating point or allocation.",
+      "errors": "DimensionMismatch, InvalidDomain or checked depth Overflow.",
+      "resources": "O(n) work, n caller-owned usize entries, O(1) additional storage; constant stack.",
+      "mutation": "Length mismatch leaves workspace unchanged; discard after other failures.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-TREE-VALIDATE-01",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-01",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "0,1,1,2,2,2,2"
+        },
+        {
+          "id": "REF-TREE-VALIDATE-02",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-02",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "0"
+        },
+        {
+          "id": "REF-TREE-VALIDATE-03",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-03",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "0,1,1,2,2"
+        },
+        {
+          "id": "REF-TREE-VALIDATE-04",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-04",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "0,1,1"
+        },
+        {
+          "id": "REF-TREE-VALIDATE-05",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-05",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "InvalidDomain"
+        },
+        {
+          "id": "REF-TREE-VALIDATE-06",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-06",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "InvalidDomain"
+        },
+        {
+          "id": "REF-TREE-VALIDATE-07",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-07",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "InvalidDomain"
+        },
+        {
+          "id": "REF-TREE-VALIDATE-08",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-08",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "InvalidDomain"
+        },
+        {
+          "id": "REF-TREE-VALIDATE-09",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-09",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "InvalidDomain"
+        },
+        {
+          "id": "REF-TREE-VALIDATE-10",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-VALIDATE-10",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "InvalidDomain"
+        }
+      ]
+    },
+    {
+      "id": "ctr:TREE-COVER",
+      "module_id": "mod:TREE",
+      "rust_symbol": "riemann_encabulator::tree::can_cover",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/tree.md",
+      "spec_locator": "TREE-COVER",
+      "domain": "Same validated finite tree and workspace as value; represented rational threshold.",
+      "claim": "True iff exact finite value <= threshold, equivalent to complete eligible cover predicate. Equality is admitted.",
+      "representation": "Canonical bounded Rational costs and usize indices/depths. Exact ordering compares rational cross products within i128. Caller slice lengths and forward topology validated; no cost sums, floating point or allocation.",
+      "errors": "Same errors as value; invalid data never false.",
+      "resources": "O(n) work and same two n-element workspaces; O(1) additional storage.",
+      "mutation": "Same workspace mutation semantics as value; no returned cover witness.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-TREE-COVER-01",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-01",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-TREE-COVER-02",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-02",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-TREE-COVER-03",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-03",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-TREE-COVER-04",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-04",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-TREE-COVER-05",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-05",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-TREE-COVER-06",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-06",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-TREE-COVER-07",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-07",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-TREE-COVER-08",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-08",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-TREE-COVER-09",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-09",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-TREE-COVER-10",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-COVER-10",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "InvalidDomain"
+        }
+      ]
+    },
+    {
+      "id": "ctr:TREE-HIGH-PATH",
+      "module_id": "mod:TREE",
+      "rust_symbol": "riemann_encabulator::tree::has_high_path",
+      "aliases": [],
+      "state": "implemented",
+      "release_scope": true,
+      "spec_path": "verification/soundness/tree.md",
+      "spec_locator": "TREE-HIGH-PATH",
+      "domain": "Same validated finite tree and workspace as value; represented rational threshold.",
+      "claim": "True iff threshold < exact finite value, equivalent to strict finite high-path predicate. Complementary to can_cover.",
+      "representation": "Canonical bounded Rational costs and usize indices/depths. Exact ordering compares rational cross products within i128. Caller slice lengths and forward topology validated; no cost sums, floating point or allocation.",
+      "errors": "Same errors as value; invalid data never false.",
+      "resources": "O(n) work and same two n-element workspaces; O(1) additional storage.",
+      "mutation": "Same workspace mutation semantics as value; no returned path witness.",
+      "required_gates": [
+        "gate:SPEC-REVIEW",
+        "gate:MATH-REVIEW",
+        "gate:IMPLEMENTATION-REVIEW",
+        "gate:EXACT-REFERENCE",
+        "gate:NEGATIVE-CONTROLS",
+        "gate:CURRENT-CI",
+        "gate:INDEPENDENT-REVIEW"
+      ],
+      "reference_cases": [
+        {
+          "id": "REF-TREE-HIGH-PATH-01",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-01",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-TREE-HIGH-PATH-02",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-02",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-TREE-HIGH-PATH-03",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-03",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-TREE-HIGH-PATH-04",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-04",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-TREE-HIGH-PATH-05",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-05",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-TREE-HIGH-PATH-06",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-06",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-TREE-HIGH-PATH-07",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-07",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-TREE-HIGH-PATH-08",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-08",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "true"
+        },
+        {
+          "id": "REF-TREE-HIGH-PATH-09",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-09",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "false"
+        },
+        {
+          "id": "REF-TREE-HIGH-PATH-10",
+          "state": "implemented",
+          "fixture_paths": [
+            "tests/fixtures/tree.tsv"
+          ],
+          "reference_path": "verification/tree_reference.py",
+          "reference_case": "REF-TREE-HIGH-PATH-10",
+          "rust_test_path": "tests/tree.rs",
+          "rust_test_name": "shared_tree_cases",
+          "expected": "InvalidDomain"
         }
       ]
     }

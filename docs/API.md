@@ -108,3 +108,7 @@ The table is a review index for the existing mathematical claims. Read the compl
 | [ctr:TREE-HIGH-PATH](../verification/soundness/tree.md)<br>`tree::has_high_path` | O(n) work and same two n-element workspaces; O(1) additional storage. | Same errors as value; invalid data never false. |
 
 All selected contracts and type members remain pre-release; this inventory is a candidate review packet, not an independent API-stability decision. See [release qualification](RELEASE_QUALIFICATION.md).
+
+## Release-candidate freeze
+
+The 1.0.0-rc.1 candidate retains all 14 exact core module blobs and 161 source-authored API census entries, together with all 63 operation contracts. See [release_scope.json](../verification/release_scope.json) and [release admission](RELEASE_CHECKLIST.md). No source signature, representation or arithmetic body changed from the v0.9 basis. The API inventory is proposed stable scope only, not a guarantee of ABI, layout, debug formatting, hash digest, or independent admission. The final review must inspect the actual exported interface and preserve every documented error and workspace obligation.

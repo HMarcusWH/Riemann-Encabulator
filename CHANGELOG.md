@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 1.0.0-rc.1 release-admission candidate
+
+- Freeze all 14 core module files, ordinary mathematical examples, existing tests, soundness specifications, API inventory and operation/source/control registries at the reviewed v0.9 basis. Retain 63 contracts, 279 exact cases, 65 negative controls and 31 source records.
+- Add a separate exact-scope replay record for each Python reference mode and each hosted Rust profile/platform, with isolated sequential target output and explicit command, source, run and attempt identities.
+- Add an offline evidence reconciliation procedure and negative controls. Missing, duplicated, stale, failed or incorrectly owned case/test records are rejected; complete local records remain unauthenticated and release-blocked.
+- Recheck pinned upstream file identities, document the proposed stable scope and explicit exclusions, and prepare the independent-review and release checklists. Existing mathematical operations, original tests and prior CI checks are unchanged.
+- Retain Apache-2.0 and `publish = false`. No independent acceptance, final stable version, tag or publication is asserted.
+
 ## Unreleased — 0.9.0 performance, usability and qualification candidate
 
 - Preserve all existing mathematical operation bodies and 63 selected contracts, 279 mapped cases, 65 negative controls and 31 source records.

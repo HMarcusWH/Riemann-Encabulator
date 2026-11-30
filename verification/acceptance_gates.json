@@ -30,7 +30,7 @@
       "kind": "automated",
       "state": "implemented",
       "procedure_path": ".github/workflows/ci.yml",
-      "procedure_locator": "reference-and-portability / Reference normal",
+      "procedure_locator": "reference-and-portability / Reference normal; Record mapped normal reference execution",
       "description": "Every check covers each listed exact reference case. Procedure only; no execution asserted."
     },
     {
@@ -38,7 +38,7 @@
       "kind": "automated",
       "state": "implemented",
       "procedure_path": ".github/workflows/ci.yml",
-      "procedure_locator": "reference-and-portability / Reference optimized",
+      "procedure_locator": "reference-and-portability / Reference optimized; Record mapped optimized reference execution",
       "description": "Every check covers each listed exact reference case. Procedure only; no execution asserted."
     },
     {
@@ -46,7 +46,7 @@
       "kind": "automated",
       "state": "implemented",
       "procedure_path": ".github/workflows/ci.yml",
-      "procedure_locator": "test (all three OSes) / Debug and release tests; regression::shared_foundation_cases, extended_algebra::shared_extended_algebra_cases and rational_certificates::shared_rational_certificate_cases; polynomial::shared_polynomial_cases; block_schur::shared_block_schur_cases; tree::shared_tree_cases",
+      "procedure_locator": "test (all three OSes) / Debug and release tests; regression::shared_foundation_cases, extended_algebra::shared_extended_algebra_cases and rational_certificates::shared_rational_certificate_cases; polynomial::shared_polynomial_cases; block_schur::shared_block_schur_cases; tree::shared_tree_cases; Record mapped debug and release Rust execution (isolated targets)",
       "description": "Every check covers each listed exact reference case. Procedure only; no execution asserted."
     },
     {
@@ -54,7 +54,7 @@
       "kind": "automated",
       "state": "implemented",
       "procedure_path": ".github/workflows/ci.yml",
-      "procedure_locator": "test (all three OSes) / Debug and release tests; tests/regression.rs, tests/extended_algebra.rs, tests/rational_certificates.rs and existing controls; tests/polynomial.rs; tests/block_schur.rs; tests/tree.rs",
+      "procedure_locator": "test (all three OSes) / Debug and release tests; tests/regression.rs, tests/extended_algebra.rs, tests/rational_certificates.rs and existing controls; tests/polynomial.rs; tests/block_schur.rs; tests/tree.rs; Record mapped debug and release Rust execution (isolated targets)",
       "description": "Execute every required numerical countercontrol. Procedure only; no execution asserted."
     },
     {
@@ -200,6 +200,14 @@
       "procedure_path": ".github/workflows/ci.yml",
       "procedure_locator": "reference-and-portability / Record fixed mathematical benchmark; platform test matrix / Docs and doctests",
       "description": "Execute bounded fixed ordinary mathematics examples, verify complete exact-result records, and record actual host timings. No timing threshold or comparative performance claim."
+    },
+    {
+      "id": "EXECUTION-REPLAY",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Release scope and replay controls; Record mapped normal and optimized reference execution; test matrix / Record mapped debug and release Rust execution; replay artifact uploads",
+      "description": "Check frozen candidate scope and execute separately recorded exact reference/test-target replays. Structural replay records require independent authentication; no release receipt is generated."
     }
   ],
   "gates": [
@@ -293,7 +301,8 @@
         "GRAPH-REPRODUCIBILITY",
         "PACKAGE-CHECK",
         "API-INVENTORY",
-        "BENCHMARK-RECORD"
+        "BENCHMARK-RECORD",
+        "EXECUTION-REPLAY"
       ],
       "description": "Global policy and qualification checks; no publication."
     },

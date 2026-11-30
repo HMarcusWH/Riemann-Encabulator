@@ -40,6 +40,18 @@ jobs:
           cargo run --offline --locked --example finite_tree
           cargo run --offline --locked --example math_benchmark -- --smoke
       - run: cargo check --offline --locked --lib
+      - name: Record mapped debug Rust execution
+        id: replay-debug
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} -B verification/reconcile_evidence.py capture --lane ${{ runner.os == 'Linux' && 'linux' || runner.os == 'Windows' && 'windows' || 'macos' }}-debug
+      - name: Record mapped release Rust execution
+        id: replay-release
+        run: ${{ runner.os == 'Windows' && 'python' || 'python3' }} -B verification/reconcile_evidence.py capture --lane ${{ runner.os == 'Linux' && 'linux' || runner.os == 'Windows' && 'windows' || 'macos' }}-release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ steps.replay-debug.outcome == 'success' && steps.replay-release.outcome == 'success' }}
+        with:
+          name: rekg-replay-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/release-evidence/${{ github.run_id }}-${{ github.run_attempt }}/*.json
+          if-no-files-found: error
   reference-and-portability:
     runs-on: ubuntu-latest
     steps:
@@ -81,6 +93,24 @@ jobs:
           python3 -B -O verification/test_api.py
           python3 -B verification/test_benchmark_report.py
           python3 -B -O verification/test_benchmark_report.py
+      - name: Release scope and replay controls
+        run: |
+          python3 -B verification/reconcile_evidence.py scope
+          python3 -B -O verification/reconcile_evidence.py scope
+          python3 -B verification/test_evidence.py
+          python3 -B -O verification/test_evidence.py
+      - name: Record mapped normal reference execution
+        id: replay-reference-normal
+        run: python3 -B verification/reconcile_evidence.py capture --lane reference-normal
+      - name: Record mapped optimized reference execution
+        id: replay-reference-optimized
+        run: python3 -B verification/reconcile_evidence.py capture --lane reference-optimized
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ steps.replay-reference-normal.outcome == 'success' && steps.replay-reference-optimized.outcome == 'success' }}
+        with:
+          name: rekg-replay-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/release-evidence/${{ github.run_id }}-${{ github.run_attempt }}/*.json
+          if-no-files-found: error
       - name: Record fixed mathematical benchmark
         id: benchmark
         run: python3 -B verification/run_benchmarks.py

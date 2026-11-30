@@ -1,0 +1,1192 @@
+{
+  "schema_version": 1,
+  "review_basis": "e246b6fb6d34f06de5397c2b226a8d67d30e94ca",
+  "authority": "Authored source census and exact reviewed file identities; not compiler-complete or independent admission. Grouped members use existing type contracts; trait labels are inventory descriptions.",
+  "files": {
+    "src/lib.rs": {
+      "blob_sha1": "af1ca586dd7011fde00b39364915b3f091c8b702",
+      "module_id": "mod:LIB"
+    },
+    "src/error.rs": {
+      "blob_sha1": "2844a1e3c95969057f64c0ed83b7798a3d4db6a6",
+      "module_id": "mod:ERROR"
+    },
+    "src/numeric.rs": {
+      "blob_sha1": "252fe0e2245b7b11165b2ffdfc758eadafedd7bc",
+      "module_id": "mod:NUMERIC"
+    },
+    "src/matrix.rs": {
+      "blob_sha1": "ef0ff49afea26be58d63e3534b69fc18b904aa98",
+      "module_id": "mod:MATRIX"
+    },
+    "src/gram.rs": {
+      "blob_sha1": "ae8a6c028eb3640a4ab1fab5b5e233c922c4792b",
+      "module_id": "mod:GRAM"
+    },
+    "src/energy.rs": {
+      "blob_sha1": "7c107fa354d011d6456c37923d9e429ae42b0c7a",
+      "module_id": "mod:ENERGY"
+    },
+    "src/certificate.rs": {
+      "blob_sha1": "a20daf2157058f601934de773d832dbae2dae8fe",
+      "module_id": "mod:CERTIFICATE"
+    },
+    "src/rational.rs": {
+      "blob_sha1": "a0b3b8500e38186cbd58de9e5b7a84a78aa90f15",
+      "module_id": "mod:RATIONAL"
+    },
+    "src/interval.rs": {
+      "blob_sha1": "ed46aed3220e5c6835d7342df4e0467c946bcb3f",
+      "module_id": "mod:INTERVAL"
+    },
+    "src/polynomial.rs": {
+      "blob_sha1": "c8114c5a040490a5454ca37a06425f17335154f5",
+      "module_id": "mod:POLYNOMIAL"
+    },
+    "src/basis.rs": {
+      "blob_sha1": "12c0a5d2298fde8213bee032c29470ba137f2b7e",
+      "module_id": "mod:BASIS"
+    },
+    "src/block.rs": {
+      "blob_sha1": "38f6425a40d202ba1a7c82ce06040905a18a13ee",
+      "module_id": "mod:BLOCK"
+    },
+    "src/schur.rs": {
+      "blob_sha1": "406f45b544c599babaf54a64517cdbd9aad5137a",
+      "module_id": "mod:SCHUR"
+    },
+    "src/tree.rs": {
+      "blob_sha1": "334db2891a1c5221b0f95596c20742c3314b6094",
+      "module_id": "mod:TREE"
+    }
+  },
+  "items": [
+    {
+      "path": "src/basis.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::basis::check_polynomial_constraints",
+      "module_id": "mod:BASIS",
+      "contract_id": "ctr:PLANNED-BASIS"
+    },
+    {
+      "path": "src/basis.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::basis::coordinate_norm_squared",
+      "module_id": "mod:BASIS",
+      "contract_id": "ctr:POLY-COORD-NORM"
+    },
+    {
+      "path": "src/block.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::block::assemble",
+      "module_id": "mod:BLOCK",
+      "contract_id": "ctr:PLANNED-BLOCK"
+    },
+    {
+      "path": "src/block.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::block::extract_into",
+      "module_id": "mod:BLOCK",
+      "contract_id": "ctr:BLOCK-EXTRACT"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "enum",
+      "symbol": "riemann_encabulator::certificate::Verdict",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:VERDICT-TYPE"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::certificate::verify_nonpositive_witness",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:CERT-INT-WITNESS"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::certificate::verify_positive_factor",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:CERT-INT-PD-001"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::certificate::verify_rational_nonpositive_witness",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:CERT-RAT-WITNESS"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::certificate::verify_rational_positive_factor",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:CERT-RAT-PD-001"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::certificate::Verdict [Clone]",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:VERDICT-TYPE"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::certificate::Verdict [Copy]",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:VERDICT-TYPE"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::certificate::Verdict [Debug]",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:VERDICT-TYPE"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::certificate::Verdict [Eq]",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:VERDICT-TYPE"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::certificate::Verdict [PartialEq]",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:VERDICT-TYPE"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "variant",
+      "symbol": "riemann_encabulator::certificate::Verdict::Certified",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:VERDICT-TYPE"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "variant",
+      "symbol": "riemann_encabulator::certificate::Verdict::Inconclusive",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:VERDICT-TYPE"
+    },
+    {
+      "path": "src/certificate.rs",
+      "kind": "variant",
+      "symbol": "riemann_encabulator::certificate::Verdict::Refuted",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": "ctr:VERDICT-TYPE"
+    },
+    {
+      "path": "src/energy.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::energy::rational_signed_energy",
+      "module_id": "mod:ENERGY",
+      "contract_id": "ctr:RAT-ENERGY-SIGNED"
+    },
+    {
+      "path": "src/energy.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::energy::rational_weighted_positive_square_sum",
+      "module_id": "mod:ENERGY",
+      "contract_id": "ctr:RAT-ENERGY-POSITIVE"
+    },
+    {
+      "path": "src/energy.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::energy::rational_weighted_square_sum",
+      "module_id": "mod:ENERGY",
+      "contract_id": "ctr:RAT-ENERGY-SQUARE"
+    },
+    {
+      "path": "src/energy.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::energy::weighted_positive_square_sum",
+      "module_id": "mod:ENERGY",
+      "contract_id": "ctr:ENERGY-POSITIVE"
+    },
+    {
+      "path": "src/energy.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::energy::weighted_square_sum",
+      "module_id": "mod:ENERGY",
+      "contract_id": "ctr:ENERGY-SQUARE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "enum",
+      "symbol": "riemann_encabulator::Error",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::Error [Clone]",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::Error [Copy]",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::Error [core::error::Error]",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::Error [core::fmt::Display]",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::Error [Debug]",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::Error [Eq]",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::Error [PartialEq]",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "variant",
+      "symbol": "riemann_encabulator::Error::DimensionMismatch",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "variant",
+      "symbol": "riemann_encabulator::Error::InvalidDomain",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/error.rs",
+      "kind": "variant",
+      "symbol": "riemann_encabulator::Error::Overflow",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "field",
+      "symbol": "riemann_encabulator::gram::Gram2::aa",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "field",
+      "symbol": "riemann_encabulator::gram::Gram2::ab",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "field",
+      "symbol": "riemann_encabulator::gram::Gram2::bb",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "field",
+      "symbol": "riemann_encabulator::gram::RationalGram2::aa",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "field",
+      "symbol": "riemann_encabulator::gram::RationalGram2::ab",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "field",
+      "symbol": "riemann_encabulator::gram::RationalGram2::bb",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::gram::rational_nonnegative_gram_determinant",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-NONNEG"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::gram::rational_ordered_minors",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-MINORS"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::gram::rational_weighted_gram",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-WEIGHTED"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::gram::rational_weighted_inner_product",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-CROSS"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::gram::weighted_gram",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-WEIGHTED"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::gram::weighted_inner_product",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-CROSS"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::gram::Gram2::determinant",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-DET"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::gram::RationalGram2::determinant",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-DET"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "struct",
+      "symbol": "riemann_encabulator::gram::Gram2",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "struct",
+      "symbol": "riemann_encabulator::gram::RationalGram2",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::Gram2 [Clone]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::Gram2 [Copy]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::Gram2 [Debug]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::Gram2 [Eq]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::Gram2 [PartialEq]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::RationalGram2 [Clone]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::RationalGram2 [Copy]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::RationalGram2 [Debug]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::RationalGram2 [Eq]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-TYPE"
+    },
+    {
+      "path": "src/gram.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::gram::RationalGram2 [PartialEq]",
+      "module_id": "mod:GRAM",
+      "contract_id": "ctr:RAT-GRAM-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::interval::Interval::checked_add",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-ADD"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::interval::Interval::checked_div",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-DIV"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::interval::Interval::checked_mul",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-MUL"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::interval::Interval::checked_sub",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-SUB"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::interval::Interval::contains",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::interval::Interval::lower",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::interval::Interval::new",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::interval::Interval::point",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::interval::Interval::upper",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "struct",
+      "symbol": "riemann_encabulator::interval::Interval",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::interval::Interval [Clone]",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::interval::Interval [Copy]",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::interval::Interval [Debug]",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::interval::Interval [Eq]",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/interval.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::interval::Interval [PartialEq]",
+      "module_id": "mod:INTERVAL",
+      "contract_id": "ctr:INTERVAL-TYPE"
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::basis",
+      "module_id": "mod:BASIS",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::block",
+      "module_id": "mod:BLOCK",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::certificate",
+      "module_id": "mod:CERTIFICATE",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::energy",
+      "module_id": "mod:ENERGY",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::gram",
+      "module_id": "mod:GRAM",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::interval",
+      "module_id": "mod:INTERVAL",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::matrix",
+      "module_id": "mod:MATRIX",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::numeric",
+      "module_id": "mod:NUMERIC",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::polynomial",
+      "module_id": "mod:POLYNOMIAL",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::rational",
+      "module_id": "mod:RATIONAL",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::schur",
+      "module_id": "mod:SCHUR",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "module",
+      "symbol": "riemann_encabulator::tree",
+      "module_id": "mod:TREE",
+      "contract_id": null
+    },
+    {
+      "path": "src/lib.rs",
+      "kind": "reexport",
+      "symbol": "riemann_encabulator::Error",
+      "module_id": "mod:ERROR",
+      "contract_id": "ctr:ERROR-TYPE"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::Matrix::cols",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::Matrix::get",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::Matrix::is_symmetric",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-SYMMETRY"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::Matrix::new",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::Matrix::quadratic",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-QUAD"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::Matrix::row",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::Matrix::rows",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix::cols",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix::get",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix::is_symmetric",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-SYM"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix::mul_into",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-MUL"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix::new",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix::quadratic",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-QUAD"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix::rows",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix::transpose",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "struct",
+      "symbol": "riemann_encabulator::matrix::Matrix",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "struct",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::matrix::Matrix [Clone]",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::matrix::Matrix [Copy]",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::matrix::Matrix [Debug]",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix [Clone]",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix [Copy]",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-VIEW"
+    },
+    {
+      "path": "src/matrix.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::matrix::RationalMatrix [Debug]",
+      "module_id": "mod:MATRIX",
+      "contract_id": "ctr:RAT-MATRIX-VIEW"
+    },
+    {
+      "path": "src/numeric.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::numeric::add",
+      "module_id": "mod:NUMERIC",
+      "contract_id": "ctr:NUM-ADD"
+    },
+    {
+      "path": "src/numeric.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::numeric::dot",
+      "module_id": "mod:NUMERIC",
+      "contract_id": "ctr:NUM-DOT"
+    },
+    {
+      "path": "src/numeric.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::numeric::mul",
+      "module_id": "mod:NUMERIC",
+      "contract_id": "ctr:NUM-MUL"
+    },
+    {
+      "path": "src/numeric.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::numeric::rational_dot",
+      "module_id": "mod:NUMERIC",
+      "contract_id": "ctr:RAT-DOT"
+    },
+    {
+      "path": "src/numeric.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::numeric::square",
+      "module_id": "mod:NUMERIC",
+      "contract_id": "ctr:NUM-SQUARE"
+    },
+    {
+      "path": "src/numeric.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::numeric::sub",
+      "module_id": "mod:NUMERIC",
+      "contract_id": "ctr:NUM-SUB"
+    },
+    {
+      "path": "src/polynomial.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::polynomial::add_into",
+      "module_id": "mod:POLYNOMIAL",
+      "contract_id": "ctr:POLY-ADD"
+    },
+    {
+      "path": "src/polynomial.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::polynomial::degree",
+      "module_id": "mod:POLYNOMIAL",
+      "contract_id": "ctr:POLY-DEGREE"
+    },
+    {
+      "path": "src/polynomial.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::polynomial::derivative_into",
+      "module_id": "mod:POLYNOMIAL",
+      "contract_id": "ctr:POLY-DERIV"
+    },
+    {
+      "path": "src/polynomial.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::polynomial::evaluate",
+      "module_id": "mod:POLYNOMIAL",
+      "contract_id": "ctr:PLANNED-POLYNOMIAL"
+    },
+    {
+      "path": "src/polynomial.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::polynomial::evaluate_derivative",
+      "module_id": "mod:POLYNOMIAL",
+      "contract_id": "ctr:POLY-DERIV-AT"
+    },
+    {
+      "path": "src/polynomial.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::polynomial::interpolate_into",
+      "module_id": "mod:POLYNOMIAL",
+      "contract_id": "ctr:POLY-INTERPOLATE"
+    },
+    {
+      "path": "src/polynomial.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::polynomial::multiply_into",
+      "module_id": "mod:POLYNOMIAL",
+      "contract_id": "ctr:POLY-MUL"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "constant",
+      "symbol": "riemann_encabulator::rational::Rational::ONE",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "constant",
+      "symbol": "riemann_encabulator::rational::Rational::ZERO",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::rational::Rational::checked_add",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-ADD"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::rational::Rational::checked_div",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-DIV"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::rational::Rational::checked_mul",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-MUL"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::rational::Rational::checked_neg",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-NEG"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::rational::Rational::checked_sub",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-SUB"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::rational::Rational::denominator",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::rational::Rational::from_integer",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::rational::Rational::new",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "method",
+      "symbol": "riemann_encabulator::rational::Rational::numerator",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "struct",
+      "symbol": "riemann_encabulator::rational::Rational",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::rational::Rational [Clone]",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::rational::Rational [Copy]",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::rational::Rational [core::fmt::Display]",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::rational::Rational [Debug]",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::rational::Rational [Eq]",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::rational::Rational [Hash]",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::rational::Rational [Ord]",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::rational::Rational [PartialEq]",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/rational.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::rational::Rational [PartialOrd]",
+      "module_id": "mod:RATIONAL",
+      "contract_id": "ctr:RATIONAL-TYPE"
+    },
+    {
+      "path": "src/schur.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::schur::check_response",
+      "module_id": "mod:SCHUR",
+      "contract_id": "ctr:PLANNED-SCHUR"
+    },
+    {
+      "path": "src/schur.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::schur::check_schur_complement",
+      "module_id": "mod:SCHUR",
+      "contract_id": "ctr:SCHUR-CHECK"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "enum",
+      "symbol": "riemann_encabulator::tree::Node",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "field",
+      "symbol": "riemann_encabulator::tree::Node::Fork::cost",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "field",
+      "symbol": "riemann_encabulator::tree::Node::Fork::left",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "field",
+      "symbol": "riemann_encabulator::tree::Node::Fork::right",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::tree::can_cover",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-COVER"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::tree::has_high_path",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-HIGH-PATH"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::tree::validate",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-VALIDATE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "function",
+      "symbol": "riemann_encabulator::tree::value",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:PLANNED-TREE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::tree::Node [Clone]",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::tree::Node [Copy]",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::tree::Node [Debug]",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::tree::Node [Eq]",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "trait",
+      "symbol": "riemann_encabulator::tree::Node [PartialEq]",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "variant",
+      "symbol": "riemann_encabulator::tree::Node::Fork",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    },
+    {
+      "path": "src/tree.rs",
+      "kind": "variant",
+      "symbol": "riemann_encabulator::tree::Node::Leaf",
+      "module_id": "mod:TREE",
+      "contract_id": "ctr:TREE-NODE"
+    }
+  ]
+}

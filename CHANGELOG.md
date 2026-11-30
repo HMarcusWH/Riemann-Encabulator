@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 0.9.0 performance, usability and qualification candidate
+
+- Preserve all existing mathematical operation bodies and 63 selected contracts, 279 mapped cases, 65 negative controls and 31 source records.
+- Add a reviewed-byte-bound source API census with 161 authored entries and isolated stale/missing mapping controls. Grouped type members retain the existing contracts.
+- Add ordinary exact examples and a crate-level doctest, with actual smoke execution on all three host CI platforms.
+- Add ten fixed supplementary benchmark answers with independent Fraction verification, a bounded release-profile host measurement runner, checked batch records, explicit workspace sizes and measurement limitations. No comparative speed claim.
+- Add a current-run per-contract review inventory linked to the actual outcome report; retain unauthenticated and release-blocked status. Extend the repository policy gate without weakening earlier checks. Publication stays disabled.
+
 ## Unreleased — 0.7.0 finite tree mathematics candidate
 
 - Add flat rooted binary-tree representation, topology validation and exact finite scalar value and threshold predicates; leaves remain eligible at every delay.

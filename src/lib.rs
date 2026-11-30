@@ -5,6 +5,42 @@
 //! Fallible arithmetic returns errors on invalid inputs or intermediate
 //! overflow. This is not a floating-point interval library or a formally
 //! verified Rust implementation.
+//!
+//! # Representation and resource model
+//!
+//! [`rational::Rational`] stores a reduced signed 64-bit numerator and a
+//! positive signed 64-bit denominator. Checked arithmetic reduces wide
+//! intermediates before narrowing, but a representable final expression can
+//! still fail if a required intermediate is not representable. The integer
+//! operations use checked signed 128-bit arithmetic. No floating conversion
+//! is implicit.
+//!
+//! Matrices borrow caller slices. Operations that write matrices or polynomial
+//! coefficients require exact-size caller-owned outputs; interpolation and
+//! finite tree calculations also require the documented scratch arrays. Shape
+//! validation precedes writes. Where a checked arithmetic failure can leave
+//! partially written output, discard the entire output as the operation's
+//! documentation directs. No heap allocation is required by the core.
+//!
+//! # Example
+//!
+//! ```
+//! use riemann_encabulator::{rational::Rational, Error};
+//!
+//! fn example() -> Result<(), Error> {
+//!     let a = Rational::new(1, 2)?;
+//!     let b = Rational::new(1, 3)?;
+//!     assert_eq!(a.checked_add(b)?, Rational::new(5, 6)?);
+//!     assert_eq!(a.checked_div(Rational::ZERO), Err(Error::InvalidDomain));
+//!     Ok(())
+//! }
+//! example().unwrap();
+//! ```
+//!
+//! The certificate checkers concern supplied exact data. An inconclusive
+//! verdict is not a refutation, and an error is not a numerical result. The
+//! library does not implement general solvers or analytic approximation or
+//! convergence guarantees. The public API is a pre-release candidate.
 
 pub mod basis;
 pub mod block;

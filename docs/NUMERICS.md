@@ -31,3 +31,7 @@ Assembly and extraction copy exact represented values after checked shape and co
 ## Finite tree resources
 
 The v0.7 candidate validates the flat topology before evaluating its finite scalar value. All lengths are checked before writes, invalid topology may modify only the depth workspace, and failed workspaces are not accepted results. Min/max operations select represented costs using exact Rational ordering, without new cost arithmetic. Validation uses n usize entries; evaluation additionally uses n Rational entries. Work is O(n), with constant auxiliary storage and stack depth; excessive delays require no delay-sized storage or iteration. The strict ordered topology is an explicit representation restriction. See [finite tree contracts](../verification/soundness/tree.md).
+
+## v0.9 resource review
+
+The representation, arithmetic order and numerical error semantics are unchanged. The [API and resource inventory](API.md) maps the exact reviewed source bytes and grouped members to the existing operation contracts, including explicit caller output and scratch obligations. Resource complexity excludes caller-owned input and output unless otherwise stated. Host examples and the [measurement harness](PERFORMANCE.md) are separate from the core; measured explicit workspace bytes are not stack high-water marks. No timing result changes an arithmetic or mathematical claim.

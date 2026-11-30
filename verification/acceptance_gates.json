@@ -184,6 +184,22 @@
       "procedure_path": "docs/FOUNDATION_QUALIFICATION.md",
       "procedure_locator": "Release review / authorization",
       "description": "Global final admission and authorization, not bootstrap permission. Procedure only; no execution asserted."
+    },
+    {
+      "id": "API-INVENTORY",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / API inventory and host report controls",
+      "description": "Verify source-authored API census, exact reviewed-byte identity, contract mapping and isolated checker controls. Not independent API review."
+    },
+    {
+      "id": "BENCHMARK-RECORD",
+      "kind": "automated",
+      "state": "implemented",
+      "procedure_path": ".github/workflows/ci.yml",
+      "procedure_locator": "reference-and-portability / Record fixed mathematical benchmark; platform test matrix / Docs and doctests",
+      "description": "Execute bounded fixed ordinary mathematics examples, verify complete exact-result records, and record actual host timings. No timing threshold or comparative performance claim."
     }
   ],
   "gates": [
@@ -275,7 +291,9 @@
         "DOCS",
         "GRAPH-VALIDATION",
         "GRAPH-REPRODUCIBILITY",
-        "PACKAGE-CHECK"
+        "PACKAGE-CHECK",
+        "API-INVENTORY",
+        "BENCHMARK-RECORD"
       ],
       "description": "Global policy and qualification checks; no publication."
     },

@@ -89,3 +89,8 @@ run_block_reference(root)
 from tree_reference import run as run_tree_reference
 
 run_tree_reference(root)
+
+# v0.9 supplementary fixed benchmark correctness cases, not registry replacements.
+from benchmark_reference import run as run_benchmark_reference
+
+run_benchmark_reference(root)

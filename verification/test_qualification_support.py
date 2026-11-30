@@ -93,7 +93,15 @@ class RunControls(unittest.TestCase):
                    "compiler-api": {"entries": [{"kind": k, "symbol": s} for k, s in sorted(
                      (x["kind"], x["symbol"]) for x in inventory)], "function_shapes": spec["functions"],
                      "field_types": spec["fields"], "constant_types": spec["constants"],
-                     "variant_shapes": spec["variants"], "format_version": 41, "nightly": spec["nightly"]}}
+                     "variant_shapes": spec["variants"], "format_version": spec["rustdoc_format_version"], "nightly": spec["nightly"]}}
+        compiler = details["compiler-api"]
+        compiler.update({key: spec[key] for key in ("nightly", "compiler_commit", "compiler_release", "compiler_commit_date")})
+        compiler.update(includes_private=False, rustdoc_sha256="b" * 64)
+        for binary, key in (("rustc", "toolchain"), ("rustdoc", "rustdoc_toolchain")):
+            compiler[key] = (f"{binary} {spec['compiler_release']} (fixture)\n"
+                             f"binary: {binary}\ncommit-hash: {spec['compiler_commit']}\n"
+                             f"commit-date: {spec['compiler_commit_date']}\nhost: x86_64-unknown-linux-gnu\n"
+                             f"release: {spec['compiler_release']}\n")
         hosts = {"linux": "x86_64-unknown-linux-gnu", "windows": "x86_64-pc-windows-msvc", "macos": "aarch64-apple-darwin"}
         for host, triple in hosts.items():
             details["consumer-" + host] = {
@@ -113,6 +121,12 @@ class RunControls(unittest.TestCase):
         for mutate in (
             lambda d: d["archive"]["review"]["reconciliation"]["lanes"].pop(),
             lambda d: d["compiler-api"]["entries"].pop(),
+            lambda d: d["compiler-api"].update(format_version=41),
+            lambda d: d["compiler-api"].update(compiler_commit="0" * 40),
+            lambda d: d["compiler-api"].update(compiler_release="1.88.0-nightly"),
+            lambda d: d["compiler-api"].update(includes_private=True),
+            lambda d: d["compiler-api"].pop("rustdoc_sha256"),
+            lambda d: d["compiler-api"].update(rustdoc_toolchain=d["compiler-api"]["rustdoc_toolchain"].replace(spec["compiler_commit"], "0" * 40)),
             lambda d: d["consumer-windows"]["profiles"].pop(),
             lambda d: d["consumer-linux"]["profiles"][0]["contract_ids"].pop(),
             lambda d: d["consumer-macos"].update(privacy_controls=[]),

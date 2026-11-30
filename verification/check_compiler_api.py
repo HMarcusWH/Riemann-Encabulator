@@ -1,6 +1,6 @@
 """Rustdoc JSON cross-check of the frozen, source-authored API.
 
-Schema 41 is deliberately pinned. The compiler-generated auto/blanket traits
+Schema 42 is deliberately pinned to the actual inspection compiler. The compiler-generated auto/blanket traits
 are reported separately; the checked signature types are nominal type shapes,
 with the original lifetime metadata retained for review. The external
 consumer separately compiles typed function and trait probes.
@@ -22,12 +22,92 @@ TRAITS = {
     "core::cmp::Ord": "Ord", "core::cmp::PartialOrd": "PartialOrd",
     "core::fmt::Display": "core::fmt::Display", "core::error::Error": "core::error::Error",
 }
-LOCAL_TYPES = {"Rational", "Interval", "Matrix", "RationalMatrix", "Gram2",
-               "RationalGram2", "Verdict", "Node", "Error"}
+SUPPORTED_FORMAT = 42
+MAX_RUSTDOC_BYTES = 4 * 1024 * 1024
+LOCAL_PATHS = {
+    PREFIX + "::" + module + "::" + name: name
+    for module, name in (
+        ("rational", "Rational"), ("interval", "Interval"),
+        ("matrix", "Matrix"), ("matrix", "RationalMatrix"),
+        ("gram", "Gram2"), ("gram", "RationalGram2"),
+        ("certificate", "Verdict"), ("tree", "Node"), ("error", "Error"),
+    )
+}
+ERROR_DEFINITION = PREFIX + "::error::Error"
 
 
 def require(ok, message):
     q.require(ok, message)
+
+
+def validate_spec(spec):
+    require(type(spec["rustdoc_format_version"]) is int and
+            spec["rustdoc_format_version"] == SUPPORTED_FORMAT, "unsupported authored rustdoc schema")
+    require(isinstance(spec["nightly"], str) and re.fullmatch(r"nightly-\d{4}-\d{2}-\d{2}", spec["nightly"]),
+            "invalid inspection nightly")
+    require(isinstance(spec["compiler_commit"], str) and re.fullmatch(r"[0-9a-f]{40}", spec["compiler_commit"]),
+            "invalid inspection compiler commit")
+    require(isinstance(spec["compiler_release"], str) and re.fullmatch(r"\d+\.\d+\.\d+-nightly", spec["compiler_release"])
+            and isinstance(spec["compiler_commit_date"], str)
+            and re.fullmatch(r"\d{4}-\d{2}-\d{2}", spec["compiler_commit_date"]), "invalid inspection compiler release")
+    hosts = spec["compiler_hosts"]
+    require(isinstance(hosts, list) and hosts and len(hosts) == len(set(hosts))
+            and set(hosts) <= {"x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"}, "unsupported inspection hosts")
+
+
+def validate_toolchain(version, binary, spec):
+    validate_spec(spec)
+    require(binary in ("rustc", "rustdoc") and isinstance(version, str), "invalid inspection identity")
+    lines = version.splitlines()
+    require(bool(lines) and lines[0].startswith(binary + " " + spec["compiler_release"] + " "),
+            "wrong inspection version header: " + binary)
+    fields = {}
+    for line in lines[1:]:
+        key, sep, value = line.partition(": ")
+        require(sep and key and key not in fields, "malformed or duplicate inspection version field: " + binary)
+        fields[key] = value
+    expected = {"binary": binary, "commit-hash": spec["compiler_commit"],
+                "commit-date": spec["compiler_commit_date"], "release": spec["compiler_release"]}
+    for key, value in expected.items():
+        require(fields.get(key) == value, f"inspection {binary} {key} mismatch: expected {value!r}; observed {fields.get(key)!r}")
+    require(fields.get("host") in spec["compiler_hosts"], "unexpected inspection compiler host")
+    return fields["host"]
+
+
+def inspection_env():
+    env = q.local_env()
+    # Do not let an inherited wrapper or version-string override select a
+    # different inspection compiler. Production toolchain remains unchanged.
+    for name in ("RUSTC", "RUSTDOC", "RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER",
+                 "RUSTC_OVERRIDE_VERSION_STRING", "RUSTFLAGS", "RUSTDOCFLAGS",
+                 "CARGO_ENCODED_RUSTFLAGS", "CARGO_ENCODED_RUSTDOCFLAGS"):
+        env.pop(name, None)
+    return env
+
+
+def inspection_identity(spec, env=None):
+    validate_spec(spec)
+    env = inspection_env() if env is None else env
+    versions = {binary: q.command([binary, "+" + spec["nightly"], "-vV"], env=env).stdout
+                for binary in ("rustc", "rustdoc")}
+    hosts = {validate_toolchain(version, binary, spec) for binary, version in versions.items()}
+    require(len(hosts) == 1, "rustc and rustdoc host mismatch")
+    return {"toolchain": versions["rustc"], "rustdoc_toolchain": versions["rustdoc"],
+            "nightly": spec["nightly"], "compiler_commit": spec["compiler_commit"],
+            "compiler_release": spec["compiler_release"], "compiler_commit_date": spec["compiler_commit_date"]}
+
+
+def validate_evidence_identity(record, spec):
+    validate_spec(spec)
+    for key in ("nightly", "compiler_commit", "compiler_release", "compiler_commit_date"):
+        require(record.get(key) == spec[key], "compiler evidence identity mismatch: " + key)
+    hosts = {validate_toolchain(record.get("toolchain"), "rustc", spec),
+             validate_toolchain(record.get("rustdoc_toolchain"), "rustdoc", spec)}
+    require(len(hosts) == 1, "compiler evidence host mismatch")
+    require(type(record.get("format_version")) is int and record["format_version"] == spec["rustdoc_format_version"]
+            and record.get("includes_private") is False, "compiler evidence schema/visibility mismatch")
+    digest = record.get("rustdoc_sha256")
+    require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "missing or invalid Rustdoc digest")
 
 
 def singleton(obj):
@@ -36,17 +116,18 @@ def singleton(obj):
 
 
 def audit(doc, inventory, spec):
-    require(type(spec["rustdoc_format_version"]) is int and spec["rustdoc_format_version"] == 41,
-            "unsupported authored schema")
-    require(doc["format_version"] == spec["rustdoc_format_version"] and doc["includes_private"] is False,
-            "unsupported rustdoc schema or private inventory")
+    validate_spec(spec)
+    require(type(doc.get("format_version")) is int and doc["format_version"] == spec["rustdoc_format_version"],
+            f"unsupported Rustdoc schema: expected {spec['rustdoc_format_version']}; observed {doc.get('format_version')!r}")
+    require(doc.get("includes_private") is False,
+            f"unexpected Rustdoc private inventory: {doc.get('includes_private')!r}")
     index, paths = doc["index"], doc["paths"]
     found, actual_functions, actual_fields, actual_constants, actual_variants = {}, {}, {}, {}, {}
     compiler_generated = []
     signatures = {}
 
     def item(ident):
-        require(str(ident) in index, "missing rustdoc item")
+        require(str(ident) in index, "missing rustdoc item: " + str(ident))
         return index[str(ident)]
 
     def inner(ident):
@@ -54,7 +135,9 @@ def audit(doc, inventory, spec):
 
     def path_name(path):
         summary = paths.get(str(path["id"]))
-        require(summary is not None, "unresolved compiler type or trait path")
+        require(isinstance(summary, dict) and isinstance(summary.get("path"), list) and summary["path"]
+                and all(isinstance(part, str) and part for part in summary["path"]),
+                "unresolved compiler type or trait path: " + str(path["id"]))
         return "::".join(summary["path"])
 
     def shape(ty, owner=None):
@@ -72,13 +155,15 @@ def audit(doc, inventory, spec):
             return "&" + ("mut" if data["is_mutable"] else "") + shape(data["type"], owner)
         if kind == "resolved_path":
             full = path_name(data)
-            name = full.rsplit("::", 1)[-1]
-            require((name in LOCAL_TYPES and full.startswith(PREFIX + "::"))
-                    or full in {"core::result::Result", "core::option::Option"}, "unreviewed type path: " + full)
+            require(full in LOCAL_PATHS or full in {"core::result::Result", "core::option::Option"},
+                    "unreviewed type path: " + full)
+            name = LOCAL_PATHS.get(full, full.rsplit("::", 1)[-1])
             args = []
             if data["args"] is not None:
-                arg_kind, arg_data = singleton(data["args"])
-                require(arg_kind == "angle_bracketed" and not arg_data["constraints"], "unsupported generic arguments")
+                require(isinstance(data["args"], dict) and set(data["args"]) == {"angle_bracketed"},
+                        "unsupported generic arguments (including return-type notation): " + repr(data["args"]))
+                arg_data = data["args"]["angle_bracketed"]
+                require(not arg_data["constraints"], "unsupported generic argument constraints")
                 for arg in arg_data["args"]:
                     k, v = singleton(arg)
                     if k == "lifetime":
@@ -105,7 +190,8 @@ def audit(doc, inventory, spec):
                 and header["abi"] == "Rust" and sig["is_c_variadic"] is False
                 and f["has_body"] is True, "unexpected function header: " + symbol)
         require(not f["generics"]["where_predicates"] and
-                all("lifetime" in p["kind"] for p in f["generics"]["params"]), "unexpected function generics")
+                all(isinstance(p["kind"], dict) and set(p["kind"]) == {"lifetime"}
+                    for p in f["generics"]["params"]), "unexpected function generics: " + symbol)
         actual_functions[symbol] = {"inputs": [shape(t, owner) for _, t in sig["inputs"]],
                                     "output": shape(sig["output"], owner) if sig["output"] is not None else "()",
                                     "is_const": header["is_const"]}
@@ -119,9 +205,10 @@ def audit(doc, inventory, spec):
         actual_fields[symbol] = shape(data, owner)
         add("field", symbol, ident)
 
-    def type_item(ident, symbol):
+    def type_item(ident, symbol, definition=None):
         kind, data = inner(ident)
-        require(kind in {"struct", "enum"} and public(ident), "unexpected type export")
+        require(kind in {"struct", "enum"} and public(ident), "unexpected type export: " + symbol)
+        require(path_name({"id": ident}) == (definition or symbol), "unexpected type definition: " + symbol)
         add(kind, symbol, ident)
         if kind == "struct":
             k, v = singleton(data["kind"])
@@ -145,7 +232,7 @@ def audit(doc, inventory, spec):
                         payload = []
                         for x in vd:
                             fk, ty = inner(x)
-                            require(fk == "struct_field", "wrong tuple field kind")
+                            require(fk == "struct_field" and public(x, True), "wrong tuple field kind or visibility")
                             payload.append(shape(ty, symbol))
                         actual_variants[name] = payload
                     elif vk == "struct":
@@ -175,10 +262,12 @@ def audit(doc, inventory, spec):
             else:
                 full = path_name(trait)
                 if impl["is_synthetic"] or impl["blanket_impl"] is not None or full == "core::marker::StructuralPartialEq":
+                    reason = ("synthetic" if impl["is_synthetic"] else
+                              "blanket" if impl["blanket_impl"] is not None else "structural-equality-marker")
                     compiler_generated.append({"type": symbol, "trait": full,
                                                "synthetic": impl["is_synthetic"],
                                                "blanket": impl["blanket_impl"] is not None,
-                                               "negative": impl["is_negative"]})
+                                               "negative": impl["is_negative"], "classification": reason})
                     continue
                 require(not impl["is_negative"] and full in TRAITS, "unexpected explicit trait: " + full)
                 add("trait", symbol + " [" + TRAITS[full] + "]", iid)
@@ -195,18 +284,19 @@ def audit(doc, inventory, spec):
             if kind == "use":
                 require(not value["is_glob"] and value["id"] is not None, "unresolved reexport")
                 name = symbol + "::" + value["name"]
+                # At the pinned schema, a private-module re-export is a
+                # public use item whose target retains its defining path.
+                require(name == PREFIX + "::Error" and
+                        path_name({"id": value["id"]}) == ERROR_DEFINITION,
+                        "unexpected reexport target: " + name)
                 add("reexport", name, cid)
-                type_item(value["id"], name)
+                type_item(value["id"], name, ERROR_DEFINITION)
                 continue
             name = symbol + "::" + item(cid)["name"]
             if kind == "module":
                 add(kind, name, cid)
                 module(cid, name)
             elif kind in {"struct", "enum"}:
-                # Rustdoc may inline a re-export of an item in a stripped
-                # module. Preserve both the type and the public alias entry.
-                if name == PREFIX + "::Error" and item(cid)["span"] is not None and item(cid)["span"]["filename"].replace("\\", "/").endswith("src/error.rs"):
-                    add("reexport", name, cid)
                 type_item(cid, name)
             elif kind == "function":
                 function(cid, name, "function")
@@ -229,8 +319,36 @@ def audit(doc, inventory, spec):
             "field_types": actual_fields, "constant_types": actual_constants,
             "variant_shapes": actual_variants, "compiler_generated_traits": sorted(compiler_generated,
                 key=lambda row: (row["type"], row["trait"], row["synthetic"], row["blanket"], row["negative"])),
-            "format_version": doc["format_version"],
+            "format_version": doc["format_version"], "includes_private": doc["includes_private"],
             "scope": "Nominal signature shapes and actual exports; lifetime metadata retained, external typed probes complement this inspection."}
+
+
+def parse_rustdoc(raw):
+    require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_RUSTDOC_BYTES, "invalid or oversized Rustdoc JSON")
+    doc = bundle.parse(raw)
+    require(isinstance(doc, dict), "invalid Rustdoc root")
+    print(f"RUSTDOC_SCHEMA_OBSERVED: format_version={doc.get('format_version')!r}; includes_private={doc.get('includes_private')!r}; sha256={q.sha256(raw)}")
+    return doc
+
+
+def build_evidence(raw, inventory, spec, identity):
+    result = audit(parse_rustdoc(raw), inventory, spec)
+    result.update(identity, rustdoc_sha256=q.sha256(raw), rustdoc_json=raw.decode("utf-8"))
+    validate_evidence_identity(result, spec)
+    return result
+
+
+def verify_raw_evidence(record, inventory, spec):
+    """Re-audit the exact compiler output carried in the same one-member ZIP."""
+    validate_evidence_identity(record, spec)
+    raw = record.get("rustdoc_json")
+    require(isinstance(raw, str), "missing raw Rustdoc evidence")
+    raw = raw.encode("utf-8")
+    require(0 < len(raw) <= MAX_RUSTDOC_BYTES and q.sha256(raw) == record["rustdoc_sha256"],
+            "Rustdoc evidence digest mismatch")
+    result = audit(bundle.parse(raw), inventory, spec)
+    require(all(record.get(key) == value for key, value in result.items()), "raw Rustdoc and reported API differ")
+    return result
 
 
 def main():
@@ -240,14 +358,17 @@ def main():
     co, reg, _, ctx = q.context()
     inventory = bundle.parse((q.ROOT / "verification/api_inventory.json").read_bytes())
     spec = bundle.parse((q.ROOT / "verification/compiler_api_contract.json").read_bytes())
+    identity = inspection_identity(spec)
+    print("INSPECTION_TOOLCHAIN_OK:", identity["compiler_release"], identity["compiler_commit"])
+    print(identity["toolchain"], end="")
+    print(identity["rustdoc_toolchain"], end="")
     raw = args.rustdoc.read_bytes()
-    result = audit(bundle.parse(raw), inventory, spec)
-    require(len(result["entries"]) == 161 and len(result["function_shapes"]) == 73,
+    result = build_evidence(raw, inventory, spec, identity)
+    require(len(result["entries"]) == 161 and len(result["function_shapes"]) == 73
+            and sum(row["kind"] == "trait" for row in result["entries"]) == 47,
             "candidate API scope changed")
-    rustc = q.command(["rustc", "+" + spec["nightly"], "-vV"], env=q.local_env()).stdout
-    require("-nightly" in rustc, "wrong inspection compiler")
-    result.update(rustdoc_sha256=q.sha256(raw), toolchain=rustc, nightly=spec["nightly"])
-    print("COMPILER_API_OK: 161 authored entries; 73 function/method type shapes; compiler traits classified")
+    verify_raw_evidence(result, inventory, spec)
+    print("COMPILER_API_OK: schema 42; 161 authored entries; 73 function/method type shapes; 47 authored traits; raw output reconciled")
     q.save(co, ctx, "compiler-api", result)
 
 

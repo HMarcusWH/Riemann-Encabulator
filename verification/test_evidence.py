@@ -1,5 +1,10 @@
 """Synthetic controls only; no test fixture authenticates a real run."""
 import copy
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 
 import reconcile_evidence as e
@@ -113,6 +118,46 @@ class EvidenceControls(unittest.TestCase):
                     {"state": "implemented", "release_scope": True, "reference_cases": [{**case, "rust_test_path": "../a.rs"}]}):
             with self.assertRaises(ValueError):
                 e.expected_plan([row], [control])
+
+
+class FrozenCheckoutControls(unittest.TestCase):
+    def test_frozen_bytes_survive_autocrlf_checkout(self):
+        """Exercise the actual frozen inventory under Windows-style Git checkout."""
+        scope = json.loads((e.ROOT / "verification/release_scope.json").read_text(encoding="utf-8"))
+        frozen = scope["frozen_files"]
+        self.assertTrue(frozen)
+        self.assertIn("LICENSE", frozen)
+        self.assertIn("NOTICE", frozen)
+        with tempfile.TemporaryDirectory(prefix="encabulator-eol-") as directory:
+            sandbox = Path(directory)
+            root = sandbox / "checkout"
+            root.mkdir()
+            global_config = sandbox / "gitconfig"
+            global_config.touch()
+            env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1",
+                       GIT_CONFIG_GLOBAL=str(global_config), GIT_ATTR_NOSYSTEM="1")
+
+            def git(*args):
+                return subprocess.run(["git", "-c", "core.autocrlf=true", *args],
+                                      cwd=root, env=env, check=True, capture_output=True)
+
+            git("init", "--quiet", "--template=")
+            (root / ".gitattributes").write_bytes((e.ROOT / ".gitattributes").read_bytes())
+            for path, blob in sorted(frozen.items()):
+                data = (e.ROOT / path).read_bytes()
+                self.assertEqual(e.blob_sha(data), blob, path)
+                fixture = root / path
+                fixture.parent.mkdir(parents=True, exist_ok=True)
+                fixture.write_bytes(data)
+            git("add", "--", ".gitattributes", *sorted(frozen))
+            # Force Git to materialize the indexed bytes again; simply adding
+            # files would not exercise checkout-time end-of-line conversion.
+            for path in frozen:
+                (root / path).unlink()
+            git("checkout-index", "--force", "--all")
+            for path, blob in sorted(frozen.items()):
+                with self.subTest(path=path):
+                    self.assertEqual(e.blob_sha((root / path).read_bytes()), blob)
 
 
 if __name__ == "__main__":

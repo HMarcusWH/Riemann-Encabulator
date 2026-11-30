@@ -616,6 +616,50 @@
       "test_path": "tests/polynomial.rs",
       "test_name": "metric_controls",
       "fixture_paths": []
+    },
+    {
+      "id": "ev:PLANNED-BLOCK-CONTROL",
+      "contract_id": "ctr:PLANNED-BLOCK",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Huge empty dimensions, checked row/column sums, incompatibility and output length.",
+      "expected": "Exact assembly or explicit error; validation failures do not write.",
+      "test_path": "tests/block_schur.rs",
+      "test_name": "assembly_boundary_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:BLOCK-EXTRACT-CONTROL",
+      "contract_id": "ctr:BLOCK-EXTRACT",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Boundary empty extracts, huge dimensions, checked offset addition and out-of-bounds extraction.",
+      "expected": "Exact extraction or explicit error; validation failures do not write.",
+      "test_path": "tests/block_schur.rs",
+      "test_name": "extraction_boundary_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:PLANNED-SCHUR-CONTROL",
+      "contract_id": "ctr:PLANNED-SCHUR",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Huge empty matrices; earlier mismatch followed by overflow; singular candidates in shared cases.",
+      "expected": "Exact supplied equality or explicit error, never inference of unique solution.",
+      "test_path": "tests/block_schur.rs",
+      "test_name": "response_boundary_controls",
+      "fixture_paths": []
+    },
+    {
+      "id": "ev:SCHUR-CHECK-CONTROL",
+      "contract_id": "ctr:SCHUR-CHECK",
+      "gate_id": "gate:NEGATIVE-CONTROLS",
+      "state": "implemented",
+      "description": "Wrong shape, nonsymmetric input, overflow in correction and distinct singular candidates in shared cases.",
+      "expected": "Exact supplied identities or explicit error; false is not nonexistence.",
+      "test_path": "tests/block_schur.rs",
+      "test_name": "schur_boundary_controls",
+      "fixture_paths": []
     }
   ]
 }

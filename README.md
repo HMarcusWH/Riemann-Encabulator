@@ -272,7 +272,7 @@ These results apply to their exact historical revisions. They do not automatical
 
 ## The Rust Unit
 
-**Status: v0.5.0 candidate, pre-release development.**
+**Status: v0.6.0 candidate, pre-release development.**
 
 The present repository implements selected reusable finite-mathematical components of the original research. It does not yet implement the complete mathematical apparatus described in the technical demonstration.
 
@@ -286,8 +286,8 @@ The present repository implements selected reusable finite-mathematical componen
 | Reduced rational arithmetic | Implemented — [PR #2](https://github.com/HMarcusWH/Riemann-Encabulator/pull/2) |
 | Closed rational intervals | Implemented — [PR #2](https://github.com/HMarcusWH/Riemann-Encabulator/pull/2) |
 | Extended finite algebra | Implemented — [PR #5](https://github.com/HMarcusWH/Riemann-Encabulator/pull/5) |
-| Ordinary polynomial mathematics and constraints | Implemented in the v0.5 candidate — qualification required |
-| Block-matrix mathematics | Planned |
+| Ordinary polynomial mathematics and constraints | Implemented — [PR #7](https://github.com/HMarcusWH/Riemann-Encabulator/pull/7) |
+| Block-matrix mathematics | Implemented in the v0.6 candidate — qualification required |
 | Finite stopping-tree algebra | Planned |
 | REKG-Lite traceability | Implemented — [foundation PR #4](https://github.com/HMarcusWH/Riemann-Encabulator/pull/4) |
 
@@ -295,7 +295,9 @@ The v0.3 increment added rational dot products, borrowed matrix/transpose views,
 
 The v0.4 increment added exact rational shifted-factor verification and nonpositive-witness verification for strict positive definiteness of represented nonempty symmetric matrices. The existing integer checker is unchanged. A failed factor proposal or positive witness value is inconclusive; invalid domains and unrepresentable intermediate values return errors. Neither a bare verdict nor a rational certificate establishes an interval, measured-matrix or general analytic guarantee.
 
-The v0.5 candidate adds finite exact polynomial arithmetic, formal derivative evaluation, caller-buffer interpolation at distinct rational nodes, exact derivative-value constraints, and squared Euclidean norm in the represented monomial coefficient space. The zero polynomial has no degree. Interpolation uses explicit caller scratch, and the coordinate metric retains the full B^T B form rather than assuming an orthonormal basis. No general fit, continuous approximation or analytic convergence theorem is claimed.
+The v0.5 increment added finite exact polynomial arithmetic, formal derivative evaluation, caller-buffer interpolation at distinct rational nodes, exact derivative-value constraints, and squared Euclidean norm in the represented monomial coefficient space. The zero polynomial has no degree. Interpolation uses explicit caller scratch, and the coordinate metric retains the full B^T B form rather than assuming an orthonormal basis. No general fit, continuous approximation or analytic convergence theorem is claimed.
+
+The v0.6 candidate adds exact rectangular block assembly and extraction and verification of supplied finite matrix equalities. The checkers accept compatible exact rational views, distinguish incorrect supplied candidates from domain or representation errors, and make no claim of canonical solution selection, invertibility, positivity or a general solver. The block copies validate dimensions and output storage before writing.
 
 The core is designed around zero external crate dependencies, `no_std`, forbidden unsafe code, caller-controlled storage, checked arithmetic, and explicit mathematical domains. The Rust library is independent of Lean at runtime and does not require any particular conclusion about the Riemann Hypothesis.
 
@@ -331,6 +333,7 @@ Supporting documentation:
 - [Extended algebra mathematical contracts](verification/soundness/extended_algebra.md)
 - [Exact rational certificate contracts](verification/soundness/rational_certificates.md)
 - [Ordinary polynomial contracts](verification/soundness/polynomial.md)
+- [Abstract block-matrix contracts](verification/soundness/block_schur.md)
 
 ## Verification and Attribution
 

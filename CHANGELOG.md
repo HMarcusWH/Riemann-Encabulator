@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 0.6.0 abstract block-matrix mathematics candidate
+
+- Add checked rectangular block assembly and extraction, including logical transpose views and empty shapes.
+- Add exact supplied matrix equality and Schur complement identity checks, including rank-deficient examples. No solve or positivity inference.
+- Activate two planned REKG-Lite IDs and add two contracts, 40 exact shared cases and four control records. Preserve 189 existing cases and 25 pinned source records.
+- Preserve the existing numerical representation, CI workflow and graph schema. Publication remains disabled; qualification and independent review remain separate.
+
 ## Unreleased — 0.5.0 ordinary polynomial mathematics candidate
 
 - Add finite ascending-degree rational polynomial evaluation, degree, formal derivative coefficients and derivative evaluation, addition and convolution multiplication.

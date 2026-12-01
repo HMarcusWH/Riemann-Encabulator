@@ -74,6 +74,12 @@ fn main() -> Result<(), Error> {
     let r = RationalMatrix::new(1, 0, &[])?;
     assert_eq!(verify_rational_positive_factor(a, r, half)?, Verdict::Certified);
     assert_eq!(verify_rational_positive_factor(a, r, Q::ZERO), Err(Error::InvalidDomain));
+    // The target and factor are valid, but the squared shift does not fit.
+    let small = Q::new(1, 10_000_000_000)?;
+    let small_data = [small];
+    let small_a = RationalMatrix::new(1, 1, &small_data)?;
+    assert_eq!(small.checked_mul(small), Err(Error::Overflow));
+    assert_eq!(verify_rational_positive_factor(small_a, r, small), Err(Error::Overflow));
     println!("fractional certificate: Certified");
     Ok(())
 }
@@ -85,7 +91,7 @@ Expected output:
 fractional certificate: Certified
 ```
 
-All required intermediate values, including the squared residual and squared shift, must fit the Rational representation.
+All required intermediate values, including the squared residual and squared shift, must fit the Rational representation. The small-shift case has exactly zero residual, yet the reduced denominator of the shift square is 10^20. The checker returns an arithmetic error rather than a verdict. This is a capacity example, not a size threshold or a mathematical refutation.
 
 ## Supplied nonpositive witnesses
 
@@ -129,6 +135,10 @@ negative rational witness: Refuted
 ```
 
 A factor verifier returns Certified or Inconclusive on success. A witness verifier returns Refuted or Inconclusive on success. The common enum also permits caller construction, so a standalone verdict is not an authenticated receipt.
+
+## Obtain and check a candidate certificate
+
+An external solver, mathematical construction or independent program may propose a factor and positive shift, or a nonzero witness. Supply exact rational or integer candidate values and the exact represented target matrix to this library. A candidate obtained from an approximate solver can be converted into a specified rational candidate; the checker independently evaluates that candidate's sufficient condition on the represented matrix. Converting an approximate *target matrix* does not establish that it equals or encloses the intended target; an independent error/correspondence argument is required for such a claim. This library supplies neither a factor generator nor an interval-matrix verifier. On an inconclusive result, consider other evidence or leave the proposition unresolved. On error, no verdict is available. Preserve the proposition, exact inputs and evidence for independent replay; a standalone enum value is not an authenticated proof receipt.
 
 ## Result semantics and resources
 

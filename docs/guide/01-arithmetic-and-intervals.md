@@ -122,6 +122,10 @@ reciprocal: [1/4, 1/3]
 
 These are scalar exact interval operations. They do not verify an interval-valued matrix, infer measurement uncertainty, or provide arbitrary-precision interval rounding.
 
+## Practical capacity
+
+A fraction's stored numerator is in the signed i64 range and its positive denominator is at most 9,223,372,036,854,775,807. Checked integer scalar operations instead use signed i128. For example, 1/1,000,000,000 squared has denominator 10^18 and fits; 1/10,000,000,000 squared has denominator 10^20 and does not. Even a small matrix or short expression can exceed the representation when products or sums grow; no dimension alone guarantees success. See the executable [fractional certificate example](04-certificates.md#verify-a-fractional-matrix) for the small-shift rejection and [error and workspace guidance](08-errors-and-resources.md) for what to do with a failure. Never reinterpret Overflow as a rounded answer.
+
 ## Cost and limits
 
 Scalar checked integer work is fixed-width. Rational normalization uses Euclidean steps depending on the component magnitudes. Dot products are linear in length and use constant auxiliary storage. An interval uses a fixed number of checked rational operations; it can reject an unrepresentable endpoint rather than round outward.

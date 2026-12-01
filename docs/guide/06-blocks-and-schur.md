@@ -108,6 +108,10 @@ singular response accepted: true
 
 The singular example has many valid responses. The check does not imply invertibility, positivity, uniqueness or selection of a canonical kernel-orthogonal response.
 
+## Integrate a supplied response
+
+An external solver or mathematical construction can provide a candidate X and S. Check the exact represented equations AX=B and S=D-B^T X using the supplied-data interfaces above. A false result rejects those candidates, not the existence of some other solution. An error yields no accepted equality result. If the target is strict positivity, a separate suitable mathematical argument and certificate are required; these equality checks alone do not establish that property. In particular, a singular compatible predecessor can admit several responses, as the example demonstrates. A floating-point target does not become an independently verified real model merely because its approximation is converted to rationals.
+
 ## Cost and scope
 
 Block copying is linear in the output length. Equality checks evaluate every entry using bounded rational arithmetic, even after finding a mismatch; a later overflow is an error, not false. No inverse or materialized intermediate matrix is needed. Empty compatible shapes are supported. These APIs verify supplied finite matrix identities; they do not solve systems or implement the full source-specific Schur construction.

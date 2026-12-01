@@ -56,7 +56,22 @@ Use a separate output buffer. The views borrow their input arrays for the lifeti
 ```rust
 use riemann_encabulator::{matrix::RationalMatrix, rational::Rational as Q, Error};
 
-fn main() -> Result<(), Error> {
+// Hosted application adapter: allocation failures are application errors.
+fn product_owned(a: RationalMatrix<'_>, b: RationalMatrix<'_>)
+    -> Result<Vec<Q>, Box<dyn std::error::Error>>
+{
+    if a.cols() != b.rows() {
+        return Err(Error::DimensionMismatch.into());
+    }
+    let len = a.rows().checked_mul(b.cols()).ok_or(Error::Overflow)?;
+    let mut out = Vec::new();
+    out.try_reserve_exact(len)?;
+    out.resize(len, Q::ZERO);
+    a.mul_into(b, &mut out)?;
+    Ok(out)
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a_data = [1, 2, 3, 4].map(Q::from_integer);
     let b_data = [2, 0, 1, 3].map(Q::from_integer);
     let a = RationalMatrix::new(2, 2, &a_data)?;
@@ -72,6 +87,8 @@ fn main() -> Result<(), Error> {
     let mut wrong = [Q::ONE; 3];
     assert_eq!(a.mul_into(b, &mut wrong), Err(Error::DimensionMismatch));
     assert_eq!(wrong, [Q::ONE; 3]);
+    let owned = product_owned(a, b)?;
+    assert_eq!(owned.as_slice(), &out[..]);
     println!("[{}, {}]", out[0], out[1]);
     println!("[{}, {}]", out[2], out[3]);
     Ok(())
@@ -86,6 +103,8 @@ Expected output:
 ```
 
 The shape check leaves a wrongly sized buffer unchanged. An arithmetic error may leave a partially written product; discard the entire output. Empty outputs return immediately, and zero inner dimensions produce exact zeros.
+
+The same recipe now demonstrates a hosted adapter using the validated views' runtime dimensions. `try_reserve_exact` reports allocation failure separately from the mathematical Error type; the local vector is not returned on a failed multiplication. For real application data, impose application-specific bounds on dimensions, output entries and operation count *before* reserving memory or evaluating the product. A successful allocation is not a sufficient resource bound. For embedded callers, use the same borrowed views with storage already provided by the caller.
 
 ## Cost and scope
 

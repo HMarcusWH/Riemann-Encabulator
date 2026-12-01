@@ -48,6 +48,10 @@ RECIPE_FILES = {
     "docs/guide/" + GUIDES[6]: ("finite-tree",),
     "docs/guide/" + GUIDES[7]: ("error-and-workspace",),
 }
+# Only these hosted adapters distinguish fallible application allocation from
+# library errors via a boxed host error. All other recipes retain the core type.
+HOSTED_RECIPE_IDS = frozenset({"rational-matrix", "interpolate-and-check"})
+
 # Declaration starts located at the original, immutable extraction pin.
 LEAN_LINES = {
     "src:FINITE-POSDEF-SHIFT": 106, "src:FINITE-QUAD": 41, "src:FINITE-NORM": 47,
@@ -220,7 +224,9 @@ def parse_recipes(text, path):
         ident, code, output = match.groups()
         require(ident not in result and FENCE not in code and FENCE not in output
                 and "<!-- recipe:" not in code and "<!-- recipe:" not in output, "duplicate or nested recipe")
-        require(re.search(r"\bfn main\(\) -> Result<\(\), Error>\s*\{", code) is not None
+        error_type = "Box<dyn std::error::Error>" if ident in HOSTED_RECIPE_IDS else "Error"
+        signature = "fn main() -> Result<(), " + error_type + ">"
+        require(re.search(r"^" + re.escape(signature) + r"\s*\{", code, flags=re.MULTILINE) is not None
                 and "assert" in code and output.strip(), "recipe is not a checked standalone program: " + ident)
         headings = re.findall(r"^### (.+)$", text[:match.start()], flags=re.MULTILINE)
         require(bool(headings), "recipe heading absent: " + ident)

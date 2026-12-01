@@ -26,6 +26,34 @@ class DocsControls(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 d.parse_recipes(text, "sample.md")
 
+    def test_recipe_main_signatures(self):
+        # Hosted adapters can propagate allocation errors without pretending
+        # that a host failure is a mathematical Error. The exception is exact.
+        core = "fn main() -> Result<(), Error>"
+        hosted = "fn main() -> Result<(), Box<dyn std::error::Error>>"
+        hosted_ids = ("rational-matrix", "interpolate-and-check")
+        self.assertEqual(d.HOSTED_RECIPE_IDS, frozenset(hosted_ids))
+        for ident in hosted_ids:
+            valid = sample(ident).replace(core, hosted)
+            with self.subTest(ident=ident):
+                recipe = d.parse_recipes(valid, "sample.md")[ident]
+                self.assertEqual(d.record(recipe, "ok\n")["id"], ident)
+                with self.assertRaises(ValueError):
+                    d.record(recipe, "wrong\n")
+            for bad in (sample(ident),
+                        valid.replace(hosted, "fn main() -> Result<(), Box<dyn core::fmt::Debug>>"),
+                        valid.replace(hosted, "// " + hosted),
+                        valid.replace("assert!(true); ", "")):
+                with self.subTest(ident=ident, bad=bad), self.assertRaisesRegex(
+                        ValueError, "recipe is not a checked standalone program: " + ident):
+                    d.parse_recipes(bad, "sample.md")
+
+        for bad in (sample().replace(core, hosted),
+                    sample().replace(core, "// " + core),
+                    sample("first-calculation").replace(core, hosted)):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                d.parse_recipes(bad, "sample.md")
+
     def test_package_list(self):
         expected = {"Cargo.toml", "README.md", "src/lib.rs"}
         valid = sorted(expected | {"Cargo.toml.orig", ".cargo_vcs_info.json"})
@@ -159,6 +187,9 @@ class DocsControls(unittest.TestCase):
     def test_real_recipe_inventory(self):
         found = d.recipes(d.ROOT)
         self.assertEqual(len(found), 18)
+        self.assertEqual({ident for ident, recipe in found.items()
+                          if "fn main() -> Result<(), Box<dyn std::error::Error>>" in recipe["source"]},
+                         {"rational-matrix", "interpolate-and-check"})
         d.check_cookbook(d.ROOT, found)
         original = d.read
         def missing(root, path):

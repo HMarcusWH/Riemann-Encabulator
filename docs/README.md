@@ -25,6 +25,10 @@ Start with the [five-minute example](../README.md#quick-start) or [Getting start
 
 For a cloned development repository, run `cargo +1.85.1 doc --offline --locked --no-deps` and open `target/doc/riemann_encabulator/index.html`. The Rustdoc pages provide the actual compiler-facing signatures. No additional documentation generator is required.
 
+## Release and qualification
+
+The selected 1.0 mathematics is feature-complete. The immutable [onboarding baseline](https://github.com/HMarcusWH/Riemann-Encabulator/tree/4988a726410124a037d005a7b83b5af9e299c7a8) passed [integrated technical qualification](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46516158352) (13 jobs). This is historical evidence for that exact revision, not acceptance of another commit. Independent admission and publication remain pending; see the [release checklist](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/RELEASE_CHECKLIST.md) and [independent review procedure](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/INDEPENDENT_REVIEW.md). The latest candidate's identity and results must be checked separately.
+
 ## For contributors and independent reviewers
 
 The [development repository](https://github.com/HMarcusWH/Riemann-Encabulator) retains the full host-only verification tools, frozen contracts and qualification guides. A consumer package intentionally need not include all of those tools. Immutable proof links in the foundations index point to their reviewed sources.

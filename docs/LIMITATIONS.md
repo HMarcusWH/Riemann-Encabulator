@@ -7,6 +7,8 @@
 - No generalization of source-specific number-theory theorems is asserted.
 - A theorem about exact mathematical objects does not automatically verify a Rust implementation.
 - No performance, hardware or application-specific certification claims.
+- No constant-time or side-channel qualification; not qualified for secret-key computation or cryptographic protocol implementation. Exact arithmetic and safe Rust alone do not establish cryptographic security.
+- No automatic input-workload or host memory limits beyond stated representation, shape and operation contracts; consumers must bound untrusted sizes and handle allocation failure. No real-time latency or worst-case execution-time guarantee.
 
 A later extension must identify its mathematical domain and independent validation requirements before implementation. A release requires completed review and actual current-commit CI evidence.
 
@@ -33,3 +35,7 @@ The selected interface is a pre-release candidate, not a stable ABI or wire form
 ## Release-candidate evidence boundary
 
 Frozen-source checks, case replay records and offline reconciliation improve auditability but cannot establish artifact authenticity or independent review. Complete structurally reconciled bundles still report release BLOCKED and NOT_AUTHENTICATED. See [release qualification](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/docs/RELEASE_QUALIFICATION.md) and [explicit exclusions](DEFERRED_OPERATIONS.md). No final stable version or publication is authorized.
+
+## Operational interpretation
+
+Use the library to compute and check precisely specified finite mathematical objects, not to infer security, stability or correctness of an unverified external model. Any claim about a different system needs an independent correspondence and error argument. Consult [numerical contracts](NUMERICS.md#execution-and-secret-data-boundary) for the execution and secret-data boundary, and [errors and resources](guide/08-errors-and-resources.md) before integrating runtime-sized inputs.

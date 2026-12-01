@@ -61,7 +61,14 @@ This combines interpolation with the basis constraint checker. Order zero means 
 ```rust
 use riemann_encabulator::{basis, polynomial, rational::Rational as Q, Error};
 
-fn main() -> Result<(), Error> {
+fn exact_slots(n: usize) -> Result<Vec<Q>, std::collections::TryReserveError> {
+    let mut slots = Vec::new();
+    slots.try_reserve_exact(n)?;
+    slots.resize(n, Q::ZERO);
+    Ok(slots)
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let nodes = [-1, 0, 2].map(Q::from_integer);
     let samples = [6, 1, 9].map(Q::from_integer);
     let mut coefficients = [Q::ZERO; 3];
@@ -85,6 +92,14 @@ fn main() -> Result<(), Error> {
     );
     assert_eq!(coefficients, before);
     assert_eq!(scratch, scratch_before);
+    // A hosted consumer sizes storage from the validated workload.
+    let mut dynamic_coefficients = exact_slots(nodes.len())?;
+    let mut dynamic_scratch = exact_slots(nodes.len())?;
+    polynomial::interpolate_into(&nodes, &samples, &mut dynamic_coefficients, &mut dynamic_scratch)?;
+    assert_eq!(dynamic_coefficients.as_slice(), &coefficients[..]);
+    // Reuse both buffers for another valid problem of the same size.
+    polynomial::interpolate_into(&nodes, &[Q::ONE; 3], &mut dynamic_coefficients, &mut dynamic_scratch)?;
+    assert_eq!(dynamic_coefficients.as_slice(), &[Q::ONE, Q::ZERO, Q::ZERO]);
     println!("coefficients: {}, {}, {}", coefficients[0], coefficients[1], coefficients[2]);
     println!("constraints satisfied: {ok}");
     Ok(())
@@ -99,6 +114,8 @@ constraints satisfied: true
 ```
 
 Shape and duplicate-node checks precede writes. An arithmetic failure invalidates both interpolation output and scratch. A unique mathematical interpolant may exist while a required intermediate overflows.
+
+For dynamic input, validate matching node/value lengths and bound the count and quadratic interpolation work before reserving storage. The hosted example sizes both vectors to the node count and reuses them after a successful operation. For addition, multiplication and derivative output use the effective coefficient length (degree plus one, or zero for the zero polynomial); compute lengths with checked arithmetic before allocating. Interpolation always needs the full node count even if the answer has trailing zeros. See [the exact buffer-size table](08-errors-and-resources.md#allocate-exactly-what-the-operation-needs). After an arithmetic error discard the old output and scratch as results; storage can be reused only for a newly initialized computation satisfying the input and buffer contract.
 
 ## Induced coordinate metric
 

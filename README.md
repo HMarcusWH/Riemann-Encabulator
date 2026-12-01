@@ -24,17 +24,20 @@
 
 ## Quick start
 
-Install Rust with rustup and Git first. For a reproducible trial, use the merged technical-qualification RC revision below. It contains the same frozen library used by this guide. The PR #13 tree passed complete automated qualification; independent admission and qualification of a later integrated candidate are separate.
+Install Rust with rustup, a working host linker and Git first (see [prerequisites](docs/GETTING_STARTED.md#prerequisites)). Run these commands from a directory where the new library and consumer directories can be siblings. The pin below includes the user guides and passed integrated technical qualification; it is a reproducible onboarding baseline, not a claim that the current document qualifies its own commit.
 
 ```sh
 rustup toolchain install 1.85.1 --profile minimal
 git clone https://github.com/HMarcusWH/Riemann-Encabulator.git
-git -C Riemann-Encabulator checkout --detach 449a1995eaac0a523e8fcb18494e27e827f6c554
-cargo +1.85.1 new encabulator-demo --bin
+git -C Riemann-Encabulator checkout --detach 4988a726410124a037d005a7b83b5af9e299c7a8
+git -C Riemann-Encabulator rev-parse HEAD
+cargo +1.85.1 new encabulator-demo --edition 2021 --bin
 cd encabulator-demo
 ```
 
-Under the generated Cargo.toml's existing `[dependencies]` section, add:
+Check that the printed Git commit is exactly `4988a726410124a037d005a7b83b5af9e299c7a8` before continuing. Use this guide for the trial; the pinned checkout's own README is historical. When independently reviewing a different candidate, substitute the exact commit from its external qualification record and follow that candidate's documentation.
+
+Under the generated Cargo.toml's existing `[dependencies]` section, add (do not create a second dependencies table):
 
 ```toml
 riemann-encabulator = { path = "../Riemann-Encabulator", version = "=1.0.0-rc.1" }
@@ -73,7 +76,7 @@ cargo +1.85.1 generate-lockfile --offline
 cargo +1.85.1 run --offline --locked
 ```
 
-For other acquisition methods and troubleshooting, see [Getting started](docs/GETTING_STARTED.md). First acquisition of the repository/toolchain requires network access; builds from the local source can be offline.
+For an existing Rust application, a pinned Git dependency, and troubleshooting, see [Getting started](docs/GETTING_STARTED.md). First acquisition of the repository/toolchain requires network access; builds from the local source can be offline once the toolchain and linker are available. Keep the consumer lockfile.
 
 ## Documentation
 
@@ -90,9 +93,13 @@ For other acquisition methods and troubleshooting, see [Getting started](docs/GE
 
 ## Use the right mathematical object
 
-Rational values are bounded reduced i64 fractions with positive denominators, not arbitrary precision. Matrices borrow row-major data; operations that write arrays require exactly sized caller buffers. The numerical result is exact when every required intermediate is representable.
+Rational values are bounded reduced i64 fractions with positive denominators, not arbitrary precision. Matrices borrow row-major data; operations that write arrays require exactly sized caller buffers. The numerical result is exact when every required intermediate is representable. For example, 1/10,000,000,000 is a valid fraction, but its square cannot be stored. See the [capacity and error guide](docs/guide/08-errors-and-resources.md). The core has no constant-time or secret-processing qualification.
 
 A failed supplied positivity factor is inconclusive, not a proof of indefiniteness. These checkers concern the exact represented matrix. They do not generate factors, solve systems, enclose measured data, or prove analytic theorems about zeta zeros.
+
+## Release status and evidence
+
+The selected 1.0 mathematics is feature-complete. The immutable [onboarding baseline](https://github.com/HMarcusWH/Riemann-Encabulator/tree/4988a726410124a037d005a7b83b5af9e299c7a8) passed [integrated technical qualification](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46516158352) (13 jobs). This is historical evidence for that exact revision, not acceptance of another commit. Independent admission and publication remain pending; see the [release checklist](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/RELEASE_CHECKLIST.md) and [independent review procedure](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/INDEPENDENT_REVIEW.md). The latest candidate's identity and results must be checked separately.
 
 ## Development and research
 

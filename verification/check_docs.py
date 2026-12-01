@@ -16,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PIN = "5715232642c58e092aec90460bb92dbabf36b60d"
 REPO = "HMarcusWH/Riemann-Encabulator"
 RH_PIN = "24895bed922d8a24ed8937c1cac56547260d4ddf"
+# Historical documentation-complete baseline, not this file's own commit.
+ONBOARDING_PIN = "4988a726410124a037d005a7b83b5af9e299c7a8"
+ONBOARDING_RUN = "46516158352"
 GUIDES = (
     "01-arithmetic-and-intervals.md", "02-matrices.md", "03-gram-and-energy.md",
     "04-certificates.md", "05-polynomials-and-basis.md", "06-blocks-and-schur.md",
@@ -45,6 +48,10 @@ RECIPE_FILES = {
     "docs/guide/" + GUIDES[6]: ("finite-tree",),
     "docs/guide/" + GUIDES[7]: ("error-and-workspace",),
 }
+# Only these hosted adapters distinguish fallible application allocation from
+# library errors via a boxed host error. All other recipes retain the core type.
+HOSTED_RECIPE_IDS = frozenset({"rational-matrix", "interpolate-and-check"})
+
 # Declaration starts located at the original, immutable extraction pin.
 LEAN_LINES = {
     "src:FINITE-POSDEF-SHIFT": 106, "src:FINITE-QUAD": 41, "src:FINITE-NORM": 47,
@@ -217,7 +224,9 @@ def parse_recipes(text, path):
         ident, code, output = match.groups()
         require(ident not in result and FENCE not in code and FENCE not in output
                 and "<!-- recipe:" not in code and "<!-- recipe:" not in output, "duplicate or nested recipe")
-        require(re.search(r"\bfn main\(\) -> Result<\(\), Error>\s*\{", code) is not None
+        error_type = "Box<dyn std::error::Error>" if ident in HOSTED_RECIPE_IDS else "Error"
+        signature = "fn main() -> Result<(), " + error_type + ">"
+        require(re.search(r"^" + re.escape(signature) + r"\s*\{", code, flags=re.MULTILINE) is not None
                 and "assert" in code and output.strip(), "recipe is not a checked standalone program: " + ident)
         headings = re.findall(r"^### (.+)$", text[:match.start()], flags=re.MULTILINE)
         require(bool(headings), "recipe heading absent: " + ident)
@@ -323,6 +332,69 @@ def verify_indexes(root):
                 and code(blob) in rows[0], "revised manuscript index mismatch: " + paper)
 
 
+def check_onboarding(root=ROOT):
+    """Check the documented acquisition contract offline, not remote authenticity."""
+    package = tomllib.loads(read(root, "Cargo.toml"))["package"]
+    require(package["name"] == "riemann-encabulator" and package["publish"] is False,
+            "onboarding publication policy mismatch")
+    version = "=" + package["version"]
+    base_url = "https://github.com/" + REPO
+    readme = read(root, "README.md")
+    getting = read(root, "docs/GETTING_STARTED.md")
+    home = read(root, "docs/README.md")
+
+    def blocks(doc, language):
+        return re.findall(r"^" + FENCE + language + r"\n([\s\S]*?)\n" + FENCE + r"$",
+                          doc, flags=re.MULTILINE)
+
+    def dependencies(doc):
+        return [tomllib.loads(block) for block in blocks(doc, "toml")]
+
+    require(dependencies(readme) == [{"riemann-encabulator": {
+                "path": "../Riemann-Encabulator", "version": version}}],
+            "onboarding local dependency or version mismatch")
+    require(dependencies(getting) == [{"riemann-encabulator": {
+                "git": base_url + ".git", "rev": ONBOARDING_PIN, "version": version}}],
+            "onboarding Git dependency pin or version mismatch")
+    checkout = ("rustup toolchain install 1.85.1 --profile minimal\n"
+                "git clone " + base_url + ".git\n"
+                "git -C Riemann-Encabulator checkout --detach " + ONBOARDING_PIN + "\n"
+                "git -C Riemann-Encabulator rev-parse HEAD\n"
+                "cargo +1.85.1 new encabulator-demo --edition 2021 --bin\n"
+                "cd encabulator-demo")
+    require(checkout in blocks(readme, "sh"), "onboarding checkout pin or acquisition steps mismatch")
+    require(re.findall(r"^git -C Riemann-Encabulator checkout --detach (\S+)$",
+                       readme, flags=re.MULTILINE) == [ONBOARDING_PIN],
+            "onboarding ambiguous checkout pin")
+    require("cargo +1.85.1 generate-lockfile --offline\n"
+            "cargo +1.85.1 run --offline --locked" in blocks(readme, "sh"),
+            "onboarding local offline lock/run steps missing")
+    require("cargo +1.85.1 new encabulator-git-demo --edition 2021 --bin\n"
+            "cd encabulator-git-demo" in blocks(getting, "sh"),
+            "onboarding Git consumer creation steps missing")
+    require("cargo +1.85.1 generate-lockfile\n"
+            "cargo +1.85.1 fetch --locked\n"
+            "cargo +1.85.1 run --offline --locked" in blocks(getting, "sh"),
+            "onboarding Git online fetch/offline run steps missing")
+    require("First acquisition of the repository/toolchain requires network access" in readme
+            and "The initial lockfile generation and fetch require network access" in getting,
+            "onboarding network prerequisite missing")
+    require("unpublished release candidate" in readme
+            and "there is no stable release or registry installation yet" in readme
+            and "There is no crates.io installation instruction until actual publication." in getting,
+            "onboarding release status mismatch")
+    for doc in (readme, getting, home):
+        require(not re.search(r"^\s*cargo(?:\s+\+\S+)?\s+(?:add|install|publish)\b",
+                              doc, flags=re.MULTILINE),
+                "onboarding premature registry or publication command")
+        require(base_url + "/actions/runs/" + ONBOARDING_RUN in doc,
+                "onboarding qualification link missing")
+    for doc in (readme, home):
+        for path in ("docs/RELEASE_CHECKLIST.md", "docs/INDEPENDENT_REVIEW.md"):
+            require(base_url + "/blob/" + ONBOARDING_PIN + "/" + path in doc,
+                    "onboarding review navigation missing")
+
+
 def validate(root=ROOT):
     tracked = inventory(root)
     paths = package_paths(root, tracked)
@@ -331,6 +403,7 @@ def validate(root=ROOT):
     print(f"REVIEW_LINKS_OK: {review_count} local release-review links")
     check_cookbook(root, recipes(root))
     verify_indexes(root)
+    check_onboarding(root)
     require("1.0.0-rc.1" in read(root, "README.md") and "unpublished" in read(root, "README.md").lower()
             and "version: 1.0.0-rc.1" in read(root, "CITATION.cff"), "stale consumer release identity")
     print(f"DOCS_OK: {len(recipes(root))} recipes; 161 public entries; 63 contracts; 31 sources; {count} local package links")

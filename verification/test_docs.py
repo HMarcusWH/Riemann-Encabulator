@@ -26,6 +26,34 @@ class DocsControls(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 d.parse_recipes(text, "sample.md")
 
+    def test_recipe_main_signatures(self):
+        # Hosted adapters can propagate allocation errors without pretending
+        # that a host failure is a mathematical Error. The exception is exact.
+        core = "fn main() -> Result<(), Error>"
+        hosted = "fn main() -> Result<(), Box<dyn std::error::Error>>"
+        hosted_ids = ("rational-matrix", "interpolate-and-check")
+        self.assertEqual(d.HOSTED_RECIPE_IDS, frozenset(hosted_ids))
+        for ident in hosted_ids:
+            valid = sample(ident).replace(core, hosted)
+            with self.subTest(ident=ident):
+                recipe = d.parse_recipes(valid, "sample.md")[ident]
+                self.assertEqual(d.record(recipe, "ok\n")["id"], ident)
+                with self.assertRaises(ValueError):
+                    d.record(recipe, "wrong\n")
+            for bad in (sample(ident),
+                        valid.replace(hosted, "fn main() -> Result<(), Box<dyn core::fmt::Debug>>"),
+                        valid.replace(hosted, "// " + hosted),
+                        valid.replace("assert!(true); ", "")):
+                with self.subTest(ident=ident, bad=bad), self.assertRaisesRegex(
+                        ValueError, "recipe is not a checked standalone program: " + ident):
+                    d.parse_recipes(bad, "sample.md")
+
+        for bad in (sample().replace(core, hosted),
+                    sample().replace(core, "// " + core),
+                    sample("first-calculation").replace(core, hosted)):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                d.parse_recipes(bad, "sample.md")
+
     def test_package_list(self):
         expected = {"Cargo.toml", "README.md", "src/lib.rs"}
         valid = sorted(expected | {"Cargo.toml.orig", ".cargo_vcs_info.json"})
@@ -119,9 +147,49 @@ class DocsControls(unittest.TestCase):
             with patch.object(d, "read", side_effect=mutated), self.assertRaises(ValueError):
                 d.verify_indexes(d.ROOT)
 
+    def test_onboarding_controls(self):
+        d.check_onboarding(d.ROOT)
+        original = d.read
+        for path, old, new in (
+            ("README.md", "checkout --detach " + d.ONBOARDING_PIN,
+             "checkout --detach " + "0" * 40),
+            ("docs/GETTING_STARTED.md", 'rev = "' + d.ONBOARDING_PIN + '"',
+             'rev = "' + "0" * 40 + '"'),
+            ("README.md", 'version = "=1.0.0-rc.1"', 'version = "=1.0.0"'),
+            ("docs/GETTING_STARTED.md", 'version = "=1.0.0-rc.1"', 'version = "=1.0.0"'),
+            ("README.md", "rustup toolchain install 1.85.1 --profile minimal\n", ""),
+            ("README.md", "cargo +1.85.1 generate-lockfile --offline\n", ""),
+            ("docs/GETTING_STARTED.md", "cargo +1.85.1 fetch --locked\n", ""),
+            ("docs/GETTING_STARTED.md", "cargo +1.85.1 generate-lockfile\n",
+             "cargo +1.85.1 generate-lockfile --offline\n"),
+            ("README.md", "First acquisition of the repository/toolchain requires network access",
+             "No network is needed"),
+            ("docs/GETTING_STARTED.md", "The initial lockfile generation and fetch require network access",
+             "The initial acquisition is offline"),
+            ("README.md", "unpublished release candidate", "published release"),
+            ("docs/GETTING_STARTED.md", "There is no crates.io installation instruction until actual publication.",
+             "cargo add riemann-encabulator"),
+            ("README.md", "## Release status and evidence",
+             "cargo +1.85.1 install riemann-encabulator\n\n## Release status and evidence"),
+            ("docs/README.md", "actions/runs/" + d.ONBOARDING_RUN, "actions/runs/0"),
+            ("README.md", "/blob/" + d.ONBOARDING_PIN + "/docs/INDEPENDENT_REVIEW.md",
+             "/blob/main/docs/INDEPENDENT_REVIEW.md"),
+        ):
+            def mutated(root, name):
+                text = original(root, name)
+                if name == path:
+                    self.assertIn(old, text)
+                    return text.replace(old, new, 1)
+                return text
+            with self.subTest(path=path, old=old), patch.object(d, "read", side_effect=mutated), self.assertRaises(ValueError):
+                d.check_onboarding(d.ROOT)
+
     def test_real_recipe_inventory(self):
         found = d.recipes(d.ROOT)
         self.assertEqual(len(found), 18)
+        self.assertEqual({ident for ident, recipe in found.items()
+                          if "fn main() -> Result<(), Box<dyn std::error::Error>>" in recipe["source"]},
+                         {"rational-matrix", "interpolate-and-check"})
         d.check_cookbook(d.ROOT, found)
         original = d.read
         def missing(root, path):

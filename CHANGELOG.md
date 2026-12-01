@@ -9,6 +9,7 @@ All versions below are **development milestones**, not previously published crat
 - Introduce a task-oriented user guide, cookbook, public declaration index, updated research bibliography and pinned Lean proof navigation. Add checked documentation recipes and an explicit consumer package inventory.
 - Separate current consumer documentation from historical development and qualification records. No mathematical implementation or dependency change.
 - Independent review and publication authorization remain outstanding.
+- Final 1.0 usability polish: align the local and Git acquisition routes with a documentation-complete historical baseline, extend existing executable recipes with caller storage and overflow examples, clarify certificate and secret-processing boundaries, and add offline onboarding regression controls. Mathematical source, API inventory and version unchanged; qualification of the resulting candidate remains separate.
 
 ## 0.9.0 — Performance and usability preparation
 

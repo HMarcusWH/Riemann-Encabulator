@@ -1,10 +1,10 @@
 # Roadmap
 
-The selected finite mathematics implementation is complete for the 1.0.0-rc.1 candidate. This is not a stable release, and no publication is authorized.
+The selected finite mathematics implementation is complete for the 1.0.0-rc.1 candidate. The owner has authorized prerelease distribution after Codex source review and technical qualification. Independent human review for stable `1.0.0` is pending.
 
 ## Current release work
 
-Finish exact-candidate automated qualification, documentation and package checks, cold-start usability review, independent mathematical/implementation review, ownership and notices, crate-name availability and explicit owner authorization. A stable version change requires its own qualification. See the [release checklist](RELEASE_CHECKLIST.md).
+Run exact-candidate technical qualification and verify the prerelease on crates.io. For stable admission, complete the cold-start usability review, independent mathematical and implementation review, ownership and notice review, and obtain separate owner authorization. A stable version change requires its own qualification. See the [release checklist](RELEASE_CHECKLIST.md).
 
 ## 1.x scope freeze and future research
 

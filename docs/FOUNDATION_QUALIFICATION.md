@@ -20,7 +20,7 @@
 
 **Provenance:** preserve the upstream source pins, exact archived manuscript identities, frozen mathematical documents, ownership, license and applicable notices. A bibliography refresh alone changes neither source binding nor proof status.
 
-**Authorization:** require actual independent findings, complete exact-candidate and integrated CI evidence, licensing and notice confirmation, crate-name availability and explicit owner approval. Do not equate any offline command, CI green status, proof-source link or generated receipt with permission to tag or publish. Source manifest publication remains disabled.
+**Stable release authorization.** Require independent findings, complete exact-candidate and integrated CI evidence, licensing and notice confirmation, registry eligibility and explicit owner approval. For distribution of `1.0.0-rc.1`, use the owner-authorized [prerelease procedure](RELEASE_CHECKLIST.md#registry-prerelease).
 
 ## Historical records and integration
 

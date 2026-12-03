@@ -245,7 +245,7 @@ def validate_scope(scope, reg, co):
     require(all(re.fullmatch(r"[0-9a-f]{40}", scope[key]) for key in ("basis_commit", "basis_tree")), "basis identity")
     require(scope["review_status"] == "INDEPENDENT_REVIEW_PENDING", "release scope cannot authorize release")
     manifest = tomllib.loads(co.regular("Cargo.toml", "candidate").read_text(encoding="utf-8"))["package"]
-    require(manifest["version"] == scope["candidate_version"] and manifest["publish"] is False, "candidate publication policy")
+    require(manifest["version"] == scope["candidate_version"] and manifest.get("publish") == ["crates-io"], "candidate publication policy")
     require(scope["selected_contracts"] == sorted(reg.contracts) and all(c["state"] == "implemented" and c["release_scope"] for c in reg.contracts.values()), "changed release scope")
     require(scope["source_pins"] == {k: {"path": s["path"], "blob_sha1": s["blob_sha1"]} for k, s in reg.sources.items()}, "source pin inventory changed")
     frozen = scope["frozen_files"]

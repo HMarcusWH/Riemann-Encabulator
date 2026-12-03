@@ -60,7 +60,7 @@ def source_policy():
     require("workspace" not in m and "patch" not in m and "replace" not in m, "unexpected Cargo workspace/override")
     pkg = m["package"]
     require(pkg["name"] == "riemann-encabulator" and pkg["version"] == "1.0.0-rc.1", "unexpected package identity")
-    require(pkg["publish"] is False and pkg["license"] == "Apache-2.0", "publication/license policy changed")
+    require(pkg.get("publish") == ["crates-io"] and pkg["license"] == "Apache-2.0", "publication/license policy changed")
     require(pkg.get("rust-version") == "1.85", "MSRV changed")
     require(pkg.get("build", False) is False and m.get("lib", {}).get("proc-macro", False) is False, "build script or proc macro")
     require(not m.get("features", {}), "unexpected feature configuration; review explicitly")
@@ -78,7 +78,7 @@ def source_policy():
     for path in sorted(p for p in files if p.startswith("src/") and p.endswith(".rs")):
         content = (ROOT / path).read_text(encoding="utf-8")
         require(not re.search(r"\b(?:extern\s+crate\s+(?:std|alloc)|(?:std|alloc)::|global_allocator)\b", content), "core host/allocator reference: " + path)
-    print("POLICY_OK: one package; no external declarations/resolved dependencies; no build/proc-macro targets; publication disabled")
+    print("POLICY_OK: one package; no external declarations/resolved dependencies; no build/proc-macro targets; registry restricted to crates.io")
 
 
 def links():
@@ -116,9 +116,7 @@ def stage_package(dst, env=None):
         # Cargo's human-readable listing uses native Windows separators.
         # Canonicalize at ingress only; tar members remain strict POSIX paths.
         listed = set(documentation.check_package_list(listed, expected, windows_listing=os.name == "nt"))
-        # Cargo package is a local operation. Do not enable publish or invoke
-        # cargo publish, even in dry-run mode. Build checks occur on the
-        # inspected, separately extracted bytes below and in consumer CI.
+        # Build checks use the separately extracted archive below and in consumer CI.
         command("cargo", "+1.85.1", "package", "--offline", "--locked", "--no-verify", env=build_env)
         name = "riemann-encabulator-1.0.0-rc.1"
         archive = target_dir / "package" / (name + ".crate")
@@ -154,7 +152,7 @@ def stage_package(dst, env=None):
                     empty_dependencies(manifest)
                     pkg = manifest["package"]
                     require(pkg["name"] == "riemann-encabulator" and pkg["version"] == "1.0.0-rc.1"
-                            and pkg.get("publish") in (False, []) and pkg["license"] == "Apache-2.0"
+                            and pkg.get("publish") == ["crates-io"] and pkg["license"] == "Apache-2.0"
                             and pkg["rust-version"] == "1.85", "normalized archive manifest policy")
                 elif path == "Cargo.lock":
                     require(tomllib.loads(raw.decode("utf-8")) == tomllib.loads((ROOT / path).read_text(encoding="utf-8")),

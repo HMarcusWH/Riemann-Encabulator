@@ -107,7 +107,7 @@ def package_paths(root, tracked):
     include = manifest["include"]
     require(isinstance(include, list) and len(include) == len(INCLUDE) and set(include) == INCLUDE,
             "consumer Cargo include policy mismatch")
-    require("exclude" not in manifest and manifest["publish"] is False, "package/release policy mismatch")
+    require("exclude" not in manifest and manifest.get("publish") == ["crates-io"], "package/release policy mismatch")
     return ROOT_FILES | CONSUMER_DOCS | {p for p in tracked if p.startswith(("src/", "tests/", "examples/"))}
 
 
@@ -335,7 +335,7 @@ def verify_indexes(root):
 def check_onboarding(root=ROOT):
     """Check the documented acquisition contract offline, not remote authenticity."""
     package = tomllib.loads(read(root, "Cargo.toml"))["package"]
-    require(package["name"] == "riemann-encabulator" and package["publish"] is False,
+    require(package["name"] == "riemann-encabulator" and package.get("publish") == ["crates-io"],
             "onboarding publication policy mismatch")
     version = "=" + package["version"]
     base_url = "https://github.com/" + REPO
@@ -350,9 +350,10 @@ def check_onboarding(root=ROOT):
     def dependencies(doc):
         return [tomllib.loads(block) for block in blocks(doc, "toml")]
 
-    require(dependencies(readme) == [{"riemann-encabulator": {
-                "path": "../Riemann-Encabulator", "version": version}}],
-            "onboarding local dependency or version mismatch")
+    require(dependencies(readme) == [
+        {"riemann-encabulator": version},
+        {"riemann-encabulator": {"path": "../Riemann-Encabulator", "version": version}},
+    ], "onboarding registry or local dependency version mismatch")
     require(dependencies(getting) == [{"riemann-encabulator": {
                 "git": base_url + ".git", "rev": ONBOARDING_PIN, "version": version}}],
             "onboarding Git dependency pin or version mismatch")
@@ -379,14 +380,13 @@ def check_onboarding(root=ROOT):
     require("First acquisition of the repository/toolchain requires network access" in readme
             and "The initial lockfile generation and fetch require network access" in getting,
             "onboarding network prerequisite missing")
-    require("unpublished release candidate" in readme
-            and "there is no stable release or registry installation yet" in readme
-            and "There is no crates.io installation instruction until actual publication." in getting,
+    registry_url = f"https://crates.io/crates/{package['name']}/{package['version']}"
+    require("independent review is pending" in readme.lower() and registry_url in getting,
             "onboarding release status mismatch")
     for doc in (readme, getting, home):
-        require(not re.search(r"^\s*cargo(?:\s+\+\S+)?\s+(?:add|install|publish)\b",
+        require(not re.search(r"^\s*cargo(?:\s+\+\S+)?\s+(?:install|publish)\b",
                               doc, flags=re.MULTILINE),
-                "onboarding premature registry or publication command")
+                "onboarding instructs consumers to install a binary or publish the library")
         require(base_url + "/actions/runs/" + ONBOARDING_RUN in doc,
                 "onboarding qualification link missing")
     for doc in (readme, home):
@@ -404,7 +404,7 @@ def validate(root=ROOT):
     check_cookbook(root, recipes(root))
     verify_indexes(root)
     check_onboarding(root)
-    require("1.0.0-rc.1" in read(root, "README.md") and "unpublished" in read(root, "README.md").lower()
+    require("1.0.0-rc.1" in read(root, "README.md")
             and "version: 1.0.0-rc.1" in read(root, "CITATION.cff"), "stale consumer release identity")
     print(f"DOCS_OK: {len(recipes(root))} recipes; 161 public entries; 63 contracts; 31 sources; {count} local package links")
 

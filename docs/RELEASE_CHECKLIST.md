@@ -1,5 +1,11 @@
 # 1.0 release admission checklist
 
+## Registry prerelease
+
+The owner authorizes distribution of `riemann-encabulator` version `1.0.0-rc.1` on crates.io after Codex reviews the source and full technical qualification succeeds for the exact integrated source. Confirm the uploaded version through the registry and test a fresh consumer against it. Independent human review is pending, including the signed dispositions and cold-start usability review required for stable `1.0.0`.
+
+## Stable admission
+
 Candidate version: `1.0.0-rc.1`. Status: **BLOCKED / NOT_AUTHENTICATED**. This is a development checklist derived from section 8 of [BUILD_PLAN v1.3](BUILD_PLAN.md), not a completion receipt. The [frozen scope](../verification/release_scope.json) identifies the proposed interface and mathematical bytes. The final candidate identity and review records must be bound externally; this document cannot self-bind to its own future commit hash.
 
 | Requirement | Candidate preparation | Admission evidence still required |
@@ -16,9 +22,9 @@ Candidate version: `1.0.0-rc.1`. Status: **BLOCKED / NOT_AUTHENTICATED**. This i
 | Deferred operations | Explicitly excluded; see [register](DEFERRED_OPERATIONS.md) | Reviewer confirms scope |
 | Independent reproduction | [Procedure](INDEPENDENT_REVIEW.md) prepared | Human review and attributable reproduction record |
 | Ownership, licensing and notices | Apache-2.0 retained; pinned upstream notice read | Owner/reviewer verification |
-| Crate-name availability and publication authorization | Not confirmed; publication disabled | Fresh registry availability check and separate explicit owner authorization |
+| Stable publication authorization | Only `1.0.0-rc.1` is in scope for registry distribution | Confirm registry eligibility and obtain separate owner authorization for the stable version |
 
-No checkbox in an authored document or structurally reconciled record counts as authentication. Do not tag, publish, claim stable API admission or change `publish` based only on CI. A final version or source change requires a new exact candidate and fresh qualification.
+No checkbox in an authored document or structurally reconciled record counts as authentication. Stable release requires an attributable review record and a separate owner decision. A final version or source change requires a new exact candidate and fresh qualification.
 
 ## Additional mandatory technical checks
 
@@ -30,4 +36,4 @@ Require the exact allowlisted local Cargo archive, safe inspection of actual mem
 
 ## Final usability and source freeze
 
-The 1.0 polish retains every frozen file, the selected operation contracts, API inventory, reference/control inventories, original mathematical source pins, and the 18 canonical recipe IDs. Check the exact candidate diff and byte identities before admission. Confirm both onboarding routes reference one verified historical baseline, that its source contains the intended guides and that the cited qualification run matches its commit; the offline checker does not authenticate the remote objects. Independently exercise both acquisition routes at the exact reviewed candidate, as described in the cold-start procedure. A successful PR merge-commit run must not substitute for the fresh integrated main run. All 13 actual jobs and 14 output artifacts from the same completed attempt remain required; do not mix attempts. Complete the independent review and resolve legitimate findings. Moving to stable 1.0.0 will require a separately authorized version-bound policy and evidence migration; the polish does not change the manifest or publication policy.
+The 1.0 polish retains every frozen file, the selected operation contracts, API inventory, reference/control inventories, original mathematical source pins, and the 18 canonical recipe IDs. Check the exact candidate diff and byte identities before admission. Confirm both onboarding routes reference one verified historical baseline, that its source contains the intended guides and that the cited qualification run matches its commit; the offline checker does not authenticate the remote objects. Independently exercise both acquisition routes at the exact reviewed candidate, as described in the cold-start procedure. A successful PR merge-commit run must not substitute for the fresh integrated main run. All 13 actual jobs and 14 output artifacts from the same completed attempt remain required; do not mix attempts. Complete the independent review and resolve legitimate findings. Moving to stable 1.0.0 will require a separately authorized version-bound policy and evidence migration.

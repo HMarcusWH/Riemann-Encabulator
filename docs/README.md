@@ -1,6 +1,6 @@
 # Documentation
 
-Start with the [five-minute example](../README.md#quick-start) or [Getting started](GETTING_STARTED.md). The crate is an unpublished 1.0.0-rc.1 candidate. The guides describe its existing finite mathematics, not features of an unimplemented future version.
+Start with the [five-minute example](../README.md#quick-start) or [Getting started](GETTING_STARTED.md). These guides cover release candidate `1.0.0-rc.1`. Independent review for stable `1.0.0` is pending.
 
 ## Learn by task
 
@@ -27,7 +27,7 @@ For a cloned development repository, run `cargo +1.85.1 doc --offline --locked -
 
 ## Release and qualification
 
-The selected 1.0 mathematics is feature-complete. The immutable [onboarding baseline](https://github.com/HMarcusWH/Riemann-Encabulator/tree/4988a726410124a037d005a7b83b5af9e299c7a8) passed [integrated technical qualification](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46516158352) (13 jobs). This is historical evidence for that exact revision, not acceptance of another commit. Independent admission and publication remain pending; see the [release checklist](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/RELEASE_CHECKLIST.md) and [independent review procedure](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/INDEPENDENT_REVIEW.md). The latest candidate's identity and results must be checked separately.
+The selected 1.0 mathematics is feature-complete. The immutable [onboarding baseline](https://github.com/HMarcusWH/Riemann-Encabulator/tree/4988a726410124a037d005a7b83b5af9e299c7a8) passed [integrated technical qualification](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46516158352) (13 jobs). These results cover that historical revision. Stable admission requires an independent review of the exact candidate. The historical [release checklist](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/RELEASE_CHECKLIST.md) and [independent review procedure](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/INDEPENDENT_REVIEW.md) describe the checks used for the onboarding baseline. See the [current release checklist](https://github.com/HMarcusWH/Riemann-Encabulator/blob/main/docs/RELEASE_CHECKLIST.md) for registry publication and stable admission.
 
 ## For contributors and independent reviewers
 

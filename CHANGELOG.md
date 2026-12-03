@@ -1,6 +1,6 @@
 # Changelog
 
-All versions below are **development milestones**, not previously published crates. The current declared candidate is 1.0.0-rc.1 and publication is disabled.
+The current release candidate is `1.0.0-rc.1`. The earlier 0.x entries describe development milestones.
 
 ## 1.0.0-rc.1 — Release candidate preparation
 
@@ -8,7 +8,7 @@ All versions below are **development milestones**, not previously published crat
 - Add exact host/profile replay records, adversarial evidence controls, archive-level review, compiler-derived API inspection, external package consumer and clean technical reproduction. These procedures require actual exact-candidate CI results.
 - Introduce a task-oriented user guide, cookbook, public declaration index, updated research bibliography and pinned Lean proof navigation. Add checked documentation recipes and an explicit consumer package inventory.
 - Separate current consumer documentation from historical development and qualification records. No mathematical implementation or dependency change.
-- Independent review and publication authorization remain outstanding.
+- Prepare the exact prerelease for crates.io. Independent mathematical, implementation and usability review remain pending for stable `1.0.0`.
 - Final 1.0 usability polish: align the local and Git acquisition routes with a documentation-complete historical baseline, extend existing executable recipes with caller storage and overflow examples, clarify certificate and secret-processing boundaries, and add offline onboarding regression controls. Mathematical source, API inventory and version unchanged; qualification of the resulting candidate remains separate.
 
 ## 0.9.0 — Performance and usability preparation

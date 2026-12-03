@@ -26,7 +26,7 @@ The generated inventory deliberately marks primary automated entries `UNAUTHENTI
 
 A complete selected module inventory is not a complete scientific or release proof. The source census and the separate pinned Rustdoc JSON inspection/typed consumer probes provide different technical evidence; none is a complete compiler correctness proof or independent review. Compiler-derived blanket/auto traits, ABI, layout, debug text and stable hash digests are not individually promised by the pre-release API. Any changes to the proposed stable scope, representation or semantics require explicit review and new evidence.
 
-No optional integer Charges extension, analytic/source-specific module, interval-valued matrix certificate or general solver is admitted. Release admission must record disposition of all deferred operations in the audited plan and must verify actual provenance, license and notices, crate-name availability and owner authorization. `publish = false` is unchanged. No release tag or publication is authorized by this increment.
+No optional integer Charges extension, analytic/source-specific module, interval-valued matrix certificate or general solver is admitted. Release admission must record disposition of all deferred operations in the audited plan and must verify actual provenance, license and notices, crate-name availability and owner authorization. Owner authorization for distribution of `1.0.0-rc.1` is recorded in the [release checklist](RELEASE_CHECKLIST.md). Stable admission requires a separate decision and its own qualification.
 
 ## Exact candidate scope and replay reconciliation
 

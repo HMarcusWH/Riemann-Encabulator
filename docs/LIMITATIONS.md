@@ -1,6 +1,6 @@
 # Limitations
 
-- Pre-release only; no stable public API or released crate.
+- The API is a prerelease. Independent review for stable `1.0.0` is pending.
 - Bounded exact integer and rational arithmetic, not arbitrary-precision, arbitrary real or complex arithmetic.
 - Exact rational intervals only; no floating-point rounding, interval matrix certificate, discretization, continuous-integral or sampled-data guarantees.
 - No automated factor generation, general eigensolver, analytic-germ evaluation or singular operator solver.
@@ -10,7 +10,7 @@
 - No constant-time or side-channel qualification; not qualified for secret-key computation or cryptographic protocol implementation. Exact arithmetic and safe Rust alone do not establish cryptographic security.
 - No automatic input-workload or host memory limits beyond stated representation, shape and operation contracts; consumers must bound untrusted sizes and handle allocation failure. No real-time latency or worst-case execution-time guarantee.
 
-A later extension must identify its mathematical domain and independent validation requirements before implementation. A release requires completed review and actual current-commit CI evidence.
+A later extension must identify its mathematical domain and independent validation requirements before implementation. Stable admission requires completed review and actual current-commit CI evidence.
 
 ## Exact rational certificate boundary
 
@@ -30,11 +30,11 @@ The tree API evaluates exact scalar properties of supplied static finite binary 
 
 ## Qualification and measurement boundary
 
-The selected interface is a pre-release candidate, not a stable ABI or wire format. The authored API inventory is a conservative source census and reviewed-byte binding. The separate compiler-derived audit is a pinned-schema inspection, not proof of every lifetime relation or independent review. Measurements of fixed ordinary mathematical examples include result-check overhead and do not establish a performance comparison, application-specific capability or hardware certification. Current-run job context is not an authenticated release receipt. Independent review, exact case/check reconciliation and explicit publication authorization remain outstanding. See [release qualification](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/docs/RELEASE_QUALIFICATION.md).
+The selected interface is a pre-release candidate, not a stable ABI or wire format. The authored API inventory is a conservative source census and reviewed-byte binding. The separate compiler-derived audit is a pinned-schema inspection, not proof of every lifetime relation or independent review. Measurements of fixed ordinary mathematical examples include result-check overhead and do not establish a performance comparison, application-specific capability or hardware certification. Current-run job context is not an authenticated release receipt. Stable admission requires independent review, exact case/check reconciliation and separate owner authorization. See [release qualification](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/docs/RELEASE_QUALIFICATION.md).
 
 ## Release-candidate evidence boundary
 
-Frozen-source checks, case replay records and offline reconciliation improve auditability but cannot establish artifact authenticity or independent review. Complete structurally reconciled bundles still report release BLOCKED and NOT_AUTHENTICATED. See [release qualification](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/docs/RELEASE_QUALIFICATION.md) and [explicit exclusions](DEFERRED_OPERATIONS.md). No final stable version or publication is authorized.
+Frozen-source checks, case replay records and offline reconciliation improve auditability but cannot establish artifact authenticity or independent review. Complete structurally reconciled bundles still report release BLOCKED and NOT_AUTHENTICATED. See [release qualification](https://github.com/HMarcusWH/Riemann-Encabulator/blob/5715232642c58e092aec90460bb92dbabf36b60d/docs/RELEASE_QUALIFICATION.md) and [explicit exclusions](DEFERRED_OPERATIONS.md). Stable `1.0.0` requires its own admission decision.
 
 ## Operational interpretation
 

@@ -27,7 +27,7 @@
 | API, ownership, license and notice review | Pending |
 | Final reviewer decision and attributable signed review reference | Pending |
 
-The owner must separately confirm release authorization, crate-name availability and publication eligibility. This review procedure, automated evidence capture and structural reconciliation cannot approve on their own. `publish = false` remains in force. A stable version change is a different candidate and requires fresh evidence.
+The owner has authorized registry distribution of `1.0.0-rc.1` after Codex source review and technical qualification. Sign-off for stable `1.0.0` still requires the attributable review record above, fresh evidence for that version and a separate owner decision. See the [release checklist](RELEASE_CHECKLIST.md).
 
 ## Expanded technical reproduction
 
@@ -37,7 +37,7 @@ The [complete qualification workflow](COMPLETE_QUALIFICATION.md) automates the t
 
 Ask a reader unfamiliar with the research and internal qualification workflow to follow the exact candidate's consumer documentation, without author guidance. Record the actual platform, package/source identity, Rust version, linker, time and difficulties. The reproducible onboarding pin in the public guide is a historical tested baseline; substitute the exact candidate commit from the external qualification record in each route before reviewing a different candidate. Do not use a historical green run to qualify a later source. The reader should:
 
-1. Identify the library's purpose and unpublished candidate status. Exercise both documented acquisition routes in separate clean consumer directories: local pinned checkout/path dependency, and exact pinned Git dependency with online acquisition before offline locked execution. Record actual source commit, version, dependency resolution, cache/preprovisioning state and lockfile for each. Obtain the exact fraction result 5/6 on both routes; verify the checkout and resolved Git source independently.
+1. Identify the library's purpose, prerelease version and pending stable review. Exercise both source-based acquisition routes in separate clean consumer directories: local pinned checkout/path dependency, and exact pinned Git dependency with online acquisition before offline locked execution. Record actual source commit, version, dependency resolution, cache/preprovisioning state and lockfile for each. Obtain the exact fraction result 5/6 on both routes; verify the checkout and resolved Git source independently.
 2. Find and run a rational matrix or certificate recipe, interpret the result, and correctly distinguish an inconclusive certificate from a refutation.
 3. Identify the exact caller-owned workspace and rejection semantics, exercise runtime-sized hosted storage or the core-compatible caller-buffer example, then deliberately trigger both a documented invalid input and a representational overflow. Distinguish allocation failure, mathematical error, inconclusive evidence and a rejected supplied equality. Confirm that no partially written result is accepted.
 4. Locate the API declaration, mathematical contract and appropriate pinned Lean declaration or independent local justification for the chosen operation.
@@ -56,4 +56,3 @@ Ask a reader unfamiliar with the research and internal qualification workflow to
 | Usability disposition and attributable review reference | Pending |
 
 Automated compilation of the canonical snippets is not a substitute for this human navigation test, and this test is not a substitute for E0–E6 mathematical and implementation review. The existing consumer CI stages an actual Cargo package and tests a separate path-dependent consumer; it does not by itself replay the complete documented clone or network Git-dependency acquisition journey. The offline documentation checker validates command/pin consistency, not live link availability or the provenance of the remote objects. Record direct external verification and both cold-start journeys rather than upgrading an automated pass into a human receipt.
-

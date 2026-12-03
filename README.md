@@ -2,7 +2,7 @@
 
 **Exact finite mathematics for Rust.** A small, dependency-free library for checked integer and rational arithmetic, finite linear algebra, polynomial calculations, and verification of supplied mathematical certificates.
 
-**Status:** 1.0.0-rc.1 (unpublished release candidate). The selected API is under qualification and independent review; there is no stable release or registry installation yet.
+**Version `1.0.0-rc.1` is a release candidate.** For stable `1.0.0`, independent review is pending.
 
 - Rust 1.85 minimum; development toolchain pinned to 1.85.1.
 - `no_std`, no unsafe Rust, zero external Rust dependencies, no required heap allocation in the core.
@@ -23,6 +23,18 @@
 | Understand errors, memory and embedded use | [Errors and resources](docs/guide/08-errors-and-resources.md) |
 
 ## Quick start
+
+### Use crates.io
+
+When [version `1.0.0-rc.1` appears on crates.io](https://crates.io/crates/riemann-encabulator/1.0.0-rc.1), add this exact prerelease to your application's existing `[dependencies]` table.
+
+```toml
+riemann-encabulator = "=1.0.0-rc.1"
+```
+
+Copy the [first calculation](#your-first-exact-calculation) to `src/main.rs` and run `cargo run` with registry access. It prints `5/6`. Keep `Cargo.lock` to reproduce the build.
+
+### Use a pinned checkout
 
 Install Rust with rustup, a working host linker and Git first (see [prerequisites](docs/GETTING_STARTED.md#prerequisites)). Run these commands from a directory where the new library and consumer directories can be siblings. The pin below includes the user guides and passed integrated technical qualification; it is a reproducible onboarding baseline, not a claim that the current document qualifies its own commit.
 
@@ -69,7 +81,7 @@ Expected output:
 5/6
 ```
 
-Generate the consumer lockfile once, then run:
+For the pinned local checkout, generate the consumer lockfile once and run the example.
 
 ```sh
 cargo +1.85.1 generate-lockfile --offline
@@ -99,7 +111,7 @@ A failed supplied positivity factor is inconclusive, not a proof of indefinitene
 
 ## Release status and evidence
 
-The selected 1.0 mathematics is feature-complete. The immutable [onboarding baseline](https://github.com/HMarcusWH/Riemann-Encabulator/tree/4988a726410124a037d005a7b83b5af9e299c7a8) passed [integrated technical qualification](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46516158352) (13 jobs). This is historical evidence for that exact revision, not acceptance of another commit. Independent admission and publication remain pending; see the [release checklist](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/RELEASE_CHECKLIST.md) and [independent review procedure](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/INDEPENDENT_REVIEW.md). The latest candidate's identity and results must be checked separately.
+The selected 1.0 mathematics is feature-complete. The immutable [onboarding baseline](https://github.com/HMarcusWH/Riemann-Encabulator/tree/4988a726410124a037d005a7b83b5af9e299c7a8) passed [integrated technical qualification](https://github.com/HMarcusWH/Riemann-Encabulator/actions/runs/46516158352) (13 jobs). These results cover that historical revision. Stable admission requires an independent review of the exact candidate. The historical [release checklist](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/RELEASE_CHECKLIST.md) and [independent review procedure](https://github.com/HMarcusWH/Riemann-Encabulator/blob/4988a726410124a037d005a7b83b5af9e299c7a8/docs/INDEPENDENT_REVIEW.md) describe the checks used for the onboarding baseline. See the [current release checklist](https://github.com/HMarcusWH/Riemann-Encabulator/blob/main/docs/RELEASE_CHECKLIST.md) for registry publication and stable admission.
 
 ## Development and research
 
